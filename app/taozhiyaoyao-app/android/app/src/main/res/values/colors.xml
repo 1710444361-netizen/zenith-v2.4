@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 启动画面/状态栏底色：与默认主题 day-green 的页面底色 #f5f5f5 一致，
+         原生启动屏 → HTML splash → 页面三段颜色无缝衔接。 -->
+    <color name="splashBackground">#f5f5f5</color>
+</resources>

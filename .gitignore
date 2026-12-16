@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Local databases
+Documents/Codex/
+*.sqlite
+*.sqlite3
+zenith-sync-data/
+
+# Build output (keep source; artifacts regenerated)
+.next/
+out/
+dist/
+.capacitor/
+android/app/build/
+ios/App/Pods/
+
+# OS / editor
+.DS_Store
+*.log
+.idea/
+.vscode/
+
+# Evidence temp screenshots (commit curated ones only)
+evidence/**/screenshots/*.tmp.png

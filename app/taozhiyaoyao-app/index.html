@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>逃之幺幺 · 户外运动全流程量化管理与安全保障平台</title>
+    <script>
+      /* 首屏防闪：在 CSS/JS 加载前就把 data-theme 定下来（含用户自定义配色） */
+      (function () {
+        try {
+          var id = localStorage.getItem('tzyy:theme') || 'day-green';
+          var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var real = id;
+          if (id === 'auto') real = dark ? 'night-gold' : 'day-green';
+          if (id === 'custom') {
+            // 自定义主题：先按记录里的背景色亮度决定深浅基底
+            var c = JSON.parse(localStorage.getItem('tzyy:theme-custom') || 'null') || {};
+            var bg = c.bg || '#0a0a0a';
+            var n = parseInt(bg.slice(1), 16);
+            var lum =
+              (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+            real = lum < 0.5 ? 'night-gold' : 'day-green';
+            if (c.bg) document.documentElement.style.setProperty('--bg', c.bg);
+            if (c.accent) document.documentElement.style.setProperty('--accent', c.accent);
+          }
+          document.documentElement.setAttribute('data-theme', real);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m && c && c.bg) m.setAttribute('content', c.bg);
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      /* ===== 启动动画（splash）：HTML 一加载就显示，不等 Vue =====
+         背景跟随主题深浅；logo 弹性缩放入场 + 品牌名上浮淡入；
+         Vue 挂载后由 main.js 淡出移除，另有 4s 兜底自移除。 */
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background: #ffffff;
+        transition: opacity 0.35s ease;
+      }
+      html[data-theme='night-gold'] #splash,
+      html[data-theme='night-green'] #splash {
+        background: #0a0a0a;
+      }
+      #splash-logo {
+        width: 96px;
+        height: 96px;
+        border-radius: 22px;
+        box-shadow: 0 4px 24px rgba(15, 23, 42, 0.12);
+        animation: splash-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      }
+      #splash-name {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 5px;
+        text-indent: 5px; /* 抵消最后一个字的字距，让整体视觉居中 */
+        color: #0f1115;
+        animation: splash-rise 0.55s 0.22s ease both;
+      }
+      html[data-theme='night-gold'] #splash-name,
+      html[data-theme='night-green'] #splash-name {
+        color: #f5f5f5;
+      }
+      @keyframes splash-pop {
+        from { opacity: 0; transform: scale(0.7); }
+        60% { opacity: 1; transform: scale(1.05); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      @keyframes splash-rise {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      #splash.hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="splash">
+      <img src="/brand/logo-256.png" alt="" id="splash-logo" />
+      <div id="splash-name">逃之幺幺</div>
+    </div>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+    <script>
+      /* PWA：只在浏览器里注册 SW（injectRegister:null 后由这里手动注册）。
+         Capacitor 安卓包（window.Capacitor 存在）资产随 APK 本地打包，
+         注册 SW 只会造成「更新包后首启仍旧版」，见 vite.config.js 注释。 */
+      window.addEventListener('load', function () {
+        if (window.Capacitor || !('serviceWorker' in navigator)) return
+        navigator.serviceWorker.register('/sw.js', { scope: '/' })
+      })
+      /* 兜底：万一 main.js 加载失败，4s 后也要把 splash 撤掉，不能永远白屏 */
+      setTimeout(function () {
+        var s = document.getElementById('splash');
+        if (s) {
+          s.classList.add('hide');
+          setTimeout(function () { s.remove(); }, 400);
+        }
+      }, 4000);
+    </script>
+  </body>
+</html>

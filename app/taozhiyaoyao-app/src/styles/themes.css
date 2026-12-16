@@ -1,0 +1,160 @@
+/* 逃之幺幺 App · 主题调色板
+   通过 <html data-theme="xxx"> 切换。
+   新增主题：复制一个块，改名字和色值，再到 src/utils/theme.js 的 THEMES 里登记。
+   约定：--accent 是主色（按钮底色），--accent-ink 是压在主色上的文字色
+        （黄底必须配深字，绿底配白字），两者一起改才不会出现「黄底白字」。 */
+
+/* ============ 夜间 · 黄黑 ============ */
+:root,
+html[data-theme='night-gold'] {
+  --accent: #f5c518;
+  --accent-2: #d9ab0c;
+  --accent-ink: #14140f;
+  --accent-soft: rgba(245, 197, 24, 0.14);
+  --warn: #f0a020;
+  --warn-ink: #14140f;
+  --danger: #ff5a5f;
+  --danger-ink: #ffffff;
+  --info: #4aa8d8;
+  --ink: #0a0a0a;
+  --txt-1: #f4f2ea;
+  --txt-2: #a8a69c;
+  --txt-3: #6f6d64;
+  --bg: #0a0a0a;
+  --bg-2: #131312;
+  --card: #161614;
+  --card-2: #1e1e1b;
+  --line: rgba(245, 197, 24, 0.14);
+  --line-strong: rgba(245, 197, 24, 0.28);
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  /* 瓷砖体系：卡片 = 上亮下暗的细微垂直渐变 + 柔和投影，无描边。
+     深色主题渐变幅度更小（暗底上亮暗差太大会显脏），投影负责「浮起」。 */
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 22px rgba(0, 0, 0, 0.38);
+  /* 强调瓷砖（引导条/宽瓷砖）用的实色浅强调底，替代半透明 wash */
+  --accent-tile: #262319;
+  --accent-grad: linear-gradient(135deg, #b8933a 0%, #f5c518 100%);
+  --tile-red: #2b201f; --tile-blue: #1d252e; --tile-amber: #2b2317; --tile-green: #20302a; --tile-purple: #2a2136;
+  --tile-orange: #e88a5a; --tile-orange-bg: #2e2019; --tile-yellow: #d9a441; --tile-yellow-bg: #2b2317; --tile-pink: #c06a8a; --tile-pink-bg: #2d1e26; --tile-mint: #5dd16e; --tile-mint-bg: #1c2a20; --g1: #b8933a;
+  --scheme: dark;
+  --statusbar: #0a0a0a;
+}
+
+/* ============ 夜间 · 松绿（原主题） ============ */
+html[data-theme='night-green'] {
+  --accent: #1f8a4d;
+  --accent-2: #166c3c;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(63, 201, 112, 0.14);
+  --warn: #d98324;
+  --warn-ink: #14140f;
+  --danger: #ff5a5f;
+  --danger-ink: #ffffff;
+  --info: #4aa8d8;
+  --ink: #0a120d;
+  --txt-1: #eaf1ec;
+  --txt-2: #a9b7ae;
+  --txt-3: #6f7d75;
+  --bg: #0f1a14;
+  --bg-2: #16241c;
+  --card: #17251d;
+  --card-2: #1d2f25;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 8px 22px rgba(0, 0, 0, 0.34);
+  --accent-tile: #1d3125;
+  --accent-grad: linear-gradient(135deg, #166c3c 0%, #1f8a4d 55%, #3fc970 100%);
+  --tile-red: #2b2020; --tile-blue: #1c262e; --tile-amber: #2b2416; --tile-green: #1e3128; --tile-purple: #251f33;
+  --tile-orange: #ff7a45; --tile-orange-bg: #33221a; --tile-yellow: #e4b85c; --tile-yellow-bg: #2e2718; --tile-pink: #c06a8a; --tile-pink-bg: #301d28; --tile-mint: #5dd16e; --tile-mint-bg: #14301f; --g1: #5dd16e;
+  --scheme: dark;
+  --statusbar: #0f1a14;
+}
+
+/* ============ 日间 · 白绿（v9 深绿宝石设计系统 · 白主 DAY-FIRST） ============ */
+html[data-theme='day-green'] {
+  /* ===== 微信版设计系统 v9 · 白底深绿宝石（1:1 对齐 app.wxss .theme-light）=====
+     纯白底 + 深炭文字 + 四层绿色宝石阶梯：
+     g1 #0E5C3A（深）· g2 #1F8A4D（主）· g3 #3FC970（鲜）· g4 #5DD16E（亮）
+     原山海轻行灰绿皮肤已按用户确认整体换为微信配色（2026-09-21）。 */
+  --bg: #ffffff;
+  --bg-2: #f5f6f7;
+  --card: #ffffff;
+  --card-2: #f5f6f7;
+  --txt-1: #0f1115;
+  --txt-2: #5c6068;
+  --txt-3: #94989f;
+  --ink: #0f1115;
+  --accent: #1f8a4d;
+  --accent-2: #0e5c3a;
+  --accent-ink: #ffffff;
+  --accent-soft: #e8f5ee;
+  --accent-bg: #e8f5ee;
+  --accent-grad: linear-gradient(135deg, #0e5c3a 0%, #1f8a4d 100%);
+  --g1: #0e5c3a;
+  --g3: #3fc970;
+  --g4: #5dd16e;
+  --accent-tile: #e8f5ee;
+  /* 瓷砖调色板（微信 light：绿阶梯 + 必要暖橙，去克莱因蓝/去薄荷蓝） */
+  --tile-orange: #ff6b35; --tile-orange-bg: #ffe4d6;
+  --tile-yellow: #d9a441; --tile-yellow-bg: #f6ebd3;
+  --tile-pink: #b24a6e; --tile-pink-bg: #f5e3ea;
+  --tile-mint: #5dd16e; --tile-mint-bg: #e8f5ee;
+  --tile-green: #e8f5ee;
+  --tile-red: #fee2e2;
+  --tile-amber: #fef3c7;
+  --tile-blue: #e8f5ee;
+  --tile-purple: #f5e3ea;
+  --warn: #d97706;
+  --warn-ink: #ffffff;
+  --danger: #dc2626;
+  --danger-ink: #ffffff;
+  --info: #1f8a4d;
+  --line: #e5e7eb;
+  --line-strong: #cfd4da;
+  --shadow: 0 2px 12px rgba(15, 17, 21, 0.06);
+  --card-shadow: 0 1px 4px rgba(15, 17, 21, 0.04), 0 2px 12px rgba(15, 17, 21, 0.06);
+  --accent-shadow: 0 2px 8px rgba(31, 138, 77, 0.22), 0 3px 12px rgba(31, 138, 77, 0.16);
+  --scheme: light;
+  --statusbar: #ffffff;
+}
+
+/* ============ 日间 · 暖白黄 ============ */
+html[data-theme='day-warm'] {
+  --accent: #a4760a;
+  --accent-2: #855e07;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(164, 118, 10, 0.12);
+  --warn: #b8730f;
+  --warn-ink: #ffffff;
+  --danger: #bf3a2c;
+  --danger-ink: #ffffff;
+  --info: #1f6fa8;
+  --ink: #1c170e;
+  --txt-1: #221d13;
+  --txt-2: #6b6350;
+  --txt-3: #9a917c;
+  --bg: #f9f6ef;
+  --bg-2: #ffffff;
+  --card: #ffffff;
+  --card-2: #f4efe1;
+  --line: rgba(34, 29, 19, 0.11);
+  --line-strong: rgba(34, 29, 19, 0.24);
+  --shadow: 0 4px 14px rgba(34, 29, 19, 0.1);
+  --card-shadow: 0 1px 2px rgba(34, 29, 19, 0.05), 0 10px 26px rgba(34, 29, 19, 0.09);
+  --accent-tile: #f3ecd9;
+  --accent-grad: linear-gradient(135deg, #855e07 0%, #a4760a 100%);
+  --tile-red: #faece7; --tile-blue: #e9f0f6; --tile-amber: #f6efdc; --tile-green: #ecf0e2; --tile-purple: #efe9f5;
+  --tile-orange: #c2552b; --tile-orange-bg: #f7e2d6; --tile-yellow: #a4760a; --tile-yellow-bg: #f3e9cf; --tile-pink: #9d4262; --tile-pink-bg: #f2e2e9; --tile-mint: #4d9e5f; --tile-mint-bg: #e7efdf; --g1: #6e4d06;
+  --scheme: light;
+  --statusbar: #f9f6ef;
+}
+
+/* 日间模式下让原生控件（滚动条 / 表单）也跟着变亮 */
+html[data-theme='day-green'],
+html[data-theme='day-warm'] {
+  color-scheme: light;
+}
+html[data-theme='night-gold'],
+html[data-theme='night-green'] {
+  color-scheme: dark;
+}

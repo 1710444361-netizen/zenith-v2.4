@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation"
+            android:name=".MainActivity"
+            android:label="@string/title_activity_main"
+            android:theme="@style/AppTheme.NoActionBarLaunch"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths"></meta-data>
+        </provider>
+    </application>
+
+    <!-- Permissions -->
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- 定位：「一键救援」进页面即调 navigator.geolocation，要拿到坐标才能生成求救短信。
+         Capacitor 的 BridgeWebChromeClient.onGeolocationPermissionsShowPrompt 会自己申请
+         运行时权限，但前提是这里先声明 —— 否则 requestPermissions 直接失败，
+         表现是定位永远停在「尚未定位」，且不给任何弹窗提示。
+         FINE 与 COARSE 必须成对声明（Android 12+ 只给 FINE 会被忽略）。 -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- 刻意不声明 CAMERA：
+         选图走的是 <input type="file" accept="image/*">（见 src/wx/index.js 的 chooseImage），
+         Capacitor 的 onShowFileChooser 只在 acceptTypes 含 image/* 且带 capture 属性时
+         才走拍照分支，本项目没有该用法，走的是系统文件选择器（SAF），不需要相机权限。
+         拨号用 tel: Intent（ACTION_VIEW），也不需要 CALL_PHONE。 -->
+</manifest>

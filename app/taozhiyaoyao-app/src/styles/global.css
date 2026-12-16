@@ -1,0 +1,671 @@
+/* 逃之幺幺 App · 全局样式（适配移动端安全区）
+   配色 token 在 src/styles/themes.css，通过 <html data-theme> 切换，用户可在「我的」里自选。 */
+:root {
+  /* 尺寸类 token（与主题无关） */
+  --tab-h: 56px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --r-card: 14px;
+  --r-btn: 9px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--txt-1);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  overscroll-behavior-y: none;
+}
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.page {
+  padding: calc(12px + var(--safe-t)) 14px calc(var(--tab-h) + var(--safe-b) + 20px);
+  min-height: 100vh;
+  /* 关键：这里不能用 fill-mode both/forwards。
+     动画结束后浏览器会把 transform 解析成 matrix(1,0,0,1,0,0)（单位矩阵，但「不是 none」），
+     而任何非 none 的 transform 都会让 position:fixed 的后代改以 .page 为包含块 ——
+     于是页面内所有底部悬浮按钮/操作条都会掉到文档末尾（视口外），点不到。
+     用默认的 fill-mode: none，动画播完就回到基础样式（transform 为 none）。 */
+  animation: page-in 0.22s ease;
+}
+.page.no-tab {
+  padding-bottom: calc(20px + var(--safe-b));
+}
+/* 路由切换的轻进场：淡入 + 微上移，给「翻页」的手感；
+   系统开了减弱动态效果时不动画。 */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    animation: none;
+  }
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* 卡片 = 微信版 v9 公式：「大块色面 + 顶部高光，去线框」——
+   card→card-2 纵向微渐变 + 柔光阴影，无描边（原山海轻行「白卡+1px描边」已随主题换肤废弃）。
+   圆角 14px = 微信 28rpx。 */
+.card {
+  background: linear-gradient(180deg, var(--card) 0%, var(--card-2) 100%);
+  border-radius: var(--r-card, 14px);
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow, none);
+  /* Keep 式按压缩放回弹：按下时轻微收缩、投影收敛，松手弹回 */
+  transition: transform 0.16s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.16s ease;
+  will-change: transform;
+}
+.card:active {
+  transform: scale(0.98);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  .card:active {
+    transform: none;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+}
+.flex-1 {
+  flex: 1;
+  min-width: 0;
+}
+
+.muted {
+  color: var(--txt-2);
+  font-size: 13px;
+}
+.tiny {
+  font-size: 12px;
+  color: var(--txt-3);
+}
+
+.btn {
+  border: 0;
+  background: var(--card-2);
+  color: var(--txt-1);
+  border-radius: 9px;
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.btn-primary {
+  /* 微信 v9：主按钮用「深→主」渐变 + 绿晕阴影，按下切深端 accent-2 */
+  background: var(--accent-grad, var(--accent));
+  border: 0;
+  /* 黄底必须配深字：--accent-ink 随主题走，别写死 #fff */
+  color: var(--accent-ink);
+  border-radius: var(--r-btn, 9px);
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: var(--accent-shadow, none);
+}
+.btn-primary:active {
+  background: var(--accent-2, var(--accent));
+}
+.btn,
+.btn-primary {
+  transition: transform 0.14s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.14s ease;
+}
+.btn:active,
+.btn-primary:active {
+  opacity: 0.9;
+  transform: scale(0.96);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn-primary {
+    transition: none;
+  }
+  .btn:active,
+  .btn-primary:active {
+    transform: none;
+  }
+}
+
+/* —— 微信小程序 Toast 观感 —— */
+.wx-toast {
+  position: fixed;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background: rgba(0, 0, 0, 0.82);
+  color: #fff;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: center;
+  max-width: 72%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s, transform 0.18s;
+  z-index: 9999;
+}
+.wx-toast.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.wx-toast-icon {
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+.wx-toast-icon.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* —— wx.showModal：居中弹窗（对齐小程序观感，替代原生 confirm） —— */
+.wx-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.wx-modal.show { opacity: 1; }
+.wx-modal-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+.wx-modal-box {
+  position: relative;
+  width: 78%;
+  max-width: 320px;
+  background: var(--card);
+  border-radius: 14px;
+  padding: 20px 18px 0;
+  transform: translateY(6px) scale(0.97);
+  transition: transform 0.18s;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+}
+.wx-modal.show .wx-modal-box { transform: translateY(0) scale(1); }
+.wx-modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--txt-1);
+  text-align: center;
+}
+.wx-modal-content {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--txt-2);
+  text-align: center;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.wx-modal-input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  color: var(--txt-1);
+  outline: none;
+}
+.wx-modal-input::placeholder { color: var(--txt-3); }
+.wx-modal-btns {
+  display: flex;
+  margin: 18px -18px 0;
+  border-top: 1px solid var(--line);
+}
+.wx-modal-btn {
+  flex: 1;
+  padding: 14px 0;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--txt-2);
+}
+.wx-modal-btn.cancel { border-right: 1px solid var(--line); }
+.wx-modal-btn.confirm { font-weight: 600; }
+.wx-modal-btn:active { background: var(--card-2); }
+
+/* —— wx.showActionSheet：底部弹出的选项面板 —— */
+.wx-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+}
+.wx-sheet-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);
+}
+.wx-sheet-body {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: calc(8px + var(--safe-b, 0px));
+  display: grid;
+  gap: 7px;
+  animation: sheet-up 0.2s ease;
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+.wx-sheet-item,
+.wx-sheet-cancel {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  padding: 15px 12px;
+  font-size: 15px;
+  background: var(--card);
+  color: var(--txt-1);
+  font-family: inherit;
+}
+.wx-sheet-cancel {
+  font-weight: 600;
+  color: var(--txt-2);
+  margin-top: 3px;
+}
+
+input,
+select,
+textarea {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  color: var(--txt-1);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 15px;
+  width: 100%;
+  font-family: inherit;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--txt-2);
+  margin: 10px 0 6px;
+}
+
+/* —— 主题相关小组件 —— */
+/* 主色浅底标签（选中态 chips / 徽标） */
+.tint {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.tint-solid {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.link-accent {
+  color: var(--accent);
+}
+.hr {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+  margin: 14px 0;
+}
+
+/* 主题切换时的过渡：过渡颜色，同时保留各组件自己的交互动画（transform 缩放）。
+   注意：这里必须和 .card/.btn/.lrow 各自的 transition 合并成一条，不能只写颜色，
+   否则会覆盖掉上面 Keep 式按压缩放的 transform 过渡。 */
+body,
+.card,
+.btn,
+.btn-primary,
+input,
+select,
+textarea {
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.16s cubic-bezier(0.34, 1.4, 0.64, 1),
+    box-shadow 0.16s ease,
+    opacity 0.14s ease;
+}
+
+/* ============ 全站统一版式组件 ============
+   目的：各页别再各写一套「卡片 + 标题 + 图标」，避免样式漂移和视觉噪音。 */
+
+/* 页头 */
+.pghd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 2px 14px;
+}
+.pghd .pgt {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pghd .pgb,
+.pghd .pbg {
+  font-size: 14px;
+  color: var(--txt-2);
+  padding: 4px 6px 4px 0;
+  flex: none;
+}
+/* 页头右侧动作：轻量文字型，比 .btn 克制，避免和内容区的主按钮抢焦点 */
+.pghd .pgact {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  padding: 4px 0;
+  flex: none;
+}
+/* 页头右侧一组元素（状态说明 + 动作 + 收藏） */
+.pghd .pgr {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+/* 页头右侧的弱化说明文字，与 .pgact 并排时用 */
+.pghd .pgmute {
+  font-size: 12px;
+  color: var(--txt-3);
+}
+
+/* 区块标题（页面级分节） */
+.sect {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 20px 2px 9px;
+}
+.sect .st {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--txt-2);
+  letter-spacing: 0.4px;
+}
+.sect .sa {
+  font-size: 12px;
+  color: var(--accent);
+}
+
+/* 卡片内小节标题（左侧一个主色圆点）。
+   分工：页面级分节用 .sect，卡片内部的小节用这个，别再各写一份。 */
+.sec-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+.sec-title .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.sec-title.warn,
+.sec-title.danger {
+  color: var(--danger);
+}
+.sec-title.tips {
+  color: var(--accent);
+}
+
+/* 列表（设置式，全站统一）—— 与 .card 同一套瓷砖语言 */
+.list {
+  background: var(--card-grad, var(--card));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow, none);
+  overflow: hidden;
+}
+.lrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.14s ease, transform 0.14s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.lrow:last-child {
+  border-bottom: 0;
+}
+.lrow:active {
+  background: var(--card-2);
+  transform: scale(0.985);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lrow {
+    transition: none;
+  }
+  .lrow:active {
+    transform: none;
+  }
+}
+.lrow .lic {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  flex: none;
+}
+.lrow .lmain {
+  flex: 1;
+  min-width: 0;
+}
+.lrow .lt {
+  font-size: 14px;
+  font-weight: 600;
+}
+.lrow .ls {
+  font-size: 11px;
+  color: var(--txt-3);
+  margin-top: 2px;
+}
+.lrow .lgo {
+  color: var(--txt-3);
+  font-size: 16px;
+  flex: none;
+}
+
+/* 小胶囊（快捷入口） */
+.chiprow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chiprow .c {
+  font-size: 12px;
+  padding: 7px 13px;
+  border-radius: var(--r-btn);
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--txt-2);
+  transition: border-color 0.14s, color 0.14s, transform 0.14s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.chiprow .c:active {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: scale(0.94);
+}
+
+/* 键值行：左侧标签 + 右侧数值，用在各类详情卡里。
+   原来 About / Activity / Home / Leader / PrivacyAuth / Team / TeamState / Track /
+   Track3D / Training / TrainingSessions / Wearable 共 12 个页面各写了一份完全相同的定义。 */
+.kv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.kv:last-child {
+  border-bottom: 0;
+}
+
+/* 主色主行动块（每个页面最多一个，避免抢焦点） */
+.hero {
+  border-radius: var(--r-card);
+  border: 1px solid var(--line-strong);
+  background: var(--accent-soft);
+  padding: 14px;
+}
+
+/* 进度 / 比例条。
+   命名注意：底部悬浮操作条叫 .bar，这里的槽条叫 .meter，别再混用。
+   槽底用 --card-2（浅色主题下是浅灰、深色主题下是深灰），
+   不能用 rgba(255,255,255,.08) —— 那在日间主题的白卡上是隐形的。
+   可放在 flex 行内（自动 flex:1）也可独立整行使用。 */
+.meter {
+  flex: 1;
+  min-width: 0;
+  height: 6px;
+  border-radius: 4px;
+  background: var(--card-2);
+  overflow: hidden;
+}
+.meter > i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+/* 底部悬浮操作条（详情页 / 结算页专用）。
+   与 .meter（进度条）区分开，别再让 .bar 一词两义。
+   用法：页面给内容区留出底部间距，<div class="bar"> 内放说明 + 主按钮。 */
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px calc(10px + var(--safe-b));
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  z-index: 90;
+}
+
+/* 身份条（工具页 / 我的页顶部）：头像 + 昵称 + 右侧动作。
+   原先 Toolbox 和 Me 各写一份，尺寸/字重全部漂移（42 vs 48px 头像、600 vs 700 字重），
+   且 Me 的「关于 ›」用的 .go 根本没有样式定义 —— 收进全局一份。
+   用后代选择器限定，避免影响别处的 .avatar / .go。 */
+.me-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 13px;
+}
+.me-strip .avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 19px;
+  flex: none;
+}
+.me-strip .nick {
+  font-weight: 700;
+  font-size: 16px;
+}
+.me-strip .go {
+  color: var(--txt-2);
+  font-size: 13px;
+  flex: none;
+}
+

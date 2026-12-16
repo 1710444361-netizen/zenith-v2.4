@@ -1,0 +1,1 @@
+function n(e){if(!e)return 1;if(typeof e.days=="number"&&e.days>0)return e.days;const r=Array.isArray(e.segments)?e.segments:[];return r.length?r.reduce((s,t)=>Math.max(s,Number(t.dayIndex)||1),1):1}export{n as p};

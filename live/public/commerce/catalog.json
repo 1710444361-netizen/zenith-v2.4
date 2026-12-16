@@ -1,0 +1,814 @@
+{
+  "schema": "zenith.commerce.catalog.v1",
+  "snapshot_at": "2026-12-16",
+  "market": "US",
+  "currency": "USD",
+  "disclaimer": "商品与服务信息来自品牌或平台官方页面公开数据的只读快照；价格、库存与可预订状态会变动，以官方页面为准。ZENITH 不提供站内下单、支付或预订。",
+  "products": [
+    {
+      "id": "bd-pack",
+      "kind": "product",
+      "name": "Mission 55 Backpack",
+      "brand": "Black Diamond",
+      "category": "backpack",
+      "category_label": "背包",
+      "summary_zh": "Mission 55 攀登背包：BD X-rip 420d 面料 + UTS 涂层，为冰雪攀爬、混合线路与寒冷远征设计。",
+      "official_description": "Dedicated, durable and designed for ice cragging, mixed ascents and cold-weather expeditions, the Black Diamond Mission pack is our toughest alpine pack. Featuring an updated BD X-rip 420d fabric with UTS™ coating, these packs are now ultra-durable to withstand season after season of mountain abuse. These packs also provide a balanced carry thanks to its SwingArm shoulder straps, and fully strippable waistbelt, lid and frame-sheet. The new custom metal dogbone ice tool attachment provides secure attachment for technical ice tools and mountaineering axes ",
+      "price": 329.95,
+      "compare_at_price": null,
+      "currency": "USD",
+      "in_stock": true,
+      "stock_label": "官方页面显示有货",
+      "variant_count": 2,
+      "options": [
+        {
+          "name": "Color",
+          "values": [
+            "Cobalt"
+          ],
+          "value_count": 1
+        },
+        {
+          "name": "Size",
+          "values": [
+            "S/M",
+            "M/L"
+          ],
+          "value_count": 2
+        }
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/0880/2195/8973/files/681282_4057_MISSION_55_PACK_COBALT_01.jpg?v=1742402533",
+      "url": "https://blackdiamondequipment.com/products/mission-55-backpack",
+      "source_type": "official_store",
+      "source_label": "品牌官方商城 · 外部购买",
+      "merchant": "Black Diamond 官方商城",
+      "source": "https://blackdiamondequipment.com/products/mission-55-backpack",
+      "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "dc-pack",
+      "kind": "product",
+      "name": "Quechua NH500 Escape 32 L Hiking Backpack",
+      "brand": "Quechua",
+      "category": "backpack",
+      "category_label": "背包",
+      "summary_zh": "NH500 Escape 32 L 徒步背包：3 个隔层、12 个口袋（含 5 个拉链袋、2 个 1 L 水壶袋、17 英寸电脑仓），重约 1.1 kg，10 年质保。",
+      "official_description": "Description Highlights: Capacity: 32 liters | 2.4 lbs | Dimensions: 19.7” x 11” x 9.8” 3 compartments | 12 pockets: 5 zipped, 2 bottle holders 1 L, 1 x 17” laptop pocket 10-year warranty: Durable and abrasion-resistant materials",
+      "price": 63.0,
+      "compare_at_price": 89.99,
+      "currency": "USD",
+      "in_stock": true,
+      "stock_label": "官方页面显示有货",
+      "variant_count": 1,
+      "options": [
+        {
+          "name": "Color",
+          "values": [
+            "Black"
+          ],
+          "value_count": 1
+        },
+        {
+          "name": "Size",
+          "values": [
+            "32 L"
+          ],
+          "value_count": 1
+        }
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/1330/6287/files/8649351-product_image-p2192201.jpg?v=1714475988",
+      "url": "https://www.decathlon.com/products/hiking-backpack-32l-nh-escape-500-334334",
+      "source_type": "official_store",
+      "source_label": "品牌官方商城 · 外部购买",
+      "merchant": "Decathlon（迪卡侬）官方商城",
+      "source": "https://www.decathlon.com/products/hiking-backpack-32l-nh-escape-500-334334",
+      "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "bd-harness",
+      "kind": "product",
+      "name": "Men's Momentum Harness Pilot Package",
+      "brand": "Black Diamond",
+      "category": "climbing_gear",
+      "category_label": "攀登护具",
+      "summary_zh": "Momentum 安全带 Pilot 套装：预穿式 Speed Adjust 腰带扣，适合全能攀登。",
+      "official_description": "The Black Diamond Momentum Harness is for all-around climbers who value versatility and demand comfort and performance. A pre-threaded Speed Adjust waistbelt buckle saves time and eliminates error when tying in, while Dual Core Construction™ puts an emphasis on comfort, even when you're posted up at a hanging belay. Four pressure-molded gear loops accommodate quickdraws and cams allowing you to switch between disciplines easily, TrakFIT leg-loops quickly adjust to accommodate different layering configurations, and a haul loop make this our most popular a",
+      "price": 139.95,
+      "compare_at_price": null,
+      "currency": "USD",
+      "in_stock": true,
+      "stock_label": "官方页面显示有货",
+      "variant_count": 6,
+      "options": [
+        {
+          "name": "Color",
+          "values": [
+            "No Color"
+          ],
+          "value_count": 1
+        },
+        {
+          "name": "Size",
+          "values": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+          ],
+          "value_count": 6
+        }
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/0880/2195/8973/files/650009_0000_M_MOMENTUM_HRNSS_PILOT_PACKAGE_NO_COLOR_01.jpg?v=1742402584",
+      "url": "https://blackdiamondequipment.com/products/mens-momentum-harness-pilot-package",
+      "source_type": "official_store",
+      "source_label": "品牌官方商城 · 外部购买",
+      "merchant": "Black Diamond 官方商城",
+      "source": "https://blackdiamondequipment.com/products/mens-momentum-harness-pilot-package",
+      "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "dc-cook",
+      "kind": "product",
+      "name": "Quechua Stainless steel non-stick camping cookset 500 for 2 people - 15-piece",
+      "brand": "Quechua",
+      "category": "cookware",
+      "category_label": "炊具",
+      "summary_zh": "MH100 1.6 L 不锈钢不粘露营锅具 15 件套，2 人份，可适配多种炉具。",
+      "official_description": "Description The Quechua MH100 1.6 Stainless Steel 2-Person Camping Cookset by might be what you need for all your camp cooking. What makes this special is that it has the versatility to work with various types of burners. You could be running a wood or gas burner and you’ll be able to use the pots and pans you’ll need to cook your favorite foods. You can make cooking a lot easier with the non-stick coating included. No more having to deal with eggs getting stuck or any other food for that matter. The cook set is made from various synthetic materials that",
+      "price": 69.99,
+      "compare_at_price": null,
+      "currency": "USD",
+      "in_stock": true,
+      "stock_label": "官方页面显示有货",
+      "variant_count": 1,
+      "options": [
+        {
+          "name": "Color",
+          "values": [
+            "Dark Green Gray"
+          ],
+          "value_count": 1
+        },
+        {
+          "name": "Size",
+          "values": [
+            "One Size"
+          ],
+          "value_count": 1
+        }
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/1330/6287/files/8901656-product_image-p2850799_95b072df-c796-4bad-ba3f-d52080828273.jpg?v=1768965353",
+      "url": "https://www.decathlon.com/products/camping-cook-set-stainless-steel-non-stick-coating-2-person-mh500",
+      "source_type": "official_store",
+      "source_label": "品牌官方商城 · 外部购买",
+      "merchant": "Decathlon（迪卡侬）官方商城",
+      "source": "https://www.decathlon.com/products/camping-cook-set-stainless-steel-non-stick-coating-2-person-mh500",
+      "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "bd-shoes",
+      "kind": "product",
+      "name": "Men's Technician Pro Approach Shoes",
+      "brand": "Black Diamond",
+      "category": "footwear",
+      "category_label": "鞋靴",
+      "summary_zh": "Technician Pro 接近鞋：前掌强调踩点支撑，后跟兼顾缓震与舒适。",
+      "official_description": "Engineered with the ideal balance of precision and comfort, the Technician Pro combines edging performance up front with cushion and comfort in the back. This means you can leave the car, send the approach, and keep scrambling technical terrain to the summit without ever changing shoes. Inspired by the comfortable and ergonomic design of running shoes when building the midfoot and heel of the Technician Pro, we combined this technology with a forefoot and toe box that’s ideal for technical climbing in the mountains. The Technician Pro’s Vibram Mega Grip ",
+      "price": 229.95,
+      "compare_at_price": null,
+      "currency": "USD",
+      "in_stock": true,
+      "stock_label": "官方页面显示有货",
+      "variant_count": 13,
+      "options": [
+        {
+          "name": "Color",
+          "values": [
+            "Steel-Black"
+          ],
+          "value_count": 1
+        },
+        {
+          "name": "Size",
+          "values": [
+            "US 7",
+            "US 7.5",
+            "US 8",
+            "US 8.5",
+            "US 9",
+            "US 9.5",
+            "US 10",
+            "US 10.5",
+            "US 11",
+            "US 11.5"
+          ],
+          "value_count": 13
+        }
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/0880/2195/8973/files/580058_9732_M_Technician_Pro_Approach_Shoes_Steel-Black_01.jpg?v=1747940919",
+      "url": "https://blackdiamondequipment.com/products/mens-technician-pro-approach-shoes",
+      "source_type": "official_store",
+      "source_label": "品牌官方商城 · 外部购买",
+      "merchant": "Black Diamond 官方商城",
+      "source": "https://blackdiamondequipment.com/products/mens-technician-pro-approach-shoes",
+      "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "dc-flask",
+      "kind": "product",
+      "name": "Quechua MH900 Double-Wall Insulated 1 L Water Bottle",
+      "brand": "Quechua",
+      "category": "hydration",
+      "category_label": "饮水具",
+      "summary_zh": "MH900 双层不锈钢保温水瓶 1 L，冷热长效保温，适合徒步随行。",
+      "official_description": "Need to keep your drinks hot or cold for hours? This durable, lightweight stainless steel bottle uses double-wall insulation to maintain temperature on the go.",
+      "price": 29.99,
+      "compare_at_price": null,
+      "currency": "USD",
+      "in_stock": true,
+      "stock_label": "官方页面显示有货",
+      "variant_count": 1,
+      "options": [
+        {
+          "name": "Color",
+          "values": [
+            "Dark Gray"
+          ],
+          "value_count": 1
+        },
+        {
+          "name": "Size",
+          "values": [
+            "One Size"
+          ],
+          "value_count": 1
+        }
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/1330/6287/files/8914366-product_image-p2851461.jpg?v=1745358831",
+      "url": "https://www.decathlon.com/products/quechua-1l-insulated-stainless-steel-flask-900-with-quick-release-cap-for-hiking-grey-323917",
+      "source_type": "official_store",
+      "source_label": "品牌官方商城 · 外部购买",
+      "merchant": "Decathlon（迪卡侬）官方商城",
+      "source": "https://www.decathlon.com/products/quechua-1l-insulated-stainless-steel-flask-900-with-quick-release-cap-for-hiking-grey-323917",
+      "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "dc-jacket",
+      "kind": "product",
+      "name": "Forclaz Men's Travel 500 3-in-1 Waterproof Jacket",
+      "brand": "Forclaz",
+      "category": "jacket",
+      "category_label": "服装外套",
+      "summary_zh": "3 合 1 防水徒步外套：可拆卸夹棉内胆适应四季；6 个拉链口袋；L 码约 1.2 kg；带通风设计。",
+      "official_description": "Description Highlights: Versatility: 3-in-1: It is suitable for all seasons thanks to its removable padded jacket. Pockets: 6 x Secure Zip Pockets on the Jacket Weight: approximately 2.6 lb (1.2 kg) in size L Ventilation: Zipped underarm openings for ventilation.",
+      "price": 135.0,
+      "compare_at_price": 149.0,
+      "currency": "USD",
+      "in_stock": true,
+      "stock_label": "官方页面显示有货",
+      "variant_count": 12,
+      "options": [
+        {
+          "name": "Color",
+          "values": [
+            "Cinnamon",
+            "Carbon Gray"
+          ],
+          "value_count": 2
+        },
+        {
+          "name": "Size",
+          "values": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "2XL",
+            "3XL"
+          ],
+          "value_count": 6
+        }
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/1330/6287/files/8540394-product_image-p2070139.jpg?v=1718730177",
+      "url": "https://www.decathlon.com/products/mens-3-in-1-waterproof-travel-trekking-jacket-travel-500-10-degrees-celcius-black-147553",
+      "source_type": "official_store",
+      "source_label": "品牌官方商城 · 外部购买",
+      "merchant": "Decathlon（迪卡侬）官方商城",
+      "source": "https://www.decathlon.com/products/mens-3-in-1-waterproof-travel-trekking-jacket-travel-500-10-degrees-celcius-black-147553",
+      "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "bd-spot",
+      "kind": "product",
+      "name": "Spot 400 Headlamp",
+      "brand": "Black Diamond",
+      "category": "lighting",
+      "category_label": "照明",
+      "summary_zh": "Spot 400 头灯：400 流明，机身更紧凑低矮，佩戴重心更稳。",
+      "official_description": "The Black Diamond Spot 400 has 400 lumens of power, now housed in a smaller, more efficient design. With a compact body, the Spot 400 features a low profile for better balance and is more ergonomic for added comfort. The user interface also has a second switch for easy lens mode selection. The Spot 400 is also Dual-Fuel compatible, allowing you to power the light with either the rechargeable BD 1500 Li-ion battery or three standard AAA batteries. The light’s updated optical efficiency not only provides brighter light with more peak intensity, but also sa",
+      "price": 59.95,
+      "compare_at_price": null,
+      "currency": "USD",
+      "in_stock": true,
+      "stock_label": "官方页面显示有货",
+      "variant_count": 2,
+      "options": [
+        {
+          "name": "Color",
+          "values": [
+            "Black",
+            "Dark Tan"
+          ],
+          "value_count": 2
+        }
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/0880/2195/8973/files/620672_8001_Spot_400_Headlamp_Octane_01.jpg?v=1774652825",
+      "url": "https://blackdiamondequipment.com/products/spot-400-headlamp",
+      "source_type": "official_store",
+      "source_label": "品牌官方商城 · 外部购买",
+      "merchant": "Black Diamond 官方商城",
+      "source": "https://blackdiamondequipment.com/products/spot-400-headlamp",
+      "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "bd-axe",
+      "kind": "product",
+      "name": "Raven Pro Ice Axe",
+      "brand": "Black Diamond",
+      "category": "snow_gear",
+      "category_label": "冰雪装备",
+      "summary_zh": "Raven Pro 冰镐：轻量技术登山冰镐，梯形握柄，镐尖/铲/尾刺几何经优化。",
+      "official_description": "Our technical mountaineering axe the Raven Pro is lightweight and features a slightly angled and ergonomic trapezoidal shaft for better grip on more aggressive climbing. The pick, adze, and spike geometry allow for secure placements, whether you are kicking steps up Aconcagua or winding through crevasse fields on Rainer. The investment-cast, polished stainless-steel head and aircraft-grade aluminum shaft provide dependable durability.",
+      "price": 169.95,
+      "compare_at_price": null,
+      "currency": "USD",
+      "in_stock": true,
+      "stock_label": "官方页面显示有货",
+      "variant_count": 6,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "50 cm",
+            "55 cm",
+            "60 cm",
+            "65 cm",
+            "70 cm",
+            "75 cm"
+          ],
+          "value_count": 6
+        }
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/0880/2195/8973/files/410171_0000_RAVEN_PRO_ICE_AXE__NO_COLOR_01.jpg?v=1742402393",
+      "url": "https://blackdiamondequipment.com/products/raven-pro-ice-axe",
+      "source_type": "official_store",
+      "source_label": "品牌官方商城 · 外部购买",
+      "merchant": "Black Diamond 官方商城",
+      "source": "https://blackdiamondequipment.com/products/raven-pro-ice-axe",
+      "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "bd-tent",
+      "kind": "product",
+      "name": "Beta Light 2 Person Tent",
+      "brand": "Black Diamond",
+      "category": "tent",
+      "category_label": "帐篷",
+      "summary_zh": "Beta Light 2 人超轻营帐：需配合 2 支可调登山杖搭建，适合长距离穿越与登山目标。",
+      "official_description": "As an ultralight shelter for long thru-hikes or climbing objectives that require a trek in, the Beta Light is the perfect, packable two-person shelter. Shelter set-up, using 2 adjustable trekking poles, is quick and easy with the adjustable stake-out points. The 30d high tenacity polyester fabric is seam-sealed, durable, lightweight and does not sag in wet environments. The durable monofilament mesh perimeter keeps flying insects out and can be secured to the optional ground cloth to create a complete minimalist shelter.",
+      "price": 369.95,
+      "compare_at_price": null,
+      "currency": "USD",
+      "in_stock": true,
+      "stock_label": "官方页面显示有货",
+      "variant_count": 1,
+      "options": [
+        {
+          "name": "Color",
+          "values": [
+            "Cirrus Blue"
+          ],
+          "value_count": 1
+        }
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/0880/2195/8973/files/810218_4041_BETA_LIGHT_2P_TENT_CIRRUS_BLUE_01.jpg?v=1742403539",
+      "url": "https://blackdiamondequipment.com/products/beta-light-2-person-tent",
+      "source_type": "official_store",
+      "source_label": "品牌官方商城 · 外部购买",
+      "merchant": "Black Diamond 官方商城",
+      "source": "https://blackdiamondequipment.com/products/beta-light-2-person-tent",
+      "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "bd-poles",
+      "kind": "product",
+      "name": "Alpine Carbon Cork Trekking Poles",
+      "brand": "Black Diamond",
+      "category": "trekking_poles",
+      "category_label": "登山杖",
+      "summary_zh": "Alpine Carbon Cork 登山杖：100% 碳纤维杖身，FlickLock Pro 可调外锁，适合四季高山地形。",
+      "official_description": "Our 100% carbon fiber trekking pole built to withstand four-season alpine terrain now features our newly redesigned FlickLock® Pro adjustable technology, which is lighter, more ergonomic and easier to use. The Carbon Cork's namesake grip has also been updated with a soft touch grip top to provide a comfy feel, and the new solution strap draws from our innovative harness technology for a more secure fit.",
+      "price": 229.95,
+      "compare_at_price": null,
+      "currency": "USD",
+      "in_stock": true,
+      "stock_label": "官方页面显示有货",
+      "variant_count": 1,
+      "options": [
+        {
+          "name": "Color",
+          "values": [
+            "Tundra"
+          ],
+          "value_count": 1
+        }
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/0880/2195/8973/files/112514_3010_ALPINE_CARBON_CORK_TREK_POLES_TUNDRA_01.jpg?v=1774650239",
+      "url": "https://blackdiamondequipment.com/products/alpine-carbon-cork-trekking-poles",
+      "source_type": "official_store",
+      "source_label": "品牌官方商城 · 外部购买",
+      "merchant": "Black Diamond 官方商城",
+      "source": "https://blackdiamondequipment.com/products/alpine-carbon-cork-trekking-poles",
+      "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "dc-stove",
+      "kind": "product",
+      "name": "Forclaz MT900 Ultralight Backpacking Stove",
+      "brand": "Forclaz",
+      "category": "cookware",
+      "category_label": "炊具",
+      "summary_zh": "Forclaz MT900 超轻炉头：2300 W，煮沸 1 L 水约 3 分 30 秒，耗气约 168 g/小时。官方页面当前显示缺货。",
+      "official_description": "Description Highlights: Actual power: 2300 watts. Boiling time (1 liter of water): 3 mins 30 secs 168 g/hour or 1 hour 21 mins with a 8 oz (230 g) screw cartridge Light: 1.8 oz (50 g). Compact: 3.2” x 2.2” x 1.4” (8 x 5.5 x 3.5 cm) folded. Built-in wind guard on the burner With butane/propane screw cartridges compliant with standard EN417",
+      "price": 55.0,
+      "compare_at_price": 79.99,
+      "currency": "USD",
+      "in_stock": false,
+      "stock_label": "官方页面显示缺货",
+      "variant_count": 1,
+      "options": [
+        {
+          "name": "Color",
+          "values": [
+            "Silver"
+          ],
+          "value_count": 1
+        },
+        {
+          "name": "Size",
+          "values": [
+            "One Size"
+          ],
+          "value_count": 1
+        }
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/1330/6287/files/8749696-product_image-p2583187.jpg?v=1713175559",
+      "url": "https://www.decathlon.com/products/forclaz-mt900-ultralight-backpacking-stove-342126",
+      "source_type": "official_store",
+      "source_label": "品牌官方商城 · 外部购买",
+      "merchant": "Decathlon（迪卡侬）官方商城",
+      "source": "https://www.decathlon.com/products/forclaz-mt900-ultralight-backpacking-stove-342126",
+      "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "dc-shoes",
+      "kind": "product",
+      "name": "Quechua Men's MH500 Waterproof Hiking Shoes",
+      "brand": "Quechua",
+      "category": "footwear",
+      "category_label": "鞋靴",
+      "summary_zh": "MH500 防水徒步鞋：5 mm 抓地鞋钉，前部橡胶防撞护趾，防水透气膜。官方页面当前显示缺货。",
+      "official_description": "Description Highlights: 5mm studs shaped for strong traction. Rubber sole with very good grip Rubber stone guard at the front and plastic at the back of the foot Waterproof and breathable membrane lining: your feet dry for 6hr in all weather",
+      "price": 70.0,
+      "compare_at_price": 109.0,
+      "currency": "USD",
+      "in_stock": false,
+      "stock_label": "官方页面显示缺货",
+      "variant_count": 10,
+      "options": [
+        {
+          "name": "Color",
+          "values": [
+            "Default Color"
+          ],
+          "value_count": 1
+        },
+        {
+          "name": "Size",
+          "values": [
+            "6.5",
+            "7.5",
+            "8",
+            "9",
+            "9.5",
+            "10.5",
+            "11.5",
+            "12",
+            "13",
+            "13.5"
+          ],
+          "value_count": 10
+        }
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/1330/6287/files/8618759-product_image-p2315780_2a5b96b2-f26e-4ba1-8391-68142d88902c.jpg?v=1742379051",
+      "url": "https://www.decathlon.com/products/quechua-mens-mh500-waterproof-hiking-shoes-330812",
+      "source_type": "official_store",
+      "source_label": "品牌官方商城 · 外部购买",
+      "merchant": "Decathlon（迪卡侬）官方商城",
+      "source": "https://www.decathlon.com/products/quechua-mens-mh500-waterproof-hiking-shoes-330812",
+      "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "dc-bag",
+      "kind": "product",
+      "name": "Simond MT500 32°F Polyester Sleeping Bag",
+      "brand": "Simond",
+      "category": "sleeping_bag",
+      "category_label": "睡袋",
+      "summary_zh": "Simond MT500 木乃伊式化纤睡袋，适用 32°F–23°F，3/4 拉链便于通风。官方页面当前显示缺货。",
+      "official_description": "Mummy-shaped bag for 32°F to 23°F temps. Now lighter, more compact, and easier to use with a 3/4-length zipper for quick access and adjustable ventilation.",
+      "price": 80.0,
+      "compare_at_price": 119.0,
+      "currency": "USD",
+      "in_stock": false,
+      "stock_label": "官方页面显示缺货",
+      "variant_count": 3,
+      "options": [
+        {
+          "name": "Color",
+          "values": [
+            "Green"
+          ],
+          "value_count": 1
+        },
+        {
+          "name": "Size",
+          "values": [
+            "M / 5'2\"–5'6\"",
+            "L / 5'7\"–6'0\"",
+            "XL / 6'1\"–6'6\""
+          ],
+          "value_count": 3
+        }
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/1330/6287/files/8883413-product_image-p2585160.jpg?v=1744325493",
+      "url": "https://www.decathlon.com/products/simond-backpacking-sleeping-bag-mt500-32-f-synthetic-346447",
+      "source_type": "official_store",
+      "source_label": "品牌官方商城 · 外部购买",
+      "merchant": "Decathlon（迪卡侬）官方商城",
+      "source": "https://www.decathlon.com/products/simond-backpacking-sleeping-bag-mt500-32-f-synthetic-346447",
+      "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "dc-mat",
+      "kind": "product",
+      "name": "Forclaz Trek 500L Self-Inflating Backpacking Mattress",
+      "brand": "Forclaz",
+      "category": "sleeping_pad",
+      "category_label": "睡垫",
+      "summary_zh": "Forclaz Trek 500L 自动充气睡垫：R 值 2.7，适 2–3 季（>5°C），重约 0.8 kg。官方页面当前显示缺货。",
+      "official_description": "Description Highlights: R-Value 2.7 2 to 3 seasons of use (>5°C/41°F) Weight:1.8 lbs. Dimensions: 70.9” x 20.5” x 1” Packed Volume: 7 L Ø 6.9” x 13”. Easy assembly/dismantling: Self-inflating. Efficient 2-way valve with anti-return for easy handling. Carry Bag Included",
+      "price": 40.0,
+      "compare_at_price": 54.99,
+      "currency": "USD",
+      "in_stock": false,
+      "stock_label": "官方页面显示缺货",
+      "variant_count": 1,
+      "options": [
+        {
+          "name": "Color",
+          "values": [
+            "Gray"
+          ],
+          "value_count": 1
+        },
+        {
+          "name": "Size",
+          "values": [
+            "L"
+          ],
+          "value_count": 1
+        }
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/1330/6287/files/8736599-product_image-p1917800.jpg?v=1700655619",
+      "url": "https://www.decathlon.com/products/forclaz-trek-500l-self-inflating-backpacking-mattress-124065-124066",
+      "source_type": "official_store",
+      "source_label": "品牌官方商城 · 外部购买",
+      "merchant": "Decathlon（迪卡侬）官方商城",
+      "source": "https://www.decathlon.com/products/forclaz-trek-500l-self-inflating-backpacking-mattress-124065-124066",
+      "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "dc-tent",
+      "kind": "product",
+      "name": "Quechua 2 Second Easy Fresh & Black Waterproof Pop Up Camping Tent 2 Person",
+      "brand": "Quechua",
+      "category": "tent",
+      "category_label": "帐篷",
+      "summary_zh": "Quechua 2 Second Easy 双人速开帐：两侧拉拽速开，三季适用。官方页面当前显示缺货。",
+      "official_description": "Description Highlights: This tent can be set up in seconds: a pulling system on both sides makes it so easy ! 3 season tent: from spring to fall, it's adapted to all weather conditions (wind, rain, sun, heat...) Weight: 10.4 lbs: we recommend it for short trip backpacking or car-camping. Ideal for 2 people up to 6' 8” tall Opens on both sides of the tent Black Out technology for good nights sleep when there is light out. Fresh Technology keeping you cool even in a warm environment by reflecting sun rays and isolating light thanks to a specific fabric.",
+      "price": 160.0,
+      "compare_at_price": 249.0,
+      "currency": "USD",
+      "in_stock": false,
+      "stock_label": "官方页面显示缺货",
+      "variant_count": 1,
+      "options": [
+        {
+          "name": "Color",
+          "values": [
+            "Snowy White"
+          ],
+          "value_count": 1
+        },
+        {
+          "name": "Size",
+          "values": [
+            "2 Person"
+          ],
+          "value_count": 1
+        }
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/1330/6287/files/8957947-product_image-p2068555.jpg?v=1752014823",
+      "url": "https://www.decathlon.com/products/quechua-2-second-easy-fresh-black-waterproof-pop-up-camping-tent-2-person-324503",
+      "source_type": "official_store",
+      "source_label": "品牌官方商城 · 外部购买",
+      "merchant": "Decathlon（迪卡侬）官方商城",
+      "source": "https://www.decathlon.com/products/quechua-2-second-easy-fresh-black-waterproof-pop-up-camping-tent-2-person-324503",
+      "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
+      "updated_at": "2026-12-16"
+    }
+  ],
+  "services": [
+    {
+      "id": "upper-pines-campground",
+      "kind": "service",
+      "name": "Upper Pines Campground",
+      "name_zh": "上松林营地（优胜美地）",
+      "service_type": "营地",
+      "location": "Yosemite National Park, California, USA",
+      "coords": {
+        "lat": 37.7361111,
+        "lng": -119.5625
+      },
+      "image": null,
+      "summary_zh": "优胜美地国家公园内营地，可通过 Recreation.gov 官方页面查询可订日期并预订；修改与取消费用以官方规则为准。",
+      "price_range": "以官方页面为准",
+      "currency": "USD",
+      "merchant": "National Park Service / Recreation.gov",
+      "contact": "https://www.recreation.gov/camping/campgrounds/232447",
+      "booking_method": "Recreation.gov 官方在线预订（外部）",
+      "url": "https://www.recreation.gov/camping/campgrounds/232447",
+      "source": "recreation.gov 官方营地页面",
+      "source_type": "official_platform",
+      "source_label": "官方平台 · 外部预订",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "lower-pines-campground",
+      "kind": "service",
+      "name": "Lower Pines Campground",
+      "name_zh": "下松林营地（优胜美地）",
+      "service_type": "营地",
+      "location": "Yosemite National Park, California, USA",
+      "coords": {
+        "lat": 37.7408333,
+        "lng": -119.5666667
+      },
+      "image": null,
+      "summary_zh": "优胜美地国家公园内营地，可通过 Recreation.gov 官方页面查询可订日期并预订；修改与取消费用以官方规则为准。",
+      "price_range": "以官方页面为准",
+      "currency": "USD",
+      "merchant": "National Park Service / Recreation.gov",
+      "contact": "https://www.recreation.gov/camping/campgrounds/232450",
+      "booking_method": "Recreation.gov 官方在线预订（外部）",
+      "url": "https://www.recreation.gov/camping/campgrounds/232450",
+      "source": "recreation.gov 官方营地页面",
+      "source_type": "official_platform",
+      "source_label": "官方平台 · 外部预订",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "yosemite-valley-lodge",
+      "kind": "service",
+      "name": "Yosemite Valley Lodge",
+      "name_zh": "优胜美地山谷旅馆",
+      "service_type": "住宿",
+      "location": "Yosemite Valley, Yosemite National Park, California, USA",
+      "coords": null,
+      "image": null,
+      "summary_zh": "位于优胜美地瀑布附近的园内旅馆，官方介绍共 245 间客房，适合家庭与团队；房型、房价与可订状态以官网为准。",
+      "price_range": "房价随日期与房型浮动，以官网为准",
+      "currency": "USD",
+      "merchant": "Travel Yosemite（Yosemite Hospitality）",
+      "contact": "https://www.travelyosemite.com/stay/yosemite-valley-lodge",
+      "booking_method": "TravelYosemite.com 官方预订（外部）",
+      "url": "https://www.travelyosemite.com/stay/yosemite-valley-lodge",
+      "source": "travelyosemite.com 官方住宿页面",
+      "source_type": "official_platform",
+      "source_label": "官方平台 · 外部预订",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "custom-guided-hikes",
+      "kind": "service",
+      "name": "Custom Guided Hikes",
+      "name_zh": "定制私人向导徒步",
+      "service_type": "向导服务",
+      "location": "Yosemite National Park, California, USA",
+      "coords": null,
+      "image": null,
+      "summary_zh": "按体能与偏好定制的私人向导徒步，官方页面列有半日（3–4 小时）、全日（8 小时）与极限日（10 小时以上）行程。",
+      "price_range": "半日 1 人 $250/人、2 人 $140/人、3 人 $100/人、4 人及以上 $85/人；全日 $325/人起；极限日 $500/人起（均以官网为准）",
+      "currency": "USD",
+      "merchant": "Travel Yosemite（Yosemite Hospitality）",
+      "contact": "https://www.travelyosemite.com/activities/year-round/hiking/guided-custom-hikes",
+      "booking_method": "TravelYosemite.com 官方页面咨询与预订（外部）",
+      "url": "https://www.travelyosemite.com/activities/year-round/hiking/guided-custom-hikes",
+      "source": "travelyosemite.com 官方向导页面",
+      "source_type": "official_platform",
+      "source_label": "官方平台 · 外部预订",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "yosemite-mountaineering-school",
+      "kind": "service",
+      "name": "Yosemite Mountaineering School",
+      "name_zh": "优胜美地登山学校",
+      "service_type": "登山向导与教学",
+      "location": "Yosemite National Park, California, USA",
+      "coords": null,
+      "image": null,
+      "summary_zh": "由专业教练提供登山技能教学与向导攀登，覆盖不同水平人群；课程安排与价格以官方页面为准。",
+      "price_range": "以官网为准",
+      "currency": "USD",
+      "merchant": "Travel Yosemite（Yosemite Hospitality）",
+      "contact": "https://www.travelyosemite.com/activities/adventure/yosemite-mountaineering-school-guide-service",
+      "booking_method": "TravelYosemite.com 官方页面咨询与预订（外部）",
+      "url": "https://www.travelyosemite.com/activities/adventure/yosemite-mountaineering-school-guide-service",
+      "source": "travelyosemite.com 官方登山学校页面",
+      "source_type": "official_platform",
+      "source_label": "官方平台 · 外部预订",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "yosemite-backpacking",
+      "kind": "service",
+      "name": "Yosemite Backpacking",
+      "name_zh": "优胜美地背包徒步（含装备租赁）",
+      "service_type": "向导服务 / 装备租赁",
+      "location": "Yosemite National Park, California, USA",
+      "coords": null,
+      "image": null,
+      "summary_zh": "多日背包徒步向导行程；官方页面同时列出装备租赁价目，需提前预订并缴纳押金。",
+      "price_range": "装备租赁：睡袋 $25/天、睡垫 $8/天、重装包 $20/天、日包 $5/天；向导行程价格以官网为准",
+      "currency": "USD",
+      "merchant": "Travel Yosemite（Yosemite Hospitality）",
+      "contact": "https://www.travelyosemite.com/activities/year-round/backpacking",
+      "booking_method": "TravelYosemite.com 官方页面咨询与预订（外部）",
+      "url": "https://www.travelyosemite.com/activities/year-round/backpacking",
+      "source": "travelyosemite.com 官方背包徒步页面",
+      "source_type": "official_platform",
+      "source_label": "官方平台 · 外部预订",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "rock-climbing-yosemite",
+      "kind": "service",
+      "name": "Rock Climbing in Yosemite",
+      "name_zh": "优胜美地攀岩向导",
+      "service_type": "向导服务",
+      "location": "Yosemite National Park, California, USA",
+      "coords": null,
+      "image": null,
+      "summary_zh": "在优胜美地花岗岩岩壁由专业向导带领攀岩，适合初学者与进阶者；项目与价格以官方页面为准。",
+      "price_range": "以官网为准",
+      "currency": "USD",
+      "merchant": "Travel Yosemite（Yosemite Hospitality）",
+      "contact": "https://www.travelyosemite.com/activities/adventure/rock-climbing",
+      "booking_method": "TravelYosemite.com 官方页面咨询与预订（外部）",
+      "url": "https://www.travelyosemite.com/activities/adventure/rock-climbing",
+      "source": "travelyosemite.com 官方攀岩页面",
+      "source_type": "official_platform",
+      "source_label": "官方平台 · 外部预订",
+      "updated_at": "2026-12-16"
+    }
+  ]
+}

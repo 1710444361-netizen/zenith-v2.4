@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 自适应图标底色：品牌 logo 自带白底圆角方块，底色用纯白使其无缝融合。 -->
+    <color name="ic_launcher_background">#FFFFFF</color>
+</resources>
