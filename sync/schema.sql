@@ -55,7 +55,15 @@ begin
     return jsonb_build_object('rev',expected+1);
 end $$;
 revoke all on function public.zenith_exchange(uuid,jsonb) from public;
+-- 最小权限：显式撤销 anon / authenticated 的执行权限（不信任任何前端角色），仅保留后端 service_role。
+-- 注意：PGlite 本地库不存在 anon/authenticated 角色，故放入条件块，仅当角色存在时才 revoke（不影响本地回归）。
 do $$ begin
+    if exists(select 1 from pg_roles where rolname='anon') then
+        revoke all on function public.zenith_exchange(uuid,jsonb) from anon;
+    end if;
+    if exists(select 1 from pg_roles where rolname='authenticated') then
+        revoke all on function public.zenith_exchange(uuid,jsonb) from authenticated;
+    end if;
     if exists(select 1 from pg_roles where rolname='service_role') then
         grant execute on function public.zenith_exchange(uuid,jsonb) to service_role;
     end if;
@@ -96,6 +104,12 @@ begin
 end $$;
 revoke all on function public.zenith_click(uuid,jsonb) from public;
 do $$ begin
+    if exists(select 1 from pg_roles where rolname='anon') then
+        revoke all on function public.zenith_click(uuid,jsonb) from anon;
+    end if;
+    if exists(select 1 from pg_roles where rolname='authenticated') then
+        revoke all on function public.zenith_click(uuid,jsonb) from authenticated;
+    end if;
     if exists(select 1 from pg_roles where rolname='service_role') then
         grant execute on function public.zenith_click(uuid,jsonb) to service_role;
     end if;
@@ -142,6 +156,12 @@ returns jsonb language sql stable security definer set search_path = pg_catalog,
 $$;
 revoke all on function public.zenith_click_stats() from public;
 do $$ begin
+    if exists(select 1 from pg_roles where rolname='anon') then
+        revoke all on function public.zenith_click_stats() from anon;
+    end if;
+    if exists(select 1 from pg_roles where rolname='authenticated') then
+        revoke all on function public.zenith_click_stats() from authenticated;
+    end if;
     if exists(select 1 from pg_roles where rolname='service_role') then
         grant execute on function public.zenith_click_stats() to service_role;
     end if;
