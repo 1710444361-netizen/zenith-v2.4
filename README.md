@@ -22,9 +22,12 @@
 | 路线→Expedition | 搜索→详情→建计划→保存→跨端恢复 | REAL |
 | 装备清单+预算 | 规则引擎生成，经济/均衡/专业三档 | REAL |
 | 真实商品渠道 | 16 官方商品，按预算档位关联外链 | REAL |
-| 目的地服务 | 14 官方服务，按区域匹配外部预订（美国 / 台湾 / 香港 / 内地） | REAL |
+| 目的地服务 | 26 项官方服务（美国 20 / 中国台湾 2 / 中国香港 2 / 中国内地 2，其中 20 项带官方实景图），按区域匹配外部预订 | REAL |
 | 知识检索 | BM25 确定性检索（48 切片）+ 抽取式降级回答（无 Key 时原文摘录、逐句出处） | REAL |
 | 商业事件体系 | 服务端 `/api/click` 记录 外链点击 / 详情查看 / 曝光 三类事件（匿名、event_id 幂等去重、离线重放，三类不混淆） | REAL |
+| 商业目录 | 56 件品牌官方商城真实商品（含价格/库存/官方图）+ 16 个淘宝品类搜索入口 + 26 项官方预订服务（20 项带官方实景图） | REAL |
+| 人民币参考价 | 目录公布汇率 1 USD = 6.711881 CNY（exchangerate-api.com，2026-12-17），全站 ¥ 主价 + 原币 USD 副标 | REAL |
+| 统一功能栏 | `zenith-rail.js` 左侧图标栏收束 18 个功能入口（5 分组、可展开、移动端底部条、React 水合自愈） | REAL |
 | 运营看板 | `/admin/clicks.html` 读 `/api/click/stats`：商品/服务点击排行、路线归因、分类表现、来源/日/周趋势、数据来源状态、联盟接入状态（只读、无金额/无成交） | REAL |
 | 数据可信度 | 商品/服务带 provenance 标记（REAL / DEMO / INFERRED / UNKNOWN） | REAL |
 | 联盟成交回传 | 预留 `zenith_sync.affiliate_conversions` 结构；当前 0 接入、无写入，看板如实显示「尚未接入真实联盟成交数据」 | 待接入 |
@@ -74,7 +77,7 @@ work 2/
 │   ├── topbar-plus.js     # 右上角功能栏 + AI 助手入口（迭代04）
 │   ├── track.js           # 商业事件追踪：点击/详情/曝光（→ /api/click，离线降级）
 │   ├── admin/clicks.html  # 商业运营后台 · 商业转化看板（迭代09/11）
-│   └── commerce/catalog.json    # 16 商品 + 14 服务（含 provenance/region）
+│   └── commerce/catalog.json    # 56 官方商品 + 16 淘宝品类入口 + 26 服务（含汇率/图片/provenance）
 ├── sync/                  # 独立 Next.js 同步服务
 │   ├── app/api/sync/route.js       # 同步 API（login/signup/pull/push）
 │   ├── app/api/click/route.js      # 商业事件归因：点击/详情/曝光（匿名/幂等）
@@ -91,7 +94,7 @@ work 2/
 │       ├── components/Sync.vue  # App 端同步 UI
 │       ├── store/         # 状态（commerce/creds/green）
 │       └── utils/pro.js   # 户外计算纯函数引擎
-└── evidence/              # AI 协同证据链（11 组）
+└── evidence/              # AI 协同证据链（12 组）
     ├── iteration-01-expedition/
     ├── iteration-02-gear-commerce/
     ├── iteration-03-destination-services/
@@ -102,7 +105,8 @@ work 2/
     ├── iteration-08-provenance-regions/
     ├── iteration-09-ops-dashboard/
     ├── iteration-10-production-hardening/
-    └── iteration-11-commerce-conversion/
+    ├── iteration-11-commerce-conversion/
+    └── iteration-12-commerce-expansion/
 ```
 
 ## 本地运行（10 分钟极速复现）
@@ -174,4 +178,4 @@ node smoke.mjs    # 冒烟测试
 - 技术文档：`docs/技术文档.md`
 - 作品介绍：`docs/作品介绍.md`
 - 演示视频脚本：`docs/演示视频脚本.md`
-- AI 协同证据：`evidence/`（11 组迭代：prompt/方案/bug 修复/测试/截图）
+- AI 协同证据：`evidence/`（12 组迭代：prompt/方案/bug 修复/测试/截图）
