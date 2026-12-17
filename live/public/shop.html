@@ -67,6 +67,7 @@
   .zs-card:hover .zs-media img{transform:scale(1.04)}
   .zs-media--product{background:#fff}
   .zs-media--product img{object-fit:contain;padding:12px}
+  .zs-img-note{position:absolute;bottom:8px;left:8px;padding:3px 8px;border-radius:999px;background:#08090ad9;color:#dcdcd4;font-size:10px;letter-spacing:.02em}
   .zs-media--empty{display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#23281a,#111315 70%);color:var(--zs-faint);font-size:11px;letter-spacing:.14em}
   .zs-ph-ico{width:34px;height:34px;color:#3d4228}
   .zs-ph-type{font-size:10px;letter-spacing:.16em;color:#77786a;text-transform:uppercase}
@@ -180,24 +181,18 @@
     <section class="zs-hero" data-page-node-id="HnYdgSpXj9ovhlYwUX1Wke">
       <p class="zs-eyebrow" data-page-node-id="s2VXOx6guDHplHdhDiLM5m">COMMERCE · 商业服务</p>
       <h1 data-page-node-id="EgKkVGWfpM0idK4K5WGaMa">山外山 · 户外商城与服务</h1>
-      <p data-page-node-id="G1BSLcKYcpACu38K5BThHz">来自品牌官方商城与官方预订平台的真实户外装备、营地、住宿与向导服务。价格、库存与可订状态均标注来源与快照日期；点击购买或预订将前往官方页面完成，ZENITH 不收取站内付款。</p>
+      <p data-page-node-id="G1BSLcKYcpACu38K5BThHz">来自品牌官方商城、官方预订平台与国内淘宝的真实户外装备、营地、住宿与向导服务。价格统一按人民币折算展示，点击购买或预订前往对应平台完成。</p>
       <div class="zs-chips" data-page-node-id="tdONGipkwIvrdzf76papex">
         <span class="zs-chip" data-page-node-id="CE0MAjinabLMiMPDNfi73O"><i class="zs-dot" data-page-node-id="8tONTGCGHtogK1xjxhAZ8p"></i>官方数据源快照</span>
         <span class="zs-chip" data-page-node-id="JkfK7IkEzP2VQBIjdLQxbW"><i class="zs-dot" data-page-node-id="qNDrBjJKqj43S2TAfAM7oP"></i>外部购买 / 外部预订</span>
-        <span class="zs-chip" data-page-node-id="pl9Cc5ZlUIiWj0I9cQgYvM"><i class="zs-dot zs-dot--muted" data-page-node-id="OTQNaDxBAQz6LL2E3cIJVX"></i>无站内支付 · 无站内订单</span>
+        <span class="zs-chip" data-page-node-id="pl9Cc5ZlUIiWj0I9cQgYvM"><i class="zs-dot zs-dot--muted" data-page-node-id="OTQNaDxBAQz6LL2E3cIJVX"></i>人民币参考价 · 汇率 1 USD ≈ ¥6.711881</span>
         <span class="zs-chip" id="zs-snapshot-chip" data-page-node-id="Bhbdt3VAnfUeFeesdMCheK"><i class="zs-dot zs-dot--muted" data-page-node-id="LBeeMBU2JCw1FB01xFkWQE"></i>快照日期加载中</span>
-      </div>
-      <div class="zs-legend" aria-label="数据可信度图例">
-        <span><span class="zs-prov">REAL · 官方外链</span>字段来自品牌/官方平台公开页面快照，点击跳转官方外部页面</span>
-        <span><span class="zs-prov zs-prov--demo">DEMO · 演示数据</span>不代表真实商品/价格/库存（本页当前未使用）</span>
-      </div>
-      <div class="zs-notice" role="note" data-page-node-id="wyS6spV3P0Fdj6rSkB7Q08">
-        <div data-page-node-id="9OYpCSxHJC1DA1L8dG1gi5"><strong data-page-node-id="2RwOC1LwHy6cSgQpgSyvsH">购买前请知悉：</strong>商品价格、库存和培训/向导价格为官方页面抓取时的状态，可能随时变动，下单前请以官方页面为准。本页不提供购物车、支付、退款或预订确认；任何成交都发生在外部官方平台。库存显示“官方缺货”的商品仍可跳转查看官方页面是否有补货或其它规格。</div>
       </div>
     </section>
 
     <div class="zs-tabs" role="tablist" aria-label="商城分类" data-page-node-id="w1qbM59CIoTlG1nS5Fld7k">
       <button class="zs-tab" role="tab" id="zs-tab-products" aria-selected="true" aria-controls="zs-panel" data-tab="products" data-page-node-id="gMlG6eImnoE8rAdo1QdvHp">户外装备 <b id="zs-tab-pcount" data-page-node-id="bdZzsYCh1EkdahlTKsLNFJ"></b></button>
+      <button class="zs-tab" role="tab" id="zs-tab-channels" aria-selected="false" aria-controls="zs-panel" data-tab="channels" data-page-node-id="QMmGoszwNOm9SE7DGBhLvX">国内购买 · 淘宝 <b id="zs-tab-ccount" data-page-node-id="201iWOcX8pevPCbYenmJLJ"></b></button>
       <button class="zs-tab" role="tab" id="zs-tab-services" aria-selected="false" aria-controls="zs-panel" data-tab="services" data-page-node-id="QMmGoszwNOm9SE7DGBhLvY">住宿与户外服务 <b id="zs-tab-scount" data-page-node-id="201iWOcX8pevPCbYenmJLK"></b></button>
     </div>
 
@@ -221,23 +216,7 @@
       <div class="zs-grid" id="zs-grid" aria-live="polite" data-page-node-id="wHDZuLVoZk8T0R8vhKorvS"></div>
     </div>
 
-    <section class="zs-notes" aria-label="商业数据口径说明" data-page-node-id="2IIvw5byONW1uMrI5QqNF5">
-      <div data-page-node-id="VBo0LAtPpXkgxABxyY7in2">
-        <h2 data-page-node-id="54wHwPRPhPDzA88tW54RMt">数据来源与口径</h2>
-        <ul data-page-node-id="V2Eaflf5SHG74d0FIS6lSG">
-          <li data-page-node-id="h6iMwSyGrzVbQGy5hT0mUO">商品：Decathlon（迪卡侬）与 Black Diamond 官方商城公开商品页；价格、规格与在售状态来自官方商品接口，快照日期 <span id="zs-snap-inline" data-page-node-id="oeF4BfMkgWajyBz4eOspy7">—</span>。</li>
-          <li data-page-node-id="y1JilFv1c1AitxqokUACWn">服务：Recreation.gov 与 TravelYosemite.com 官方页面；营地坐标来自官方页面数据，价格以官方页面为准。</li>
-          <li data-page-node-id="q4Nxwac8XnHbGupBjpXlfK">所有条目均标记为“官方直营 · 外部购买”或“官方平台 · 外部预订”，不冒充 ZENITH 自营商品或自营库存。</li>
-          <li data-page-node-id="PyINnKJmmok6zVoy237JLd">本页未接入联盟佣金、转化回传或结算数据；不展示任何成交额、佣金或收入数字。</li>
-          <li data-page-node-id="provnote0000000000000001">数据可信度（provenance）：每个条目带 <strong style="color:var(--zs-ink)">REAL / DEMO / INFERRED / UNKNOWN</strong> 标记。当前商品与服务全部为 <strong style="color:var(--zs-ink)">REAL · 官方外链</strong>（品牌/官方平台公开页面快照）；<strong style="color:var(--zs-ink)">DEMO</strong> 表示演示数据，本页未使用。</li>
-        </ul>
-      </div>
-      <div class="zs-localstats" data-page-node-id="ewl4BP6p7jSRWMuiHMUunL">
-        <h2 data-page-node-id="a1vA46juKMykeVg5DBmXBP">本机跳转记录</h2>
-        <strong id="zs-click-count" data-page-node-id="usmLDFQnWmVlV0ac59B3DE">0</strong>
-        <p data-page-node-id="Lg3n4MCc3LJsDzWYvYG9bz">仅统计<strong style="display:inline;font-size:12px" data-page-node-id="BAmqjSRn6GH2w3YjmD8kLs">当前浏览器</strong>点击外链的次数（保存于 localStorage），不代表成交、订单或收入。</p>
-        <button type="button" id="zs-clear-clicks" data-page-node-id="5fAZQf2wAgeVAsfh1knzvb">清空本机记录</button>
-      </div>
+    <section class="zs-notes" aria-label="本机跳转记录">      <div class="zs-localstats" style="max-width:320px">        <h2>本机跳转记录</h2>        <strong id="zs-click-count">0</strong>        <p>当前浏览器点击外链的次数（保存于 localStorage）。</p>        <button type="button" id="zs-clear-clicks">清空本机记录</button>      </div>
     </section>
   </main>
 </div>
@@ -262,6 +241,17 @@
     });
   }
   function money(n){ return '$' + Number(n).toFixed(2); }
+  function cny(n){ return '¥' + Number(n).toFixed(0); }
+  // 人民币参考价：优先读目录折算字段，缺失时按目录公布汇率兜底（不冒充结算价）。
+  function fxRate(){ return (CATALOG && CATALOG.fx && CATALOG.fx.rate) || 6.711881; }
+  function priceCny(p){ return p.price_cny != null ? p.price_cny : (p.price != null ? Number(p.price) * fxRate() : null); }
+  function priceHtml(p){
+    if (p.entry_type === 'marketplace_search') return '<div class="zs-price">平台实时价 <small>CNY</small></div>';
+    var v = priceCny(p);
+    return '<div class="zs-price">' + (v != null ? cny(v) : '—') +
+      (p.price != null ? '<small>≈ ' + money(p.price) + ' USD</small>' : '<small>CNY</small>') + '</div>';
+  }
+  function isChannel(p){ return p.entry_type === 'marketplace_search'; }
   function $(id){ return document.getElementById(id); }
 
   // 数据可信度（provenance）：REAL=官方外链快照 / DEMO=演示数据 / INFERRED=推断 / UNKNOWN=未核实
@@ -319,20 +309,26 @@
   }
 
   function productCard(p){
-    var was = p.compare_at_price ? '<span class="zs-was">原价 ' + money(p.compare_at_price) + '</span>' : '';
+    var channel = isChannel(p);
+    var was = p.compare_at_price_cny ? '<span class="zs-was">原价 ' + cny(p.compare_at_price_cny) + '</span>' : '';
+    var media = p.image
+      ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">'
+      : '';
+    var imgNote = channel && p.image ? '<span class="zs-img-note">同类装备示意图</span>' : '';
+    var badge = channel ? '国内购买 · 淘宝搜索' : '官方直营 · 外部购买';
+    var stock = channel ? '' :
+      '<span class="zs-stock' + (p.in_stock ? '' : ' zs-stock--out') + '">' + (p.in_stock ? '有货' : '官方缺货') + '</span>';
     return '<article class="zs-card" data-open="' + esc(p.id) + '" tabindex="0" role="button" aria-label="查看 ' + esc(p.name) + ' 详情">' +
-      '<div class="zs-media zs-media--product">' +
-        (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' : '') +
-        '<span class="zs-badge">官方直营 · 外部购买</span>' +
-        '<span class="zs-stock' + (p.in_stock ? '' : ' zs-stock--out') + '">' + (p.in_stock ? '有货' : '官方缺货') + '</span>' +
+      '<div class="zs-media zs-media--product">' + media +
+        '<span class="zs-badge">' + badge + '</span>' + stock + imgNote +
       '</div>' +
       '<div class="zs-body">' +
         '<div class="zs-meta"><span>' + esc(p.category_label) + '</span><span>' + esc(p.brand) + '</span></div>' +
         provBadge(p.provenance) +
         '<h3>' + esc(p.name) + '</h3>' +
         '<p class="zs-sum">' + esc(p.summary_zh) + '</p>' +
-        '<div class="zs-foot"><div><div class="zs-price">' + money(p.price) + '<small>USD</small></div>' + was + '</div>' +
-        '<button type="button" class="zs-btn zs-btn--sm" data-buy="' + esc(p.id) + '">官方购买 ↗</button></div>' +
+        '<div class="zs-foot"><div>' + priceHtml(p) + was + '</div>' +
+        '<button type="button" class="zs-btn zs-btn--sm" data-buy="' + esc(p.id) + '">' + (channel ? '去淘宝看看 ↗' : '官方购买 ↗') + '</button></div>' +
       '</div></article>';
   }
 
@@ -347,23 +343,24 @@
         provBadge(s.provenance) +
         '<h3>' + esc(s.name) + '</h3>' +
         '<p class="zs-sum">' + esc(s.summary_zh) + '</p>' +
-        '<div class="zs-srange"><span>参考价格</span>' + esc(s.price_range) + '</div>' +
+        '<div class="zs-srange"><span>参考价格</span>' + esc(s.price_range_cny || s.price_range) + '</div>' +
         '<div class="zs-foot"><button type="button" class="zs-btn zs-btn--sm" data-book="' + esc(s.id) + '">官方预订 ↗</button>' +
         '<button type="button" class="zs-btn zs-btn--ghost zs-btn--sm" data-open="' + esc(s.id) + '">详情</button></div>' +
       '</div></article>';
   }
 
   function filteredProducts(){
-    var list = (CATALOG.products || []).slice();
+    var list = (CATALOG.products || []).filter(function(p){ return !isChannel(p); });
     if (state.category !== 'all') list = list.filter(function(p){ return p.category === state.category; });
     if (state.brand !== 'all') list = list.filter(function(p){ return p.brand === state.brand; });
     if (state.inStock) list = list.filter(function(p){ return p.in_stock; });
     var q = state.q.trim().toLowerCase();
     if (q) list = list.filter(function(p){
-      return (p.name + ' ' + p.brand + ' ' + p.category_label + ' ' + p.summary_zh).toLowerCase().indexOf(q) > -1;
+      return (p.name + ' ' + p.brand + ' ' + p.category_label + ' ' + (p.summary_zh || '')).toLowerCase().indexOf(q) > -1;
     });
-    if (state.sort === 'price-asc') list.sort(function(a,b){ return a.price - b.price; });
-    if (state.sort === 'price-desc') list.sort(function(a,b){ return b.price - a.price; });
+    var pv = function(p){ var v = priceCny(p); return v != null ? v : Infinity; };
+    if (state.sort === 'price-asc') list.sort(function(a,b){ return pv(a) - pv(b); });
+    if (state.sort === 'price-desc') list.sort(function(a,b){ return (pv(b) === Infinity ? -Infinity : pv(b)) - (pv(a) === Infinity ? -Infinity : pv(a)); });
     return list;
   }
 
@@ -399,32 +396,38 @@
 
   function render(){
     if (!CATALOG) return;
-    var isP = state.tab === 'products';
+    var all = CATALOG.products || [];
+    var official = all.filter(function(p){ return !isChannel(p); });
+    var channels = all.filter(isChannel);
+    var isP = state.tab === 'products', isC = state.tab === 'channels';
     $('zs-product-tools').style.display = isP ? '' : 'none';
     var grid = $('zs-grid');
-    if (isP){
+    if (isC){
+      grid.innerHTML = channels.length ? channels.map(productCard).join('') : '<div class="zs-empty" style="grid-column:1/-1">暂无国内购买入口。</div>';
+    } else if (isP){
       var list = filteredProducts();
-      $('zs-count').textContent = '显示 ' + list.length + ' / ' + CATALOG.products.length + ' 件商品';
+      $('zs-count').textContent = '显示 ' + list.length + ' / ' + official.length + ' 件商品';
       grid.innerHTML = list.length ? list.map(productCard).join('') : '<div class="zs-empty" style="grid-column:1/-1">没有符合条件的商品。请调整类别、品牌或搜索关键词。</div>';
     } else {
       var svcs = CATALOG.services || [];
       grid.innerHTML = svcs.length ? svcs.map(serviceCard).join('') : '<div class="zs-empty" style="grid-column:1/-1">暂无已核验的服务条目。</div>';
     }
     $('zs-tab-products').setAttribute('aria-selected', isP ? 'true' : 'false');
-    $('zs-tab-services').setAttribute('aria-selected', isP ? 'false' : 'true');
-    $('zs-panel').setAttribute('aria-labelledby', isP ? 'zs-tab-products' : 'zs-tab-services');
+    $('zs-tab-channels').setAttribute('aria-selected', isC ? 'true' : 'false');
+    $('zs-tab-services').setAttribute('aria-selected', (isP || isC) ? 'false' : 'true');
+    $('zs-panel').setAttribute('aria-labelledby', isP ? 'zs-tab-products' : (isC ? 'zs-tab-channels' : 'zs-tab-services'));
     observeImpressions();
   }
 
   function buildFilters(){
     var cats = [];
-    CATALOG.products.forEach(function(p){
+    (CATALOG.products || []).filter(function(p){ return !isChannel(p); }).forEach(function(p){
       if (!cats.some(function(c){ return c.key === p.category; })) cats.push({ key: p.category, label: p.category_label });
     });
     $('zs-cats').innerHTML = '<button type="button" class="zs-cat" data-cat="all" aria-pressed="true">全部品类</button>' +
       cats.map(function(c){ return '<button type="button" class="zs-cat" data-cat="' + esc(c.key) + '" aria-pressed="false">' + esc(c.label) + '</button>'; }).join('');
     var brands = [];
-    CATALOG.products.forEach(function(p){ if (brands.indexOf(p.brand) < 0) brands.push(p.brand); });
+    (CATALOG.products || []).filter(function(p){ return !isChannel(p); }).forEach(function(p){ if (brands.indexOf(p.brand) < 0) brands.push(p.brand); });
     brands.forEach(function(b){
       var o = document.createElement('option'); o.value = b; o.textContent = b; $('zs-brand').appendChild(o);
     });
@@ -433,7 +436,7 @@
   function detailHtml(item){
     var isP = item.kind === 'product';
     var media = item.image
-      ? '<div class="zs-dhero' + (isP ? ' zs-dhero--product' : '') + '"><img src="' + esc(item.image) + '" alt="' + esc(item.name) + '"></div>'
+      ? '<div class="zs-dhero' + (isP ? ' zs-dhero--product' : '') + '"><img src="' + esc(item.image) + '" alt="' + esc(item.name) + '">' + (isChannel(item) ? '<span class="zs-img-note">同类装备示意图</span>' : '') + '</div>'
       : '<div class="zs-dhero zs-media--empty"><svg class="zs-ph-ico" viewBox="0 0 34 34" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M3 26 12 11l5 8 4-6 10 13"/><path d="M6 29c5-2 9 2 14 0s7 1 8 0"/></g></svg><span class="zs-ph-type">' + esc(item ? item.service_type : '') + '</span></div>';
     var rows, desc, actions;
     if (isP){
@@ -441,7 +444,7 @@
         return esc(o.name) + '：' + (o.values || []).map(esc).join(' / ') + (o.value_count > (o.values || []).length ? ' 等 ' + o.value_count + ' 项' : '');
       }).join('<br>') || '以官方页面为准';
       rows = [
-        ['品牌', item.brand],
+        ['品牌', isChannel(item) ? '淘宝（第三方平台）' : item.brand],
         ['品类', item.category_label],
         ['商家 / 来源', item.merchant],
         ['价格来源', item.source_label || '品牌官方商城快照'],
@@ -449,14 +452,13 @@
         ['可选规格', opt],
         ['数据可信度', prov(item.provenance).label],
         ['价格核实日期', item.updated_at],
-        ['联盟关系', affiliateLabel()],
-        ['跳转目标', hostOf(item.url) + '（外部官方网站）']
+        ['跳转目标', hostOf(item.url) + (isChannel(item) ? '（第三方平台搜索页）' : '（外部官方网站）')]
       ];
-      desc = '<div class="zs-dsec"><h3>商品介绍</h3><p>' + esc(item.summary_zh) + '</p>' +
+      desc = '<div class="zs-dsec"><h3>' + (isChannel(item) ? '渠道说明' : '商品介绍') + '</h3><p>' + esc(item.summary_zh) + '</p>' +
         (item.official_description ? '<p class="zs-orig">官方页面描述（英文原文摘录）：' + esc(item.official_description) + '…</p>' : '') + '</div>' + provSection(item);
       actions = '<div class="zs-dactions">' +
-        '<a class="zs-btn" data-buy="' + esc(item.id) + '" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">前往官方商城购买 ↗</a>' +
-        '<span class="zs-note">将在新窗口打开 ' + esc(item.merchant) + ' 商品页；价格与库存以该页面为准，ZENITH 不参与支付与售后。</span></div>';
+        '<a class="zs-btn" data-buy="' + esc(item.id) + '" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + (isChannel(item) ? '前往淘宝搜索 ↗' : '前往官方商城购买 ↗') + '</a>' +
+        '<span class="zs-note">' + (isChannel(item) ? '打开淘宝实时搜索结果，商品、价格与售后以平台页面为准；链接不含联盟参数。' : '将在新窗口打开 ' + esc(item.merchant) + ' 商品页。') + '</span></div>';
     } else {
       var coord = item.coords ? item.coords.lat + ', ' + item.coords.lng : '官方页面未提供';
       rows = [
@@ -471,7 +473,7 @@
         ['跳转目标', hostOf(item.url) + '（外部官方平台）']
       ];
       desc = '<div class="zs-dsec"><h3>服务介绍</h3><p>' + esc(item.summary_zh) + '</p></div>' +
-        '<div class="zs-dsec"><h3>参考价格</h3><p>' + esc(item.price_range) + '（' + esc(item.currency) + '）</p></div>' +
+        '<div class="zs-dsec"><h3>参考价格</h3><p>' + esc(item.price_range_cny || item.price_range) + '</p></div>' +
         '<div class="zs-dsec"><h3>数据来源</h3><p class="zs-orig">' + esc(item.source) + '</p></div>' + provSection(item);
       actions = '<div class="zs-dactions">' +
         '<a class="zs-btn" data-book="' + esc(item.id) + '" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">前往官方页面预订 / 查询 ↗</a>' +
@@ -481,11 +483,11 @@
       '<p class="zs-eyebrow" style="color:var(--zs-muted)">' + (isP ? '商品详情 · 外部购买' : '服务详情 · 外部预订') + '</p>' +
       '<h2 id="zs-modal-title">' + esc(item.name) + '</h2>' +
       (item.name_zh ? '<p class="zs-dsub">' + esc(item.name_zh) + '</p>' : '') +
-      '<div class="zs-dprice"><strong>' + (isP ? money(item.price) : esc(item.price_range)) + '</strong>' +
-        (isP ? '<small style="color:var(--zs-faint)">' + esc(item.currency) + '</small>' +
-          (item.compare_at_price ? '<span style="text-decoration:line-through">原价 ' + money(item.compare_at_price) + '</span>' : '') +
-          (item.in_stock ? '' : '<span style="color:var(--zs-danger)">官方页面显示缺货</span>')
-          : '<span>' + esc(item.currency) + '</span>') +
+      '<div class="zs-dprice"><strong>' + (isP ? (isChannel(item) ? '平台实时价' : cny(priceCny(item))) : esc(item.price_range_cny || item.price_range)) + '</strong>' +
+        (isP ? '<small style="color:var(--zs-faint)">' + (isChannel(item) ? '以淘宝实时结果为准' : '≈ ' + money(item.price) + ' USD · 折算参考价') + '</small>' +
+          (item.compare_at_price_cny ? '<span style="text-decoration:line-through">原价 ' + cny(item.compare_at_price_cny) + '</span>' : '') +
+          (!isChannel(item) && !item.in_stock ? '<span style="color:var(--zs-danger)">官方页面显示缺货</span>' : '')
+          : '<span>以官方页面为准</span>') +
       '</div>' +
       '<dl class="zs-dgrid">' + rows.map(function(r){ return '<div><dt>' + esc(r[0]) + '</dt><dd>' + (r[0] === '可选规格' ? r[1] : esc(r[1])) + '</dd></div>'; }).join('') + '</dl>' +
       desc + actions + '</div>';
@@ -554,10 +556,11 @@
     .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(data){
       CATALOG = data;
-      $('zs-tab-pcount').textContent = String((data.products || []).length);
+      $('zs-tab-pcount').textContent = String((data.products || []).filter(function(p){ return p.entry_type !== 'marketplace_search'; }).length);
+      $('zs-tab-ccount').textContent = String((data.products || []).filter(function(p){ return p.entry_type === 'marketplace_search'; }).length);
       $('zs-tab-scount').textContent = String((data.services || []).length);
       $('zs-snapshot-chip').innerHTML = '<i class="zs-dot zs-dot--muted"></i>数据快照 ' + esc(data.snapshot_at);
-      $('zs-snap-inline').textContent = data.snapshot_at;
+      if ($('zs-snap-inline')) $('zs-snap-inline').textContent = data.snapshot_at;
       $('zs-click-count').textContent = String(loadClicks().length);
       buildFilters();
       render();
@@ -567,5 +570,6 @@
     });
 })();
 </script>
-<script src="/topbar-plus.js" defer></script></body>
+<script src="/topbar-plus.js" defer></script><script src="/zenith-rail.js" defer></script>
+</body>
 </html>

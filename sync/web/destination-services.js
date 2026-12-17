@@ -44,14 +44,17 @@
   }
 
   function serviceCard(s, affiliate) {
-    return '<div style="border:1px solid #2a2a2a;border-radius:12px;padding:12px;background:#141517">' +
+    var photo = s.image
+      ? '<img src="' + esc(s.image) + '" alt="' + esc(s.name) + '" loading="lazy" style="width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:10px;display:block;background:#0f1011">'
+      : '';
+    return '<div style="border:1px solid #2a2a2a;border-radius:12px;padding:12px;background:#141517">' + photo +
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">' +
       '<span style="font-size:11px;letter-spacing:.08em;color:#a0a0a0;text-transform:uppercase">' + esc(s.service_type) + '</span>' +
       '<span style="font-size:11px;color:#defb81">' + esc((s.provenance || 'UNKNOWN') + ' · 官方外链') + '</span></div>' +
       '<div style="font-size:14px;margin-top:6px;font-weight:600">' + esc(s.name) + '</div>' +
       (s.name_zh ? '<div style="font-size:12px;color:#a0a0a0;margin-top:2px">' + esc(s.name_zh) + '</div>' : '') +
       '<div style="font-size:12px;color:#a0a0a0;margin-top:4px;line-height:1.6">' + esc(s.summary_zh) + '</div>' +
-      '<div style="font-size:12px;color:#d8d8d0;margin-top:8px">' + esc(s.price_range) + '</div>' +
+      '<div style="font-size:12px;color:#d8d8d0;margin-top:8px">' + esc(s.price_range_cny || s.price_range) + '</div>' +
       '<div style="font-size:11px;color:#6f7070;margin-top:6px;line-height:1.6">跳转 ' + esc(hostOf(s.url)) + ' · ' + esc(affiliate) + '</div>' +
       '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" data-strack="' + esc(s.id) +
         '" style="display:inline-block;margin-top:10px;padding:8px 14px;background:#f0ff24;color:#08090a;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none">官方预订 / 查询 ↗</a>' +
@@ -68,7 +71,9 @@
     var services = catalog.services || [];
 
     // 区域匹配：按路线 region 精确匹配 catalog 中 service.region，绝不跨区硬塞。
-    var region = route && route.region ? route.region : "";
+    var rawRegion = route && route.region ? route.region : "";
+    var REGION_FIX = { "台湾": "中国台湾", "香港": "中国香港", "内地": "中国内地" };
+    var region = REGION_FIX[rawRegion] || rawRegion;
     var matched = services.filter(function (s) { return s.region === region; });
 
     if (!matched.length) {

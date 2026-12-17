@@ -82,7 +82,7 @@
     </div>
   </div>
 
-  <p class="note">数据来自 <code>GET /api/click/stats</code>（只读聚合接口），口径分为三层且<strong>互不混淆</strong>：<strong>点击数据</strong>（本看板：曝光 / 详情查看 / 外链点击，均为站内匿名行为事实，去重 <code>event_id</code>）、<strong>联盟平台数据</strong>（当前未接入，见下方「联盟渠道接入状态」）、<strong>实际结算数据</strong>（当前未接入，见「联盟成交（真实回传）」）。本看板<strong>不代表成交、订单或收入</strong>；不展示任何金额、佣金或用户标识字段。</p>
+  <p class="note">数据来自 <code>GET /api/click/stats</code>。三层口径：站内点击数据 / 联盟平台数据（未接入）/ 实际结算数据（未接入）。</p>
 
   <div id="token-box">
     <label for="admin-token">管理员令牌（X-Admin-Token）</label>
@@ -103,7 +103,7 @@
     <div class="card">
       <h2>事件构成（曝光 / 详情查看 / 外链点击）</h2>
       <div id="by-event"></div>
-      <p class="mini">全部事件总数 <strong id="ev-total">—</strong>（曝光与详情查看是站内行为，<strong>不等于点击，更不等于成交</strong>）</p>
+      <p class="mini">全部事件总数 <strong id="ev-total">—</strong></p>
     </div>
     <div class="card">
       <h2>按来源渠道（source · 外链点击）</h2>
@@ -310,6 +310,8 @@
         '<div><dt>商品最近更新</dt><dd>' + esc(latest || '—') + '</dd></div>' +
         '<div><dt>来源状态（provenance）</dt><dd>' + esc(provText || '—') + '</dd></div>' +
         '<div><dt>价格/库存来源</dt><dd>品牌与官方平台公开页面快照；以官方页面为准</dd></div>' +
+        '<div><dt>国内购买渠道</dt><dd>' + esc(((c.marketplace_status && c.marketplace_status.platforms) || []).join('、') || '未接入') + '（' + prods.filter(function (x) { return x.entry_type === 'marketplace_search'; }).length + ' 个品类入口）</dd></div>' +
+        '<div><dt>展示币种</dt><dd>' + esc(c.display_currency || 'USD') + ' · 1 ' + esc((c.fx && c.fx.base) || 'USD') + ' = ' + esc((c.fx && c.fx.rate) || '—') + ' CNY（' + esc((c.fx && c.fx.updated_at_utc) || '—') + '）</dd></div>' +
       '</dl>';
   }
 
@@ -414,5 +416,6 @@
   Promise.all([loadCatalog(), loadRoutes()]).then(load);
 })();
 </script>
+<script src="/zenith-rail.js" defer></script>
 </body>
 </html>

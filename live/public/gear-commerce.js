@@ -35,6 +35,9 @@
     });
   }
   function money(n) { return "$" + Number(n).toFixed(2); }
+  function cny(n){ return '¥' + Number(n).toFixed(0); }
+  function priceCny(p){ return p.price_cny != null ? p.price_cny : Number(p.price) * ((catalogFx && catalogFx.rate) || 6.711881); }
+  var catalogFx = null;
   function hostOf(u) {
     try { return new URL(u, location.origin).host; } catch (e) { return "官方页面"; }
   }
@@ -69,8 +72,8 @@
       '<div style="font-size:14px;margin-top:6px;font-weight:600">' + esc(p.name) + '</div>' +
       '<div style="font-size:12px;color:#a0a0a0;margin-top:2px">' + esc(p.brand) + ' · ' + esc(p.category_label) + '</div>' +
       '<div style="font-size:11.5px;color:#a0a0a0;margin-top:6px;line-height:1.6">推荐说明：' + esc(p.summary_zh || '官方页面摘要缺失') + '</div>' +
-      '<div style="font-size:16px;font-weight:700;margin-top:8px">' + money(p.price) +
-        '<span style="font-size:11px;color:#a0a0a0;margin-left:4px">USD · 官方快照价</span></div>' +
+      '<div style="font-size:16px;font-weight:700;margin-top:8px">' + cny(priceCny(p)) +
+        '<span style="font-size:11px;color:#a0a0a0;margin-left:4px">≈ ' + money(p.price) + ' USD · 折算参考价</span></div>' +
       '<div style="font-size:11px;color:#6f7070;margin-top:6px;line-height:1.7">' +
         '价格来源：' + esc(p.source_label || '品牌官方商城快照') + ' · 核实于 ' + esc(p.updated_at || '—') + '<br>' +
         '联盟关系：' + esc(affiliate) + ' · 跳转 ' + esc(hostOf(p.url)) +
@@ -87,6 +90,7 @@
   }
 
   function inject(catalog) {
+    catalogFx = catalog && catalog.fx;
     var anchor = document.getElementById("prices");
     if (!anchor) return;
     if (document.getElementById("zs-gear-commerce")) return;
