@@ -265,13 +265,20 @@
     var key = (v && PROV[v]) ? v : 'UNKNOWN';
     return { key: key, label: PROV[key].label, hint: PROV[key].hint };
   }
-  function provBadge(v){
-    var info = prov(v);
+  function provInfo(item){
+    var info = prov(item.provenance);
+    if (isChannel(item)) {
+      return { key: info.key, label: 'REAL · 购买渠道入口', hint: '淘宝公开品类搜索入口：不抓取平台商品、价格或库存，链接不含联盟参数，商品与交易以淘宝页面为准。' };
+    }
+    return info;
+  }
+  function provBadge(v, item){
+    var info = item ? provInfo(item) : prov(v);
     var cls = info.key === 'DEMO' ? ' zs-prov--demo' : (info.key === 'UNKNOWN' || info.key === 'INFERRED' ? ' zs-prov--unknown' : '');
     return '<span class="zs-prov' + cls + '" title="' + esc(info.hint) + '">' + esc(info.label) + '</span>';
   }
   function provSection(item){
-    var info = prov(item.provenance);
+    var info = provInfo(item);
     return '<div class="zs-dsec"><h3>数据可信度</h3><p>' + esc(info.label) + '：' + esc(info.hint) + '</p></div>';
   }
 
@@ -324,7 +331,7 @@
       '</div>' +
       '<div class="zs-body">' +
         '<div class="zs-meta"><span>' + esc(p.category_label) + '</span><span>' + esc(p.brand) + '</span></div>' +
-        provBadge(p.provenance) +
+        provBadge(p.provenance, p) +
         '<h3>' + esc(p.name) + '</h3>' +
         '<p class="zs-sum">' + esc(p.summary_zh) + '</p>' +
         '<div class="zs-foot"><div>' + priceHtml(p) + was + '</div>' +
@@ -450,7 +457,7 @@
         ['价格来源', item.source_label || '品牌官方商城快照'],
         ['库存（官方快照）', item.stock_label],
         ['可选规格', opt],
-        ['数据可信度', prov(item.provenance).label],
+        ['数据可信度', provInfo(item).label],
         ['价格核实日期', item.updated_at],
         ['跳转目标', hostOf(item.url) + (isChannel(item) ? '（第三方平台搜索页）' : '（外部官方网站）')]
       ];
@@ -467,7 +474,7 @@
         ['地理坐标', coord],
         ['商家', item.merchant],
         ['预订方式', item.booking_method],
-        ['数据可信度', prov(item.provenance).label],
+        ['数据可信度', provInfo(item).label],
         ['最后更新', item.updated_at],
         ['联盟关系', affiliateLabel()],
         ['跳转目标', hostOf(item.url) + '（外部官方平台）']
