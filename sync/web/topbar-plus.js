@@ -89,11 +89,11 @@
     'header.zs-top .zn-ai-btn{background:#f0ff24;color:#08090a;height:32px;padding:0 12px;font-size:12px;}' +
 
     /* ---- vanilla assistant widget (new on legacy / shop pages) ---- */
-    '.zn-guide{position:fixed;left:16px;bottom:16px;z-index:60;width:min(560px,calc(100vw - 32px));pointer-events:none;' +
+    '.zn-guide{position:fixed;right:16px;left:auto;bottom:16px;z-index:60;width:min(560px,calc(100vw - 32px));pointer-events:none;' +
     'font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#f3f7f1;' +
     '--zg-raised:rgba(30,51,45,.96);--zg-elev:#263d36;--zg-line:rgba(255,255,255,.14);--zg-line-strong:rgba(255,255,255,.24);' +
     '--zg-ink:#f3f7f1;--zg-muted:#a9beb4;--zg-accent:#ddfb83;--zg-accent-ink:#142219;--zg-warn:#ffcb95;--zg-danger:#ff9d8a;}' +
-    '@media(min-width:640px){.zn-guide{left:24px;bottom:24px;}}' +
+    '@media(min-width:640px){.zn-guide{left:auto;right:24px;bottom:24px;}}' +
     '.zn-guide>*{pointer-events:auto;}' +
     '.zn-guide svg{width:16px;height:16px;background:transparent!important;border-radius:0!important;max-height:none!important;}' +
     '.zn-guide-launch{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;' +
