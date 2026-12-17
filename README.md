@@ -129,13 +129,16 @@ open http://127.0.0.1:3906/admin/clicks.html  # 商业运营后台（点击归�
 生产环境需要 Supabase 项目，在 `sync/` 下执行 `schema.sql` 建表，并设置：
 
 ```bash
-NEXT_PUBLIC_SUPABASE_URL=...        # Supabase 项目 URL
-NEXT_PUBLIC_SUPABASE_ANON_KEY=...   # 匿名 key
-SUPABASE_SERVICE_ROLE_KEY=...       # 仅后端使用，绝不进前端
+NEXT_PUBLIC_SUPABASE_URL=...        # Supabase 项目 URL（公开地址，非敏感）
+NEXT_PUBLIC_SUPABASE_ANON_KEY=...   # 匿名 key（可公开，仅限 RLS 内操作）
+SUPABASE_SERVICE_ROLE_KEY=...       # 仅后端使用，绝不进前端（敏感）
 SYNC_ORIGINS=...                    # 允许的客户端来源，逗号分隔
-ZENITH_LOCAL_DIR=                   # 本地开发留空走 PGlite，生产置空走 Supabase
+ZENITH_LOCAL_DIR=                   # 填路径→走 PGlite 本地库（开发）；生产必须留空→走 Supabase
 ZENITH_ADMIN_TOKEN=...              # 运营看板令牌（/api/click/stats 的 X-Admin-Token；生产必填）
 ```
+
+> 说明：`NEXT_PUBLIC_*` 前缀的变量会被打包进前端，仅用于**非敏感**的公开地址（Supabase URL / anon key）。
+> `SUPABASE_SERVICE_ROLE_KEY` 与 `ZENITH_ADMIN_TOKEN` 属于敏感值，**绝不能**加 `NEXT_PUBLIC_` 前缀。
 
 **敏感信息绝不提交到公开仓库**。参见 `.gitignore`（已排除 `.env`、`node_modules`、本地库）。
 

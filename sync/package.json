@@ -2,6 +2,9 @@
   "name": "zenith-expedition-sync",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=18.18.0"
+  },
   "scripts": {
     "build": "next build",
     "start": "next start -H 127.0.0.1 -p 3905",
