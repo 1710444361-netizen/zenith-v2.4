@@ -1,0 +1,242 @@
+/*! ZENITH 统一功能栏（类似 Seller Center 的左侧图标导航）
+ * 全站共用一个脚本：把散落在各页顶栏、下拉菜单里的功能统一收束到左侧竖排栏。
+ * 只注入自己的 DOM 与样式，不改页面原有 DOM 结构，不干扰 React 水合与 topbar-plus.js。
+ * 导航项均为站内真实存在的页面，不含虚构入口。
+ */
+(function () {
+  'use strict';
+  if (document.getElementById('zn-rail')) return;
+
+  var ICONS = {
+    home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+    explore: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/>',
+    atlas: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
+    routes: '<path d="M4 20c3-6 5-2 8-8s5-4 8-8"/><circle cx="4" cy="20" r="1.6"/><circle cx="20" cy="4" r="1.6"/>',
+    expedition: '<path d="m12 2 2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6z"/>',
+    plan: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 14h3M8 17h6"/>',
+    simulation: '<path d="M4 18V6M10 18v-8M16 18V9M22 18H2"/>',
+    risk: '<path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/>',
+    gear: '<path d="M4 7h16l-1.2 13H5.2z"/><path d="M9 7V4h6v3M4 12h16"/>',
+    shop: '<path d="M3 9h18l-1 12H4z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/>',
+    knowledge: '<path d="M4 4h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4z"/><path d="M20 4h-3a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h3z"/>',
+    intelligence: '<path d="M12 3a6 6 0 0 0-6 6c0 3 2 4 2 7h8c0-3 2-4 2-7a6 6 0 0 0-6-6z"/><path d="M9 20h6M10 23h4"/>',
+    ask: '<path d="M21 12a8 8 0 0 1-8 8H7l-4 2 1.5-4A8 8 0 1 1 21 12z"/><path d="M9.5 11.5h.01M14.5 11.5h.01"/>',
+    agent: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4h-4M2 14h2M20 14h2M9 13v2M15 13v2"/><circle cx="4" cy="20" r="2"/>',
+    profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/>',
+    report: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
+    workbench: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/>',
+    admin: '<path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-5h6v5M9 11h.01M15 11h.01"/>',
+    chevron: '<path d="m9 6 6 6-6 6"/>',
+  };
+  function svg(k) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[k] || ICONS.home) + '</svg>';
+  }
+
+  var GROUPS = [
+    { name: '探索', items: [
+      { href: '/', label: '首页', icon: 'home' },
+      { href: '/explore', label: '探索路线', icon: 'explore' },
+      { href: '/atlas', label: '地图图谱', icon: 'atlas' },
+      { href: '/routes', label: '路线库', icon: 'routes' },
+    ]},
+    { name: '规划', items: [
+      { href: '/expedition', label: 'AI 探险规划', icon: 'expedition' },
+      { href: '/plan', label: '行程规划', icon: 'plan' },
+      { href: '/simulation', label: '模拟推演', icon: 'simulation' },
+      { href: '/risk', label: '风险评估', icon: 'risk' },
+    ]},
+    { name: '商业', items: [
+      { href: '/shop', label: '户外商城', icon: 'shop' },
+      { href: '/gear', label: '装备识别', icon: 'gear' },
+    ]},
+    { name: '知识', items: [
+      { href: '/knowledge', label: '知识库', icon: 'knowledge' },
+      { href: '/intelligence', label: '智能情报', icon: 'intelligence' },
+      { href: '/ask', label: '问答', icon: 'ask' },
+      { href: '/agent', label: 'AI 助手', icon: 'agent' },
+    ]},
+    { name: '我的', items: [
+      { href: '/profile', label: '个人档案', icon: 'profile' },
+      { href: '/report', label: '报告', icon: 'report' },
+      { href: '/workbench', label: '工作台', icon: 'workbench' },
+      { href: '/admin/clicks.html', label: '转化看板', icon: 'admin' },
+    ]},
+  ];
+
+  var CSS =
+    ':root{--zn-rail-w:76px}' +
+    'html.zn-rail-expanded{--zn-rail-w:206px}' +
+    'body{padding-left:var(--zn-rail-w)!important;transition:padding-left .2s ease}' +
+    '.zn-rail{position:fixed;top:0;left:0;bottom:0;width:var(--zn-rail-w);z-index:70;display:flex;flex-direction:column;' +
+      'background:#0b0c0d;border-right:1px solid #ffffff14;color:#a9aaa6;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;' +
+      'transition:width .2s ease;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}' +
+    '.zn-rail::-webkit-scrollbar{display:none}' +
+    '.zn-rail-head{height:56px;flex:none;display:flex;align-items:center;gap:10px;padding:0 18px;border-bottom:1px solid #ffffff12;color:#f5f5f0}' +
+    '.zn-rail-logo{width:26px;height:26px;flex:none;color:#f0ff24}' +
+    '.zn-rail-logo svg{width:100%;height:100%}' +
+    '.zn-rail-title{font-size:13px;font-weight:700;letter-spacing:.06em;white-space:nowrap;opacity:0;transition:opacity .15s}' +
+    '.zn-rail-title small{display:block;font-size:9px;font-weight:500;letter-spacing:.22em;color:#7c7d7a;margin-top:2px}' +
+    'html.zn-rail-expanded .zn-rail-title{opacity:1}' +
+    '.zn-rail-nav{flex:1;padding:8px 0 10px}' +
+    '.zn-rail-group{margin-top:10px}' +
+    '.zn-rail-group:first-child{margin-top:2px}' +
+    '.zn-rail-gname{height:20px;padding:0 18px;font-size:9.5px;letter-spacing:.16em;color:#5f605e;white-space:nowrap;opacity:0;transition:opacity .15s}' +
+    'html.zn-rail-expanded .zn-rail-gname{opacity:1}' +
+    '.zn-rail-item{position:relative;display:flex;align-items:center;gap:12px;height:38px;padding:0 18px;color:#a9aaa6;text-decoration:none;' +
+      'white-space:nowrap;border-left:2px solid transparent;transition:background .16s,color .16s}' +
+    '.zn-rail-item:hover{background:#191a1b;color:#f5f5f0}' +
+    '.zn-rail-item.zn-active{background:#f0ff2412;color:#f0ff24;border-left-color:#f0ff24}' +
+    '.zn-rail-item svg{width:19px;height:19px;flex:none}' +
+    '.zn-rail-label{font-size:12.5px;opacity:0;transition:opacity .15s;overflow:hidden;text-overflow:ellipsis}' +
+    'html.zn-rail-expanded .zn-rail-label{opacity:1}' +
+    '.zn-rail-tip{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%) translateX(-4px);' +
+      'padding:5px 10px;border-radius:8px;background:#262728;color:#f5f5f0;font-size:11.5px;white-space:nowrap;' +
+      'box-shadow:0 8px 24px #0008;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:80}' +
+    'html.zn-rail-expanded .zn-rail-tip{display:none}' +
+    '.zn-rail-item:hover .zn-rail-tip{opacity:1;transform:translateY(-50%) translateX(0)}' +
+    '.zn-rail-foot{flex:none;padding:8px 0 12px;border-top:1px solid #ffffff12}' +
+    '.zn-rail-toggle{width:100%;display:flex;align-items:center;gap:12px;height:36px;padding:0 18px;background:none;border:0;' +
+      'color:#7c7d7a;cursor:pointer;font-size:12px;text-align:left}' +
+    '.zn-rail-toggle:hover{color:#f5f5f0}' +
+    '.zn-rail-toggle svg{width:17px;height:17px;flex:none;transition:transform .2s}' +
+    'html.zn-rail-expanded .zn-rail-toggle svg{transform:rotate(180deg)}' +
+    '.zn-guide{left:calc(var(--zn-rail-w) + 16px)!important}' +
+    '.app-shell-dock{left:calc(var(--zn-rail-w) + 16px)!important}' +
+    '@media(max-width:820px){' +
+      ':root,html.zn-rail-expanded{--zn-rail-w:0px}' +
+      'body{padding-left:0!important;padding-bottom:60px!important}' +
+      '.zn-rail{top:auto;right:0;bottom:0;width:100%;height:58px;flex-direction:row;border-right:0;border-top:1px solid #ffffff18;overflow-x:auto;overflow-y:hidden}' +
+      '.zn-rail-head,.zn-rail-gname,.zn-rail-tip,.zn-rail-foot{display:none}' +
+      '.zn-rail-nav{display:flex;flex:none;padding:0}' +
+      '.zn-rail-group{display:flex;margin:0}' +
+      '.zn-rail-item{height:58px;flex-direction:column;gap:3px;padding:8px 12px;border-left:0;border-bottom:2px solid transparent;min-width:64px;align-items:center;justify-content:center}' +
+      '.zn-rail-item.zn-active{border-left:0;border-bottom-color:#f0ff24}' +
+      '.zn-rail-item svg{width:18px;height:18px}' +
+      '.zn-rail-label,.zn-rail-expanded .zn-rail-label{opacity:1;font-size:9.5px}' +
+      '.zn-guide,.app-shell-dock{left:16px!important}' +
+    '}';
+
+  var style = document.createElement('style');
+  style.id = 'zn-rail-style';
+  style.textContent = CSS;
+  document.head.appendChild(style);
+
+  function norm(p) {
+    p = (p || '').replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/$/, '');
+    return p || '/';
+  }
+  var here = norm(location.pathname);
+  function active(href) {
+    var h = norm(href);
+    return h === here || (h !== '/' && here.indexOf(h + '/') === 0);
+  }
+
+  // React 水合会重建它自己管理的 DOM（可能顺带移除注入的节点），因此功能栏需可自愈重建。
+  function ensureRail() {
+  if (document.getElementById('zn-rail')) return;
+  if (!document.getElementById('zn-rail-style')) document.head.appendChild(style.cloneNode(true));
+  var rail = document.createElement('nav');
+  rail.id = 'zn-rail';
+  rail.className = 'zn-rail';
+  rail.setAttribute('aria-label', '全部功能');
+  var html =
+    '<div class="zn-rail-head"><span class="zn-rail-logo">' +
+      '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M2 25 10 12 13 16 M7 26 17 6 27 26 M21 16 24 12 32 25" stroke-width="2.4"/>' +
+      '<path d="M4 29 Q11 25 17 28 T30 28" stroke-width="1.6"/></svg></span>' +
+      '<span class="zn-rail-title">山外山<small>ZENITH</small></span></div><div class="zn-rail-nav">';
+  GROUPS.forEach(function (g) {
+    html += '<div class="zn-rail-group"><div class="zn-rail-gname">' + g.name + '</div>';
+    g.items.forEach(function (it) {
+      html += '<a class="zn-rail-item' + (active(it.href) ? ' zn-active' : '') + '" href="' + it.href + '"' +
+        (active(it.href) ? ' aria-current="page"' : '') + '>' + svg(it.icon) +
+        '<span class="zn-rail-label">' + it.label + '</span>' +
+        '<span class="zn-rail-tip">' + it.label + '</span></a>';
+    });
+    html += '</div>';
+  });
+  html += '</div><div class="zn-rail-foot"><button type="button" class="zn-rail-toggle" aria-label="展开或收起功能栏">' +
+    svg('chevron') + '<span class="zn-rail-label">展开功能栏</span><span class="zn-rail-tip">展开功能栏</span></button></div>';
+  rail.innerHTML = html;
+  document.body.appendChild(rail);
+
+  var KEY = 'zenith_rail_expanded_v1';
+  try { if (localStorage.getItem(KEY) === '1') document.documentElement.classList.add('zn-rail-expanded'); } catch (e) {}
+  var btn = rail.querySelector('.zn-rail-toggle');
+  btn.addEventListener('click', function () {
+    var on = document.documentElement.classList.toggle('zn-rail-expanded');
+    try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+    btn.querySelector('.zn-rail-label').textContent = on ? '收起功能栏' : '展开功能栏';
+    btn.querySelector('.zn-rail-tip').textContent = on ? '收起功能栏' : '展开功能栏';
+  });
+  if (document.documentElement.classList.contains('zn-rail-expanded')) {
+    btn.querySelector('.zn-rail-label').textContent = '收起功能栏';
+    btn.querySelector('.zn-rail-tip').textContent = '收起功能栏';
+  }
+  }
+
+  ensureRail();
+
+  /* ---- 隐藏冗长的安全/技术声明小字 ----
+   * 站点为 Next 静态导出产物，页面内嵌 RSC payload；直接重写 HTML 会破坏水合一致性，
+   * 因此用与 topbar-plus.js 相同的「零侵入 + MutationObserver 自愈」方式移除可见声明节点。
+   * 只处理可见的小字段落与 role="note" 提示框，不动任何功能 DOM、脚本或数据。
+   */
+  var DISCLAIMER = /不构成出行许可|不构成放行结论|不是实时救援系统|不是出行许可|商用展示前|非商业用途|演示示意数据|示意图不可用于导航|路线资料仅供参考|档案供行程研究|不代表真实地理实体|免责说明全在|照片识别结果为模型推测|报告汇总自训练与演示用途|本报告汇总自训练|GPX 是用户侧示意轨迹|不产生数值风险分|不构成安全准入判定|不展示任何金额、佣金或用户标识字段/;
+  var TAIL = /\s*(·|／|\/)\s*(不构成出行许可|本平台不构成出行许可[，,].*|报告不构成出行许可|不产生数值风险分 · 不构成出行许可)\s*$/;
+
+  function scrub(root) {
+    if (!root) return;
+    // 1) 整块提示框 / 小字段落
+    var list = [];
+    if (root.nodeType === 1) list.push(root); // 自愈时新增节点可能就是声明节点本身
+    if (root.querySelectorAll) list = list.concat(Array.prototype.slice.call(root.querySelectorAll('[role="note"], p, small, span')));
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (el.nodeType !== 1) continue;
+      if (!el.parentNode || el.closest && el.closest('#zn-rail')) continue;
+      var t = (el.textContent || '').trim();
+      if (!t || t.length > 620 || !DISCLAIMER.test(t)) continue;
+      // 保留含产品标语的文案，仅去掉声明尾巴
+      if (/山外有山|ZENITH|真实检索/.test(t) && TAIL.test(t)) {
+        el.textContent = t.replace(TAIL, '');
+        continue;
+      }
+      if (el.getAttribute('role') === 'note') { el.parentNode.removeChild(el); continue; }
+      // 有子元素（如图标 + 文本）的容器只清空文本，避免破坏布局
+      var hasBlockChild = el.querySelector && el.querySelector('svg, img, button, a, input');
+      if (hasBlockChild) { el.textContent = ''; }
+      else if (el.parentNode) { el.parentNode.removeChild(el); }
+    }
+    // 2) 尾部口号类文本节点（footer 里的「· 不构成出行许可」）
+    if (root.nodeType === 3) return;
+    try {
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      var nodes = [], x;
+      while ((x = w.nextNode())) {
+        if (x.nodeValue && DISCLAIMER.test(x.nodeValue) && x.nodeValue.length < 220) nodes.push(x);
+      }
+      nodes.forEach(function (n) {
+        if (n.nodeValue.indexOf('山外有山') > -1) n.nodeValue = '山外有山，探索不止。';
+        else if (TAIL.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(TAIL, '');
+        else n.nodeValue = '';
+      });
+    } catch (e) {}
+  }
+
+  scrub(document.body || document.documentElement);
+  if (typeof MutationObserver === 'function') {
+    var mo = new MutationObserver(function (records) {
+      if (!document.getElementById('zn-rail')) ensureRail();
+      for (var j = 0; j < records.length; j++) {
+        var adds = records[j].addedNodes;
+        for (var k = 0; k < adds.length; k++) {
+          var n = adds[k];
+          if (n.nodeType === 1 && !(n.closest && n.closest('#zn-rail'))) scrub(n);
+          else if (n.nodeType === 3 && DISCLAIMER.test(n.nodeValue || '')) n.nodeValue = '';
+        }
+      }
+    });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();

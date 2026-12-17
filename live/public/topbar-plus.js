@@ -217,7 +217,7 @@
       '<span class="zn-guide-avatar">' + COMPASS_ICON + '</span>' +
       '<div class="zn-guide-titlebox">' +
       '<p class="zn-guide-title">ZENITH 探险向导</p>' +
-      '<p class="zn-guide-sub">真实检索 · 标注来源 · 不构成出行许可</p>' +
+      '<p class="zn-guide-sub">真实检索 · 标注来源</p>' +
       '</div>' +
       '<button type="button" class="zn-guide-close" data-zn-guide-close aria-label="收起向导">' + X_ICON + '</button>' +
       '</div>' +
