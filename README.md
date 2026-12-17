@@ -90,14 +90,16 @@ work 2/
 │       ├── components/Sync.vue  # App 端同步 UI
 │       ├── store/         # 状态（commerce/creds/green）
 │       └── utils/pro.js   # 户外计算纯函数引擎
-└── evidence/              # AI 协同证据链（7 组）
+└── evidence/              # AI 协同证据链（9 组）
     ├── iteration-01-expedition/
     ├── iteration-02-gear-commerce/
     ├── iteration-03-destination-services/
     ├── iteration-04-topbar-ai/
     ├── iteration-05-sync-fix/
     ├── iteration-06-click-attribution/
-    └── iteration-07-knowledge-rag/
+    ├── iteration-07-knowledge-rag/
+    ├── iteration-08-provenance-regions/
+    └── iteration-09-ops-dashboard/
 ```
 
 ## 本地运行（10 分钟极速复现）
@@ -164,4 +166,4 @@ node smoke.mjs    # 冒烟测试
 - 技术文档：`docs/技术文档.md`
 - 作品介绍：`docs/作品介绍.md`
 - 演示视频脚本：`docs/演示视频脚本.md`
-- AI 协同证据：`evidence/`（7 组迭代的 prompt/响应/bug 修复/测试/截图）
+- AI 协同证据：`evidence/`（9 组迭代：prompt/方案/bug 修复/测试/截图）
