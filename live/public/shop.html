@@ -235,6 +235,7 @@
   </div>
 </div>
 
+<script src="/track.js" defer></script>
 <script>
 (function(){
   var CATALOG = null;
@@ -259,6 +260,10 @@
     try { localStorage.setItem(CLICK_KEY, JSON.stringify(list)); } catch(e){}
     $('zs-click-count').textContent = String(list.length);
     try { window.dispatchEvent(new CustomEvent('zenith:commerce-outbound', { detail: { id: item.id, kind: item.kind } })); } catch(e){}
+    // 服务端归因（可匿名，幂等）：记录点击事实，不冒充成交。
+    if (window.zenithTrack) {
+      window.zenithTrack({ kind: item.kind === 'service' ? 'service' : 'product', ref_id: item.id, source: 'shop' });
+    }
   }
   function itemById(id){
     if (!CATALOG) return null;

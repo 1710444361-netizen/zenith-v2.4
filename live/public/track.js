@@ -1,0 +1,101 @@
+// track.js —— ZENITH 商业点击统一追踪（服务端归因 + 本机离线降级）
+//
+// 目标：把外链点击从「仅存 localStorage」升级为「服务端事件记录」，
+//       用于后续商业归因分析（商品/服务访问、渠道、来源、关联路线）。
+// 约束：
+//  1. 可匿名：不强制登录；带登录 token 时附加 owner_id。
+//  2. 幂等去重：event_id 由客户端 uuid 生成，服务端按主键忽略重复。
+//  3. 不冒充成交：仅记录「点击跳转」这一事实，不标记为购买/订单/收入。
+//  4. 离线降级：服务不可达时写回 localStorage，不丢事件、不报错。
+//  5. 隐私：UA 仅传服务端脱敏，前端不额外采集个人信息。
+
+(function () {
+  "use strict";
+  var ENDPOINT = "/api/click";
+  var FALLBACK_KEY = "zenith_commerce_clicks_v1";
+
+  function uuid() {
+    if (crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      var r = (Math.random() * 16) | 0;
+      var v = c === "x" ? r : (r & 3) | 8;
+      return v.toString(16);
+    });
+  }
+
+  function loadSession() {
+    try {
+      return JSON.parse(
+        sessionStorage.getItem("zenith.sync.session." + location.origin + "/api/sync") ||
+        localStorage.getItem("zenith.sync.session." + location.origin + "/api/sync") || "null"
+      );
+    } catch { return null; }
+  }
+
+  function fallback(payload) {
+    try {
+      var list = JSON.parse(localStorage.getItem(FALLBACK_KEY) || "[]");
+      list.push(payload);
+      if (list.length > 200) list = list.slice(-200);
+      localStorage.setItem(FALLBACK_KEY, JSON.stringify(list));
+    } catch {}
+  }
+
+  function flushFallback() {
+    try {
+      var list = JSON.parse(localStorage.getItem(FALLBACK_KEY) || "[]");
+      if (!list.length) return;
+      // 网络恢复后批量重放离线事件（保持幂等，event_id 已生成）。
+      list.forEach(function (p) { send(p, true); });
+    } catch {}
+  }
+
+  function send(payload, fromFallback) {
+    var info = loadSession();
+    var headers = { "Content-Type": "application/json" };
+    if (info && info.token) headers.Authorization = "Bearer " + info.token;
+    return fetch(ENDPOINT, {
+      method: "POST",
+      headers: headers,
+      body: JSON.stringify(payload),
+      cache: "no-store",
+      credentials: "omit",
+    }).then(function (res) {
+      if (!res.ok) throw Error("HTTP " + res.status);
+      if (fromFallback) {
+        // 重放成功后从离线队列移除
+        try {
+          var list = JSON.parse(localStorage.getItem(FALLBACK_KEY) || "[]");
+          list = list.filter(function (x) { return x.event_id !== payload.event_id; });
+          localStorage.setItem(FALLBACK_KEY, JSON.stringify(list));
+        } catch {}
+      }
+      return true;
+    }).catch(function () {
+      if (!fromFallback) fallback(payload);
+      return false;
+    });
+  }
+
+  // 对外主入口：zenithTrack({ kind, ref_id, source, route_id, channel })
+  // kind: 'product' | 'service'
+  function zenithTrack(opts) {
+    if (!opts || !opts.kind || !opts.ref_id) return Promise.resolve(false);
+    var payload = {
+      event_id: uuid(),
+      kind: opts.kind,
+      ref_id: String(opts.ref_id).slice(0, 120),
+    };
+    if (opts.source) payload.source = opts.source;
+    if (opts.route_id) payload.route_id = String(opts.route_id).slice(0, 90);
+    if (opts.channel) payload.channel = String(opts.channel).slice(0, 60);
+    return send(payload, false);
+  }
+
+  // 暴露到全局（供 shop.html / gear-commerce / destination-services 内联脚本调用）
+  window.zenithTrack = zenithTrack;
+  window.zenithTrackFlush = flushFallback;
+
+  // 网络恢复时重放离线事件
+  window.addEventListener("online", function () { setTimeout(flushFallback, 500); });
+})();

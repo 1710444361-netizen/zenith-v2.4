@@ -29,6 +29,10 @@
     list.push({ id: s.id, name: s.name, kind: "service", from: "destination", at: new Date().toISOString() });
     if (list.length > 200) list = list.slice(-200);
     try { localStorage.setItem(CLICK_KEY, JSON.stringify(list)); } catch {}
+    // 服务端归因（可匿名，幂等）：记录服务点击事实，不冒充预订/成交。
+    if (window.zenithTrack) {
+      window.zenithTrack({ kind: "service", ref_id: s.id, source: "destination", route_id: new URLSearchParams(location.search).get("route") || undefined });
+    }
   }
 
   function serviceCard(s) {

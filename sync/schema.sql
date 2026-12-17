@@ -60,3 +60,43 @@ do $$ begin
         grant execute on function public.zenith_exchange(uuid,jsonb) to service_role;
     end if;
 end $$;
+
+-- 商业点击事件（可匿名，幂等去重，不冒充成交）
+create table if not exists zenith_sync.clicks (
+    event_id uuid not null,
+    owner_id uuid,
+    kind text not null check (kind in ('product','service')),
+    ref_id text not null,
+    source text,
+    route_id text,
+    channel text,
+    ua text,
+    created_at timestamptz not null default clock_timestamp(),
+    primary key(event_id)
+);
+alter table zenith_sync.clicks enable row level security;
+
+-- 只有后端（security definer）能写点击事件；owner 来自已验证会话或为 null（匿名）。
+create or replace function public.zenith_click(account uuid, ev jsonb)
+returns jsonb language plpgsql security definer set search_path = pg_catalog, zenith_sync as $$
+begin
+    insert into clicks(event_id, owner_id, kind, ref_id, source, route_id, channel, ua)
+    values (
+        (ev->>'event_id')::uuid,
+        account,
+        ev->>'kind',
+        ev->>'ref_id',
+        ev->>'source',
+        ev->>'route_id',
+        ev->>'channel',
+        ev->>'ua'
+    )
+    on conflict(event_id) do nothing;
+    return jsonb_build_object('recorded', true);
+end $$;
+revoke all on function public.zenith_click(uuid,jsonb) from public;
+do $$ begin
+    if exists(select 1 from pg_roles where rolname='service_role') then
+        grant execute on function public.zenith_click(uuid,jsonb) to service_role;
+    end if;
+end $$;

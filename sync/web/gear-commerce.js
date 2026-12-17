@@ -45,6 +45,10 @@
     list.push({ id: p.id, name: p.name, kind: "product", from: "gear", at: new Date().toISOString() });
     if (list.length > 200) list = list.slice(-200);
     try { localStorage.setItem(CLICK_KEY, JSON.stringify(list)); } catch {}
+    // 服务端归因（可匿名，幂等）：记录商品点击事实，不冒充成交。
+    if (window.zenithTrack) {
+      window.zenithTrack({ kind: "product", ref_id: p.id, source: "gear", route_id: new URLSearchParams(location.search).get("route") || undefined });
+    }
   }
 
   function renderProductCard(p, gearName, tierLabel) {

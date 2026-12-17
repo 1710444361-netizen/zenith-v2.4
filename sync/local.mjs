@@ -26,12 +26,12 @@ for (const [port, dir] of [
       res.writeHead(403).end();
       return;
     }
-    if (req.url !== "/api/sync") return assets(req, res);
+    if (!req.url.startsWith("/api/")) return assets(req, res);
     const proxy = request(
       {
         host: "127.0.0.1",
         port: 3905,
-        path: "/api/sync",
+        path: req.url,
         method: req.method,
         headers: { ...req.headers, host: "127.0.0.1:3905" },
       },
