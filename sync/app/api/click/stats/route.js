@@ -1,4 +1,5 @@
 import path from "node:path";
+import { timingSafeEqual } from "node:crypto";
 import { openDatabase } from "../../../../local-db.mjs";
 
 export const runtime = "nodejs";
@@ -23,14 +24,40 @@ export function OPTIONS(req) {
 }
 
 function localHost(req) {
-  return ["localhost", "127.0.0.1"].includes(req.headers.get("host")?.split(":")[0] || "");
+  return ["localhost", "127.0.0.1", "::1"].includes(
+    req.headers.get("host")?.split(":")[0] || "",
+  );
 }
 
+// 常量时间比较令牌，长度不同时安全地返回 false（不抛异常）。
+function safeTokenEqual(provided, expected) {
+  const a = Buffer.from(String(provided ?? ""));
+  const b = Buffer.from(String(expected ?? ""));
+  if (a.length !== b.length) return false;
+  return timingSafeEqual(a, b);
+}
+
+// 鉴权规则（fail-closed）：
+// 判据以「是否走本地 PGlite 模式」为准（ZENITH_LOCAL_DIR），而非 NODE_ENV——
+// 因为 local.mjs 用 next({dev:false}) 启动，NODE_ENV 恒为 "production"，不能作为「本地调试」的可靠信号。
+// 1. 未配置 ZENITH_LOCAL_DIR（= 走 Supabase 的生产路径）：强制要求 ZENITH_ADMIN_TOKEN，
+//    未配置令牌或令牌不符一律 403，绝不凭客户端可伪造的 Host 头放行。
+// 2. 配置了 ZENITH_LOCAL_DIR（= 本地 PGlite 调试）：未配置令牌时仅允许本机 localhost 访问。
 function authorized(req) {
   const token = process.env.ZENITH_ADMIN_TOKEN;
-  if (token) return req.headers.get("x-admin-token") === token;
-  // 未配置管理员令牌时：只允许本机 local 实例访问，生产部署必须配置 ZENITH_ADMIN_TOKEN。
-  return Boolean(process.env.ZENITH_LOCAL_DIR) && localHost(req);
+  const provided = req.headers.get("x-admin-token");
+
+  if (token) {
+    // 已配置令牌：必须提供且常量时间相等（缺失/错误一律拒绝）。
+    return safeTokenEqual(provided, token);
+  }
+
+  // 未配置令牌：
+  const isLocalMode = Boolean(process.env.ZENITH_LOCAL_DIR);
+  if (!isLocalMode) return false; // 生产路径无令牌 = 拒绝，绝不回退到 Host 判断。
+
+  // 仅本地 PGlite 模式 + 本机访问才放行（开发调试路径）。
+  return localHost(req);
 }
 
 export async function GET(req) {
@@ -39,6 +66,7 @@ export async function GET(req) {
 
   try {
     if (process.env.ZENITH_LOCAL_DIR) {
+      // 本地分支额外收紧：即使已通过鉴权，也仅限本机访问（防误配 ZENITH_LOCAL_DIR 时外网可读）。
       if (!localHost(req)) return reply(req, { error: "本机实例仅限本地访问" }, 403);
       globalThis.zenithDB ??= openDatabase(path.resolve(process.env.ZENITH_LOCAL_DIR));
       const db = await globalThis.zenithDB;
