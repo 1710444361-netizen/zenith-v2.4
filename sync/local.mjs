@@ -21,7 +21,7 @@ const STATIC_SECURITY_HEADERS = {
   "X-Frame-Options": "DENY",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
   "Content-Security-Policy":
-    "default-src 'self'; img-src 'self' data: https://cdn.shopify.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.open-meteo.com https://api.weather.gov; font-src 'self' data:; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
+    "default-src 'self'; img-src 'self' data: https://cdn.shopify.com https://cdn.recreation.gov https://www.travelyosemite.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.open-meteo.com https://api.weather.gov; font-src 'self' data:; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
 };
 
 for (const [port, dir] of [
