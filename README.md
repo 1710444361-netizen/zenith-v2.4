@@ -22,8 +22,11 @@
 | 路线→Expedition | 搜索→详情→建计划→保存→跨端恢复 | REAL |
 | 装备清单+预算 | 规则引擎生成，经济/均衡/专业三档 | REAL |
 | 真实商品渠道 | 16 官方商品，按预算档位关联外链 | REAL |
-| 目的地服务 | 7 官方服务，按区域匹配外部预订 | REAL（仅美国区域） |
-| 知识检索 | RAG 向量检索 + 引用溯源 | REAL |
+| 目的地服务 | 14 官方服务，按区域匹配外部预订（美国 / 台湾 / 香港 / 内地） | REAL |
+| 知识检索 | BM25 确定性检索（48 切片）+ 抽取式降级回答（无 Key 时原文摘录、逐句出处） | REAL |
+| 商业点击归因 | 服务端 `/api/click` 记录外链点击（匿名、幂等去重、离线重放） | REAL |
+| 运营看板 | `/admin/clicks.html` 读 `/api/click/stats` 聚合（只读、无金额/无成交） | REAL |
+| 数据可信度 | 商品/服务带 provenance 标记（REAL / DEMO / INFERRED / UNKNOWN） | REAL |
 | 账号同步 | 邮箱注册，RLS 数据隔离，乐观并发+冲突解决 | REAL |
 | 站内支付/订单 | 未实现（无商户主体与支付通道，不伪造） | NOT IMPLEMENTED |
 
@@ -66,23 +69,35 @@ work 2/
 │   ├── shop.html          # 商城页
 │   ├── sync-ui.js         # 行程草稿→同步账号桥接（迭代A）
 │   ├── gear-commerce.js   # 装备→真实商品（迭代B）
-│   └── destination-services.js  # 目的地服务（迭代C）
+│   ├── destination-services.js  # 目的地服务（迭代C，按区域匹配）
+│   ├── topbar-plus.js     # 右上角功能栏 + AI 助手入口（迭代04）
+│   ├── track.js           # 外链点击归因（前端 → /api/click，离线降级）
+│   ├── admin/clicks.html  # 商业运营后台 · 点击归因看板（迭代09）
+│   └── commerce/catalog.json    # 16 商品 + 14 服务（含 provenance/region）
 ├── sync/                  # 独立 Next.js 同步服务
-│   ├── app/api/sync/route.js  # 同步 API（login/signup/pull/push）
-│   ├── client.js          # 浏览器/App 共用同步客户端
-│   ├── local-db.mjs       # 本地 PGlite 后端
-│   ├── cloud.mjs          # 生产 Supabase 后端
-│   └── schema.sql         # 数据表 + RLS + RPC
+│   ├── app/api/sync/route.js       # 同步 API（login/signup/pull/push）
+│   ├── app/api/click/route.js      # 点击归因（匿名/幂等）
+│   ├── app/api/click/stats/route.js # 点击聚合（只读）
+│   ├── app/api/knowledge/{ask,search,library}/route.js  # 知识问答后端
+│   ├── lib/knowledge/      # BM25 检索 + 抽取式回答（纯 JS）
+│   ├── client.js           # 浏览器/App 共用同步客户端
+│   ├── local-db.mjs        # 本地 PGlite 后端
+│   ├── cloud.mjs           # 生产 Supabase 后端
+│   └── schema.sql          # 数据表 + RLS + RPC（zenith_exchange/click/click_stats）
 ├── app/taozhiyaoyao-app/  # Vue3 + Capacitor App 工程
 │   └── src/
 │       ├── views/         # 43 个页面
 │       ├── components/Sync.vue  # App 端同步 UI
 │       ├── store/         # 状态（commerce/creds/green）
 │       └── utils/pro.js   # 户外计算纯函数引擎
-└── evidence/              # 三组 AI 协同证据链
+└── evidence/              # AI 协同证据链（7 组）
     ├── iteration-01-expedition/
     ├── iteration-02-gear-commerce/
-    └── iteration-03-destination-services/
+    ├── iteration-03-destination-services/
+    ├── iteration-04-topbar-ai/
+    ├── iteration-05-sync-fix/
+    ├── iteration-06-click-attribution/
+    └── iteration-07-knowledge-rag/
 ```
 
 ## 本地运行（10 分钟极速复现）
@@ -100,8 +115,9 @@ node local.mjs
 
 # 3. 浏览器打开
 open http://127.0.0.1:3906/            # Web 首页
-open http://127.0.0.1:3906/plan.html?route=yose-valley-loop  # 行程草稿（含三迭代效果）
+open http://127.0.0.1:3906/plan.html?route=yose-valley-loop  # 行程草稿（含规划/装备/服务效果）
 open http://127.0.0.1:3907/#/sync      # App 端同步页
+open http://127.0.0.1:3906/admin/clicks.html  # 商业运营后台（点击归因看板）
 ```
 
 > ⚠️ 在 WorkBuddy 沙箱内构建需加 `env -u NODE_OPTIONS` 去掉文件系统 shim。
@@ -116,6 +132,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=...   # 匿名 key
 SUPABASE_SERVICE_ROLE_KEY=...       # 仅后端使用，绝不进前端
 SYNC_ORIGINS=...                    # 允许的客户端来源，逗号分隔
 ZENITH_LOCAL_DIR=                   # 本地开发留空走 PGlite，生产置空走 Supabase
+ZENITH_ADMIN_TOKEN=...              # 运营看板令牌（/api/click/stats 的 X-Admin-Token；生产必填）
 ```
 
 **敏感信息绝不提交到公开仓库**。参见 `.gitignore`（已排除 `.env`、`node_modules`、本地库）。
@@ -142,7 +159,9 @@ node smoke.mjs    # 冒烟测试
 
 ## 技术文档与演示
 
+- 联盟营销渠道研究：`docs/联盟营销渠道研究.md`
+- 部署与验收清单：`docs/部署与验收清单.md`
 - 技术文档：`docs/技术文档.md`
 - 作品介绍：`docs/作品介绍.md`
 - 演示视频脚本：`docs/演示视频脚本.md`
-- AI 协同证据：`evidence/`（三组迭代的 prompt/响应/bug 修复/测试/截图）
+- AI 协同证据：`evidence/`（7 组迭代的 prompt/响应/bug 修复/测试/截图）
