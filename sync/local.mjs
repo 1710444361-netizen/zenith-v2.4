@@ -13,6 +13,17 @@ const backend = next({ dev: false, hostname: "127.0.0.1", port: 3905 });
 await backend.prepare();
 const api = backend.getRequestHandler();
 createServer((req, res) => api(req, res)).listen(3905, "127.0.0.1");
+// 静态资源安全头（与 live/public/_headers 保持一致，使本地与生产行为一致）
+const STATIC_SECURITY_HEADERS = {
+  "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "X-Frame-Options": "DENY",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+  "Content-Security-Policy":
+    "default-src 'self'; img-src 'self' data: https://cdn.shopify.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.open-meteo.com https://api.weather.gov; font-src 'self' data:; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
+};
+
 for (const [port, dir] of [
   [3906, "web"],
   [3907, "mobile"],
@@ -26,7 +37,11 @@ for (const [port, dir] of [
       res.writeHead(403).end();
       return;
     }
-    if (!req.url.startsWith("/api/")) return assets(req, res);
+    if (!req.url.startsWith("/api/")) {
+      for (const [k, v] of Object.entries(STATIC_SECURITY_HEADERS))
+        res.setHeader(k, v);
+      return assets(req, res);
+    }
     const proxy = request(
       {
         host: "127.0.0.1",

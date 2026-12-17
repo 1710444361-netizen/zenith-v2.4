@@ -1,0 +1,15 @@
+# 静态站安全响应头（Cloudflare Pages / Netlify 通用 _headers 格式）
+# 注意：本文件针对「静态站」层；API 层的严格安全头在 sync/next.config.mjs 中单独配置。
+#
+# CSP 说明：当前静态页为单文件 HTML，普遍使用内联 <script> 与内联 style 属性，
+# 因此在「不重构产品页面」的前提下保留了 'unsafe-inline'（script-src / style-src）。
+# 这属于阶段性策略：其余指令（default-src、img-src、connect-src、frame-ancestors 等）已收紧。
+# 后续若将内联脚本抽为外部文件并采用 nonce/hash，可进一步移除 'unsafe-inline'。
+
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://cdn.shopify.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.open-meteo.com https://api.weather.gov; font-src 'self' data:; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
