@@ -1,6 +1,6 @@
 {
   "schema": "zenith.commerce.catalog.v1",
-  "snapshot_at": "2026-12-16",
+  "snapshot_at": "2026-12-17",
   "market": "US",
   "currency": "USD",
   "disclaimer": "商品与服务信息来自品牌或平台官方页面公开数据的只读快照；价格、库存与可预订状态会变动，以官方页面为准。ZENITH 不提供站内下单、支付或预订。",
@@ -44,7 +44,8 @@
       "merchant": "Black Diamond 官方商城",
       "source": "https://blackdiamondequipment.com/products/mission-55-backpack",
       "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL"
     },
     {
       "id": "dc-pack",
@@ -84,7 +85,8 @@
       "merchant": "Decathlon（迪卡侬）官方商城",
       "source": "https://www.decathlon.com/products/hiking-backpack-32l-nh-escape-500-334334",
       "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL"
     },
     {
       "id": "bd-harness",
@@ -129,7 +131,8 @@
       "merchant": "Black Diamond 官方商城",
       "source": "https://blackdiamondequipment.com/products/mens-momentum-harness-pilot-package",
       "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL"
     },
     {
       "id": "dc-cook",
@@ -169,7 +172,8 @@
       "merchant": "Decathlon（迪卡侬）官方商城",
       "source": "https://www.decathlon.com/products/camping-cook-set-stainless-steel-non-stick-coating-2-person-mh500",
       "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL"
     },
     {
       "id": "bd-shoes",
@@ -218,7 +222,8 @@
       "merchant": "Black Diamond 官方商城",
       "source": "https://blackdiamondequipment.com/products/mens-technician-pro-approach-shoes",
       "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL"
     },
     {
       "id": "dc-flask",
@@ -258,7 +263,8 @@
       "merchant": "Decathlon（迪卡侬）官方商城",
       "source": "https://www.decathlon.com/products/quechua-1l-insulated-stainless-steel-flask-900-with-quick-release-cap-for-hiking-grey-323917",
       "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL"
     },
     {
       "id": "dc-jacket",
@@ -304,7 +310,8 @@
       "merchant": "Decathlon（迪卡侬）官方商城",
       "source": "https://www.decathlon.com/products/mens-3-in-1-waterproof-travel-trekking-jacket-travel-500-10-degrees-celcius-black-147553",
       "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL"
     },
     {
       "id": "bd-spot",
@@ -338,7 +345,8 @@
       "merchant": "Black Diamond 官方商城",
       "source": "https://blackdiamondequipment.com/products/spot-400-headlamp",
       "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL"
     },
     {
       "id": "bd-axe",
@@ -376,7 +384,8 @@
       "merchant": "Black Diamond 官方商城",
       "source": "https://blackdiamondequipment.com/products/raven-pro-ice-axe",
       "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL"
     },
     {
       "id": "bd-tent",
@@ -409,7 +418,8 @@
       "merchant": "Black Diamond 官方商城",
       "source": "https://blackdiamondequipment.com/products/beta-light-2-person-tent",
       "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL"
     },
     {
       "id": "bd-poles",
@@ -442,7 +452,8 @@
       "merchant": "Black Diamond 官方商城",
       "source": "https://blackdiamondequipment.com/products/alpine-carbon-cork-trekking-poles",
       "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL"
     },
     {
       "id": "dc-stove",
@@ -482,7 +493,8 @@
       "merchant": "Decathlon（迪卡侬）官方商城",
       "source": "https://www.decathlon.com/products/forclaz-mt900-ultralight-backpacking-stove-342126",
       "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL"
     },
     {
       "id": "dc-shoes",
@@ -531,7 +543,8 @@
       "merchant": "Decathlon（迪卡侬）官方商城",
       "source": "https://www.decathlon.com/products/quechua-mens-mh500-waterproof-hiking-shoes-330812",
       "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL"
     },
     {
       "id": "dc-bag",
@@ -573,7 +586,8 @@
       "merchant": "Decathlon（迪卡侬）官方商城",
       "source": "https://www.decathlon.com/products/simond-backpacking-sleeping-bag-mt500-32-f-synthetic-346447",
       "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL"
     },
     {
       "id": "dc-mat",
@@ -613,7 +627,8 @@
       "merchant": "Decathlon（迪卡侬）官方商城",
       "source": "https://www.decathlon.com/products/forclaz-trek-500l-self-inflating-backpacking-mattress-124065-124066",
       "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL"
     },
     {
       "id": "dc-tent",
@@ -653,7 +668,8 @@
       "merchant": "Decathlon（迪卡侬）官方商城",
       "source": "https://www.decathlon.com/products/quechua-2-second-easy-fresh-black-waterproof-pop-up-camping-tent-2-person-324503",
       "license_note": "公开官方商品页快照，仅用于跳转导购；图片版权归品牌方所有。",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL"
     }
   ],
   "services": [
@@ -679,7 +695,9 @@
       "source": "recreation.gov 官方营地页面",
       "source_type": "official_platform",
       "source_label": "官方平台 · 外部预订",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL",
+      "region": "美国"
     },
     {
       "id": "lower-pines-campground",
@@ -703,7 +721,9 @@
       "source": "recreation.gov 官方营地页面",
       "source_type": "official_platform",
       "source_label": "官方平台 · 外部预订",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL",
+      "region": "美国"
     },
     {
       "id": "yosemite-valley-lodge",
@@ -724,7 +744,9 @@
       "source": "travelyosemite.com 官方住宿页面",
       "source_type": "official_platform",
       "source_label": "官方平台 · 外部预订",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL",
+      "region": "美国"
     },
     {
       "id": "custom-guided-hikes",
@@ -745,7 +767,9 @@
       "source": "travelyosemite.com 官方向导页面",
       "source_type": "official_platform",
       "source_label": "官方平台 · 外部预订",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL",
+      "region": "美国"
     },
     {
       "id": "yosemite-mountaineering-school",
@@ -766,7 +790,9 @@
       "source": "travelyosemite.com 官方登山学校页面",
       "source_type": "official_platform",
       "source_label": "官方平台 · 外部预订",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL",
+      "region": "美国"
     },
     {
       "id": "yosemite-backpacking",
@@ -787,7 +813,9 @@
       "source": "travelyosemite.com 官方背包徒步页面",
       "source_type": "official_platform",
       "source_label": "官方平台 · 外部预订",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL",
+      "region": "美国"
     },
     {
       "id": "rock-climbing-yosemite",
@@ -808,7 +836,171 @@
       "source": "travelyosemite.com 官方攀岩页面",
       "source_type": "official_platform",
       "source_label": "官方平台 · 外部预订",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "provenance": "REAL",
+      "region": "美国"
+    },
+    {
+      "id": "tw-hike-permit",
+      "kind": "service",
+      "name": "Taiwan Mountain Permit Portal",
+      "name_zh": "臺灣登山申請一站式服務網",
+      "service_type": "入園與山屋營地申請",
+      "region": "台湾",
+      "location": "臺灣 · 玉山／雪霸／太魯閣國家公園及林業保育署山屋",
+      "coords": null,
+      "image": null,
+      "summary_zh": "整合玉山、雪霸、太魯閣國家公園入園申請與林業及自然保育署山屋／營地申請的官方單一入口；申請期限、抽籤與承載量依各路線公告為準。",
+      "price_range": "以官方公告為準",
+      "currency": "TWD",
+      "merchant": "內政部國家公園署 / 林業及自然保育署",
+      "contact": "https://hike.taiwan.gov.tw/",
+      "booking_method": "官方網站線上申請（外部）",
+      "url": "https://hike.taiwan.gov.tw/",
+      "source": "hike.taiwan.gov.tw 臺灣登山申請一站式服務網",
+      "source_type": "official_platform",
+      "source_label": "官方平台 · 外部申請",
+      "updated_at": "2026-12-17",
+      "provenance": "REAL"
+    },
+    {
+      "id": "tw-paiyun-lodge",
+      "kind": "service",
+      "name": "Paiyun Lodge (Yushan)",
+      "name_zh": "排雲山莊（玉山國家公園）",
+      "service_type": "山屋住宿",
+      "region": "台湾",
+      "location": "臺灣 · 玉山國家公園 · 排雲山莊",
+      "coords": null,
+      "image": null,
+      "summary_zh": "玉山主峰線排雲山莊住宿，須經臺灣登山申請一站式服務網申請並抽籤；外籍人士於非假日有保留名額（提前 35 天至 4 個月申請），費用以官方公告為準。",
+      "price_range": "以官方公告為準",
+      "currency": "TWD",
+      "merchant": "玉山國家公園管理處",
+      "contact": "049-2773121",
+      "booking_method": "hike.taiwan.gov.tw 線上申請（外部）",
+      "url": "https://hike.taiwan.gov.tw/bed_6main.aspx?node_id=3&orgid=C951CDCD-B75A-46B9-8002-8EF952EC95FD",
+      "source": "臺灣登山申請一站式服務網 · 玉山宿營地查詢",
+      "source_type": "official_platform",
+      "source_label": "官方平台 · 外部申請",
+      "updated_at": "2026-12-17",
+      "provenance": "REAL"
+    },
+    {
+      "id": "hk-camping-sites",
+      "kind": "service",
+      "name": "Designated Campsites in Country Parks",
+      "name_zh": "郊野公園指定露營地點",
+      "service_type": "营地",
+      "region": "香港",
+      "location": "香港 · 郊野公園（共 41 個指定露營地點）",
+      "coords": null,
+      "image": null,
+      "summary_zh": "香港郊野公園設有 41 個指定露營地點，一般無自來水供應（需煮沸或淨化）；部分營地需預約（如荃錦營地）。露營守則、水源狀況與營地清單以漁護署公告為準。",
+      "price_range": "免費（部分需預約）",
+      "currency": "HKD",
+      "merchant": "漁農自然護理署（AFCD）",
+      "contact": "https://www.afcd.gov.hk/",
+      "booking_method": "漁護署官方頁面查詢（外部）",
+      "url": "https://www.afcd.gov.hk/tc_chi/country/cou_vis/cou_vis_cam/cou_vis_cam_cam/cou_vis_cam_cam.html",
+      "source": "漁農自然護理署 指定露營地點",
+      "source_type": "official_platform",
+      "source_label": "官方平台 · 外部查詢",
+      "updated_at": "2026-12-17",
+      "provenance": "REAL"
+    },
+    {
+      "id": "hk-hiking-trails",
+      "kind": "service",
+      "name": "Hong Kong Hiking Trails",
+      "name_zh": "郊野樂行（遠足徑資訊）",
+      "service_type": "远足资讯",
+      "region": "香港",
+      "location": "香港 · 郊野公園遠足徑",
+      "coords": null,
+      "image": null,
+      "summary_zh": "漁農自然護理署「郊野樂行」官方平台，提供香港郊野公園遠足徑路線、GPX 下載與設施資訊；路徑開放與設施關閉公告以平台為準。",
+      "price_range": "免費",
+      "currency": "HKD",
+      "merchant": "漁農自然護理署（AFCD）",
+      "contact": "https://www.hiking.gov.hk/",
+      "booking_method": "官方平台查詢（外部）",
+      "url": "https://www.hiking.gov.hk/",
+      "source": "hiking.gov.hk 郊野樂行",
+      "source_type": "official_platform",
+      "source_label": "官方平台 · 外部查詢",
+      "updated_at": "2026-12-17",
+      "provenance": "REAL"
+    },
+    {
+      "id": "cn-siguniang",
+      "kind": "service",
+      "name": "Mount Siguniang Scenic Area",
+      "name_zh": "四姑娘山景区",
+      "service_type": "景区门票与户外活动",
+      "region": "内地",
+      "location": "四川 · 阿坝州小金县 · 四姑娘山",
+      "coords": null,
+      "image": null,
+      "summary_zh": "四姑娘山风景名胜区管理局官方网站，提供门票在线预订与户外活动信息；开展户外活动须按管理局规定报备并购买户外人身意外保险，开放情况以景区公告为准。",
+      "price_range": "以官方页面为准",
+      "currency": "CNY",
+      "merchant": "四姑娘山风景名胜区管理局",
+      "contact": "0832-2791595",
+      "booking_method": "官方网站 / 官方渠道在线预订（外部）",
+      "url": "https://www.sgns.cn/",
+      "source": "sgns.cn 四姑娘山景区官方网站",
+      "source_type": "official_platform",
+      "source_label": "官方平台 · 外部预订",
+      "updated_at": "2026-12-17",
+      "provenance": "REAL"
+    },
+    {
+      "id": "cn-national-parks",
+      "kind": "service",
+      "name": "National Forestry and Grassland Administration",
+      "name_zh": "国家林业和草原局（国家公园管理局）",
+      "service_type": "国家公园信息入口",
+      "region": "内地",
+      "location": "中国 · 首批 5 个国家公园（三江源／大熊猫／武夷山／海南热带雨林／东北虎豹）",
+      "coords": null,
+      "image": null,
+      "summary_zh": "国家林业和草原局（国家公园管理局）官网；5 个国家公园的开放区域、预约方式与公告以该官网及官方公众号为准，部分区域需通过官方渠道个人预约。",
+      "price_range": "以各国家公园公告为准",
+      "currency": "CNY",
+      "merchant": "国家林业和草原局（国家公园管理局）",
+      "contact": "https://www.forestry.gov.cn/",
+      "booking_method": "官方渠道预约 / 查询（外部）",
+      "url": "https://www.forestry.gov.cn/",
+      "source": "forestry.gov.cn 国家林业和草原局政府网",
+      "source_type": "official_platform",
+      "source_label": "官方平台 · 外部查询",
+      "updated_at": "2026-12-17",
+      "provenance": "REAL"
+    },
+    {
+      "id": "us-recreation-gov",
+      "kind": "service",
+      "name": "Recreation.gov",
+      "name_zh": "美国联邦游憩预订平台 Recreation.gov",
+      "service_type": "预订平台",
+      "region": "美国",
+      "location": "美国 · 联邦公共土地（国家公园／国家森林等）",
+      "coords": null,
+      "image": null,
+      "summary_zh": "美国联邦政府官方游憩预订平台，覆盖国家公园、国家森林等营地、许可与预约项目；可订状态与规则以平台及对应园区页面为准。",
+      "price_range": "以官方页面为准",
+      "currency": "USD",
+      "merchant": "U.S. Department of the Interior / Recreation.gov",
+      "contact": "https://www.recreation.gov/",
+      "booking_method": "Recreation.gov 官方在线预订（外部）",
+      "url": "https://www.recreation.gov/",
+      "source": "recreation.gov 官方预订平台",
+      "source_type": "official_platform",
+      "source_label": "官方平台 · 外部预订",
+      "updated_at": "2026-12-17",
+      "provenance": "REAL"
     }
-  ]
+  ],
+  "provenance_policy": "每个商品/服务条目带 provenance 字段：REAL=来源于品牌或官方平台公开页面的真实外链（快照）；DEMO=演示数据；INFERRED=推断；UNKNOWN=未核实。当前目录全部为 REAL。"
 }

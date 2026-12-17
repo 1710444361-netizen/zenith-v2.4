@@ -4,7 +4,7 @@
 //
 // 设计约束（不引入新 bug、不虚假关联）：
 //  1. 不改 atlas-v3.js 的 J(t) 渲染（零侵入，页面加载后向 #weather 后注入）。
-//  2. 服务严格按路线区域匹配：仅美国路线展示优胜美地服务；其它区域如实标注"暂未接入"，
+//  2. 服务严格按路线区域匹配（台湾/香港/内地/美国）；未覆盖区域如实标注"暂未接入"，
 //     绝不把不匹配的服务硬塞给其它区域路线。
 //  3. 全部为外部官方预订跳转，标注来源；不伪造内部预订成功。
 //  4. 点击外链记录本机跳转，不冒充成交。
@@ -39,7 +39,7 @@
     return '<div style="border:1px solid #2a2a2a;border-radius:12px;padding:12px;background:#141517">' +
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">' +
       '<span style="font-size:11px;letter-spacing:.08em;color:#a0a0a0;text-transform:uppercase">' + esc(s.service_type) + '</span>' +
-      '<span style="font-size:11px;color:#defb81">官方平台 · 外部预订</span></div>' +
+      '<span style="font-size:11px;color:#defb81">' + esc((s.provenance || 'UNKNOWN') + ' · 官方外链') + '</span></div>' +
       '<div style="font-size:14px;margin-top:6px;font-weight:600">' + esc(s.name) + '</div>' +
       (s.name_zh ? '<div style="font-size:12px;color:#a0a0a0;margin-top:2px">' + esc(s.name_zh) + '</div>' : '') +
       '<div style="font-size:12px;color:#a0a0a0;margin-top:4px;line-height:1.6">' + esc(s.summary_zh) + '</div>' +
@@ -58,30 +58,34 @@
     box.id = "zs-dest-services";
     var services = catalog.services || [];
 
-    // 区域匹配：仅美国路线展示优胜美地服务
-    var isUS = route && route.region === "美国";
-    if (!isUS) {
+    // 区域匹配：按路线 region 精确匹配 catalog 中 service.region，绝不跨区硬塞。
+    var region = route && route.region ? route.region : "";
+    var matched = services.filter(function (s) { return s.region === region; });
+
+    if (!matched.length) {
+      var regions = [];
+      services.forEach(function (s) { if (s.region && regions.indexOf(s.region) < 0) regions.push(s.region); });
       box.innerHTML =
         '<h2>目的地服务</h2>' +
         '<p style="color:#a0a0a0;font-size:12.5px;line-height:1.8">该区域暂未接入已核实的官方目的地服务。' +
-        '当前服务目录覆盖美国优胜美地（营地、住宿、向导与装备租赁），均为官方平台外部预订。</p>';
+        '当前服务目录覆盖：' + esc(regions.join("、")) + '，均为官方平台外部预订。</p>';
       anchor.parentNode.insertBefore(box, anchor.nextSibling);
       return;
     }
 
     box.innerHTML =
       '<h2>目的地服务</h2>' +
-      '<p style="color:#a0a0a0;font-size:12.5px;line-height:1.8">以下为优胜美地官方平台服务（' +
-      esc(catalog.snapshot_at) + ' 快照），预订与实时房态/营位以官方页面为准。</p>' +
+      '<p style="color:#a0a0a0;font-size:12.5px;line-height:1.8">以下为「' + esc(region) + '」区域官方平台服务（' +
+      esc(catalog.snapshot_at) + ' 快照），预订与实时状态以官方页面为准；卡片标注 <strong style="color:#defb81">REAL · 官方外链</strong> 表示来源为官方页面。</p>' +
       '<div id="zs-dest-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px">' +
-      services.map(serviceCard).join('') + '</div>';
+      matched.map(serviceCard).join('') + '</div>';
 
     anchor.parentNode.insertBefore(box, anchor.nextSibling);
 
     box.addEventListener("click", function (e) {
       var a = e.target.closest("[data-strack]");
       if (a) {
-        var s = services.filter(function (x) { return x.id === a.getAttribute("data-strack"); })[0];
+        var s = matched.filter(function (x) { return x.id === a.getAttribute("data-strack"); })[0];
         if (s) recordClick(s);
       }
     });
