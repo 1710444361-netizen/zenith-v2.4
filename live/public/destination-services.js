@@ -19,6 +19,14 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  function hostOf(u) {
+    try { return new URL(u, location.origin).host; } catch (e) { return "官方页面"; }
+  }
+  // 联盟关系披露：数据来自 catalog.affiliate_status（当前 0 接入，不虚构佣金）
+  function affiliateNote(catalog) {
+    var a = catalog && catalog.affiliate_status;
+    return a && a.connected ? "已接入联盟计划（以联盟披露为准）" : "未接入联盟（官方普通外链，无佣金）";
+  }
 
   function loadClicks() {
     try { return JSON.parse(localStorage.getItem(CLICK_KEY) || "[]"); }
@@ -35,7 +43,7 @@
     }
   }
 
-  function serviceCard(s) {
+  function serviceCard(s, affiliate) {
     return '<div style="border:1px solid #2a2a2a;border-radius:12px;padding:12px;background:#141517">' +
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">' +
       '<span style="font-size:11px;letter-spacing:.08em;color:#a0a0a0;text-transform:uppercase">' + esc(s.service_type) + '</span>' +
@@ -44,6 +52,7 @@
       (s.name_zh ? '<div style="font-size:12px;color:#a0a0a0;margin-top:2px">' + esc(s.name_zh) + '</div>' : '') +
       '<div style="font-size:12px;color:#a0a0a0;margin-top:4px;line-height:1.6">' + esc(s.summary_zh) + '</div>' +
       '<div style="font-size:12px;color:#d8d8d0;margin-top:8px">' + esc(s.price_range) + '</div>' +
+      '<div style="font-size:11px;color:#6f7070;margin-top:6px;line-height:1.6">跳转 ' + esc(hostOf(s.url)) + ' · ' + esc(affiliate) + '</div>' +
       '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" data-strack="' + esc(s.id) +
         '" style="display:inline-block;margin-top:10px;padding:8px 14px;background:#f0ff24;color:#08090a;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none">官方预订 / 查询 ↗</a>' +
       '</div>';
@@ -78,9 +87,38 @@
       '<p style="color:#a0a0a0;font-size:12.5px;line-height:1.8">以下为「' + esc(region) + '」区域官方平台服务（' +
       esc(catalog.snapshot_at) + ' 快照），预订与实时状态以官方页面为准；卡片标注 <strong style="color:#defb81">REAL · 官方外链</strong> 表示来源为官方页面。</p>' +
       '<div id="zs-dest-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px">' +
-      matched.map(serviceCard).join('') + '</div>';
+      matched.map(function (s) { return serviceCard(s, affiliateNote(catalog)); }).join('') + '</div>';
 
     anchor.parentNode.insertBefore(box, anchor.nextSibling);
+
+    // 曝光事件：服务链接进入视口时上报（每会话每条目一次，由 track.js 去重）
+    var io = null;
+    function reportImpression(el) {
+      var sid = el.getAttribute("data-strack");
+      var s = matched.filter(function (x) { return x.id === sid; })[0];
+      if (s && window.zenithTrack) {
+        window.zenithTrack({ kind: "service", ref_id: s.id, source: "destination", event_type: "impression",
+          route_id: new URLSearchParams(location.search).get("route") || undefined });
+      }
+    }
+    var impAttempts = 0;
+    function observeImpressions() {
+      // track.js 可能尚未就绪（defer 加载），短暂重试
+      if (!window.zenithTrack) { if (impAttempts++ < 10) setTimeout(observeImpressions, 300); return; }
+      impAttempts = 0;
+      var links = document.querySelectorAll("#zs-dest-grid a[data-strack]");
+      if (!links.length) return;
+      if (typeof IntersectionObserver !== "function") { Array.prototype.forEach.call(links, reportImpression); return; }
+      if (!io) {
+        io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { io.unobserve(en.target); reportImpression(en.target); }
+          });
+        }, { rootMargin: "0px 0px -10% 0px" });
+      }
+      Array.prototype.forEach.call(links, function (l) { io.observe(l); });
+    }
+    observeImpressions();
 
     box.addEventListener("click", function (e) {
       var a = e.target.closest("[data-strack]");

@@ -35,6 +35,14 @@
     });
   }
   function money(n) { return "$" + Number(n).toFixed(2); }
+  function hostOf(u) {
+    try { return new URL(u, location.origin).host; } catch (e) { return "官方页面"; }
+  }
+  // 联盟关系披露：数据来自 catalog.affiliate_status（当前 0 接入，不虚构佣金）
+  function affiliateNote(catalog) {
+    var a = catalog && catalog.affiliate_status;
+    return a && a.connected ? "已接入联盟计划（以联盟披露为准）" : "未接入联盟（官方普通外链，无佣金）";
+  }
 
   function loadClicks() {
     try { return JSON.parse(localStorage.getItem(CLICK_KEY) || "[]"); }
@@ -51,17 +59,22 @@
     }
   }
 
-  function renderProductCard(p, gearName, tierLabel) {
+  function renderProductCard(p, gearName, tierLabel, affiliate) {
     var stock = p.in_stock
       ? '<span style="color:#defb81;font-size:11px">官方有货</span>'
       : '<span style="color:#d45b5b;font-size:11px">官方缺货</span>';
     return '<div style="border:1px solid #2a2a2a;border-radius:12px;padding:12px;background:#141517">' +
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">' +
-      '<span style="font-size:12px;color:#a0a0a0">' + esc(gearName) + ' · ' + esc(tierLabel) + '</span>' + stock + '</div>' +
+      '<span style="font-size:12px;color:#a0a0a0">装备需求：' + esc(gearName) + ' · ' + esc(tierLabel) + '</span>' + stock + '</div>' +
       '<div style="font-size:14px;margin-top:6px;font-weight:600">' + esc(p.name) + '</div>' +
       '<div style="font-size:12px;color:#a0a0a0;margin-top:2px">' + esc(p.brand) + ' · ' + esc(p.category_label) + '</div>' +
+      '<div style="font-size:11.5px;color:#a0a0a0;margin-top:6px;line-height:1.6">推荐说明：' + esc(p.summary_zh || '官方页面摘要缺失') + '</div>' +
       '<div style="font-size:16px;font-weight:700;margin-top:8px">' + money(p.price) +
         '<span style="font-size:11px;color:#a0a0a0;margin-left:4px">USD · 官方快照价</span></div>' +
+      '<div style="font-size:11px;color:#6f7070;margin-top:6px;line-height:1.7">' +
+        '价格来源：' + esc(p.source_label || '品牌官方商城快照') + ' · 核实于 ' + esc(p.updated_at || '—') + '<br>' +
+        '联盟关系：' + esc(affiliate) + ' · 跳转 ' + esc(hostOf(p.url)) +
+      '</div>' +
       '<a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" data-ptrack="' + esc(p.id) +
         '" style="display:inline-block;margin-top:10px;padding:8px 14px;background:#f0ff24;color:#08090a;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none">官方购买 ↗</a>' +
       '</div>';
@@ -90,6 +103,34 @@
     var grid = document.getElementById("zs-gear-grid");
     var products = {};
     (catalog.products || []).forEach(function (p) { products[p.id] = p; });
+    var affiliate = affiliateNote(catalog);
+
+    // 曝光事件：卡片链接进入视口时上报（每会话每条目一次，由 track.js 去重）
+    var io = null;
+    function reportImpression(el) {
+      var p = products[el.getAttribute("data-ptrack")];
+      if (p && window.zenithTrack) {
+        window.zenithTrack({ kind: "product", ref_id: p.id, source: "gear", event_type: "impression",
+          route_id: new URLSearchParams(location.search).get("route") || undefined });
+      }
+    }
+    var impAttempts = 0;
+    function observeImpressions() {
+      // track.js 可能尚未就绪（defer 加载），短暂重试
+      if (!window.zenithTrack) { if (impAttempts++ < 10) setTimeout(observeImpressions, 300); return; }
+      impAttempts = 0;
+      var links = document.querySelectorAll("#zs-gear-grid a[data-ptrack]");
+      if (!links.length) return;
+      if (typeof IntersectionObserver !== "function") { Array.prototype.forEach.call(links, reportImpression); return; }
+      if (!io) {
+        io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { io.unobserve(en.target); reportImpression(en.target); }
+          });
+        }, { rootMargin: "0px 0px -10% 0px" });
+      }
+      Array.prototype.forEach.call(links, function (l) { io.observe(l); });
+    }
 
     function repaint() {
       var tiers = document.querySelectorAll("#prices details");
@@ -107,12 +148,13 @@
         var entry = GEAR_MAP[gearName];
         var pid = entry.ids[tierIdx];
         if (pid && products[pid]) {
-          html.push(renderProductCard(products[pid], gearName, D_TIER[tierIdx]));
+          html.push(renderProductCard(products[pid], gearName, D_TIER[tierIdx], affiliate));
         } else {
           html.push(renderEmpty(gearName, entry.note || "该档位暂无对应真实商品"));
         }
       });
       grid.innerHTML = html.join("");
+      observeImpressions();
     }
 
     document.getElementById("prices").addEventListener("toggle", function () { setTimeout(repaint, 0); }, true);

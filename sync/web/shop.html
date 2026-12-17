@@ -285,6 +285,19 @@
     return '<div class="zs-dsec"><h3>数据可信度</h3><p>' + esc(info.label) + '：' + esc(info.hint) + '</p></div>';
   }
 
+  // 联盟接入状态（数据来自 catalog.affiliate_status，当前 0 接入，不虚构佣金关系）
+  function affiliateLabel(){
+    var a = (CATALOG && CATALOG.affiliate_status) || {};
+    return a.connected ? '已接入联盟计划（以联盟披露为准）' : '未接入（官方普通外链，无佣金）';
+  }
+  function hostOf(u){
+    try { return new URL(u, location.origin).host; } catch(e){ return '官方页面'; }
+  }
+  function trackEvent(item, eventType){
+    if (!item || !window.zenithTrack) return;
+    window.zenithTrack({ kind: item.kind === 'service' ? 'service' : 'product', ref_id: item.id, source: 'shop', event_type: eventType });
+  }
+
   function loadClicks(){
     try { return JSON.parse(localStorage.getItem(CLICK_KEY) || '[]'); } catch(e){ return []; }
   }
@@ -354,6 +367,36 @@
     return list;
   }
 
+  // 曝光事件：卡片进入视口时上报（每会话每条目仅一次，由 track.js 去重）
+  var io = null;
+  var impAttempts = 0;
+  function reportImpression(el){
+    var item = itemById(el.getAttribute('data-open'));
+    if (item) trackEvent(item, 'impression');
+  }
+  function observeImpressions(){
+    // track.js 为 defer 加载，可能在首屏渲染完成前尚未就绪：短暂重试
+    if (!window.zenithTrack) {
+      if (impAttempts++ < 10) setTimeout(observeImpressions, 300);
+      return;
+    }
+    impAttempts = 0;
+    var cards = document.querySelectorAll('#zs-grid .zs-card[data-open]');
+    if (!cards.length) return;
+    if (typeof IntersectionObserver !== 'function') {
+      Array.prototype.forEach.call(cards, reportImpression);
+      return;
+    }
+    if (!io) {
+      io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting) { io.unobserve(en.target); reportImpression(en.target); }
+        });
+      }, { rootMargin: '0px 0px -10% 0px' });
+    }
+    Array.prototype.forEach.call(cards, function(c){ io.observe(c); });
+  }
+
   function render(){
     if (!CATALOG) return;
     var isP = state.tab === 'products';
@@ -370,6 +413,7 @@
     $('zs-tab-products').setAttribute('aria-selected', isP ? 'true' : 'false');
     $('zs-tab-services').setAttribute('aria-selected', isP ? 'false' : 'true');
     $('zs-panel').setAttribute('aria-labelledby', isP ? 'zs-tab-products' : 'zs-tab-services');
+    observeImpressions();
   }
 
   function buildFilters(){
@@ -400,10 +444,13 @@
         ['品牌', item.brand],
         ['品类', item.category_label],
         ['商家 / 来源', item.merchant],
+        ['价格来源', item.source_label || '品牌官方商城快照'],
         ['库存（官方快照）', item.stock_label],
         ['可选规格', opt],
         ['数据可信度', prov(item.provenance).label],
-        ['最后更新', item.updated_at]
+        ['价格核实日期', item.updated_at],
+        ['联盟关系', affiliateLabel()],
+        ['跳转目标', hostOf(item.url) + '（外部官方网站）']
       ];
       desc = '<div class="zs-dsec"><h3>商品介绍</h3><p>' + esc(item.summary_zh) + '</p>' +
         (item.official_description ? '<p class="zs-orig">官方页面描述（英文原文摘录）：' + esc(item.official_description) + '…</p>' : '') + '</div>' + provSection(item);
@@ -419,7 +466,9 @@
         ['商家', item.merchant],
         ['预订方式', item.booking_method],
         ['数据可信度', prov(item.provenance).label],
-        ['最后更新', item.updated_at]
+        ['最后更新', item.updated_at],
+        ['联盟关系', affiliateLabel()],
+        ['跳转目标', hostOf(item.url) + '（外部官方平台）']
       ];
       desc = '<div class="zs-dsec"><h3>服务介绍</h3><p>' + esc(item.summary_zh) + '</p></div>' +
         '<div class="zs-dsec"><h3>参考价格</h3><p>' + esc(item.price_range) + '（' + esc(item.currency) + '）</p></div>' +
@@ -451,6 +500,7 @@
     $('zs-modal').setAttribute('open', '');
     document.body.style.overflow = 'hidden';
     $('zs-close').focus();
+    trackEvent(item, 'detail_view');
   }
   function closeDetail(){
     $('zs-modal').removeAttribute('open');

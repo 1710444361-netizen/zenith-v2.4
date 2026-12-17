@@ -1002,5 +1002,11 @@
       "provenance": "REAL"
     }
   ],
-  "provenance_policy": "每个商品/服务条目带 provenance 字段：REAL=来源于品牌或官方平台公开页面的真实外链（快照）；DEMO=演示数据；INFERRED=推断；UNKNOWN=未核实。当前目录全部为 REAL。"
+  "provenance_policy": "每个商品/服务条目带 provenance 字段：REAL=来源于品牌或官方平台公开页面的真实外链（快照）；DEMO=演示数据；INFERRED=推断；UNKNOWN=未核实。当前目录全部为 REAL。",
+  "affiliate_status": {
+    "connected": false,
+    "networks": [],
+    "note": "当前未接入任何联盟计划（0 接入）：所有商品/服务外链均为官方普通外链，不含联盟跟踪参数、不产生佣金。",
+    "updated_at": "2026-12-17"
+  }
 }
