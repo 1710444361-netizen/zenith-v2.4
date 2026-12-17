@@ -113,15 +113,31 @@ export async function attachSync(opts) {
       return login(action, email, password, remember);
     },
     async logout() { await logout(); },
-    // 保存一次行程：先落本地（由调用方负责），再推云端
+    // 保存一次行程：先落本地（由调用方负责），再推云端。
+    // 稳定 ID：同一路线复用同一 itemId，编辑走 expected=rev 更新，不产生重复记录。
     async push(route, draft) {
       const c = await ensureClient();
       if (!c) throw Object.assign(Error("请先登录同步账号。"), { needLogin: true });
       const body = toSyncBody(route, draft);
-      const id = mod.uuid();
-      await c.save(body, id);
+      const rid = route?.id || "";
+      const TRIP_KEY = "zenith.sync.tripmap." + location.origin;
+      let map = {};
+      try { map = JSON.parse(localStorage.getItem(TRIP_KEY) || "{}"); } catch {}
+      const entry = map[rid];
+      const id = entry?.itemId || mod.uuid();
+      const expected = entry?.rev != null ? String(entry.rev) : "0";
+      // 内容未变时跳过推送，避免无意义版本递增。
+      const bodyKey = JSON.stringify(body);
+      if (entry?.itemId && entry.bodyKey === bodyKey) {
+        return { id, rev: entry.rev, skipped: true };
+      }
+      await c.save(body, id, expected);
       await c.sync();
-      return id;
+      const rows = await c.read();
+      const rev = (rows[id] && rows[id].rev) || 0;
+      map[rid] = { itemId: id, rev, bodyKey };
+      try { localStorage.setItem(TRIP_KEY, JSON.stringify(map)); } catch {}
+      return { id, rev, skipped: false };
     },
     async pullAll() {
       const c = await ensureClient();

@@ -10,6 +10,17 @@
 
   var SYNC_ENDPOINT = "/api/sync";
   var SESSION_KEY = "zenith.sync.session." + location.origin + "/api/sync";
+  // 稳定行程 ID 映射：routeId -> { itemId, rev }，保证同一路线反复同步/编辑更新同一记录，不产生重复。
+  var TRIP_KEY = "zenith.sync.tripmap." + location.origin;
+
+  function loadTripMap() {
+    try { return JSON.parse(localStorage.getItem(TRIP_KEY) || "{}"); }
+    catch { return {}; }
+  }
+  function persistTripMap(map) {
+    try { localStorage.setItem(TRIP_KEY, JSON.stringify(map)); }
+    catch { /* 隐私模式忽略 */ }
+  }
 
   // —— 登录态管理（复用 sync-web.js 的会话键约定） ——
   function loadSession() {
@@ -114,18 +125,104 @@
         hours: Number(draft.hours) || 0, rest: Number(draft.rest) || 0,
         memo: draft.memo, gear: draft.owned.join("、"), gpx: "",
       };
-      var id = mod.uuid();
-      return c.save(body, id).then(function () { return c.sync(); });
-    }).then(function () {
+      var rid = routeId();
+      var map = loadTripMap();
+      var entry = map[rid];
+      // 稳定 ID：同一路线复用同一 itemId；编辑走 expected=rev 更新，而非新建。
+      var id = entry && entry.itemId ? entry.itemId : mod.uuid();
+      var expected = entry && entry.rev != null ? String(entry.rev) : "0";
+      // 内容未变时跳过推送，避免无意义版本递增（重复点击同步不应产生重复或空更新）。
+      var bodyKey = JSON.stringify(body);
+      if (entry && entry.bodyKey === bodyKey && entry.itemId) {
+        return { skip: true, rev: entry.rev };
+      }
+      return c.save(body, id, expected).then(function () { return c.sync(); }).then(function () {
+        // 同步成功后回读 rev，更新映射（下次编辑按此版本更新）。
+        return c.read().then(function (rows) {
+          var row = rows[id];
+          var rev = (row && row.rev) || 0;
+          map[rid] = { itemId: id, rev: rev, bodyKey: bodyKey };
+          persistTripMap(map);
+          return { rev: rev };
+        });
+      });
+    }).then(function (res) {
+      if (res && res.skip) {
+        statusMsg("内容未变化，已是云端最新版本（v" + res.rev + "）。");
+        return;
+      }
       // 同步成功：同时写回本机草稿，保证刷新后表单不丢（与 atlas-v3 存储键一致）
       try {
         localStorage.setItem("trip:" + routeId(), JSON.stringify(draft));
       } catch (e) { /* 隐私模式忽略 */ }
-      statusMsg("已同步到账号，可在 App 端登录同账号查看。");
+      statusMsg("已同步到账号（云端 v" + res.rev + "），可在 App 端登录同账号查看。");
     }).catch(function (e) {
       if (e && e.needLogin) { openAuth(function () { statusMsg("已登录，再次点击「同步到账号」即可推送。"); }); }
       else statusMsg(friendly(e));
     });
+  }
+
+  // 云端历史恢复：拉取当前账号的全部行程，弹窗选择后回填表单。
+  function openHistory(route) {
+    import("./client.js").then(function (mod) {
+      var info = loadSession();
+      if (!info) throw { needLogin: true };
+      var c = mod.createClient(SYNC_ENDPOINT, info);
+      return c.sync().then(function () { return c.read(); }).then(function (rows) {
+        var trips = Object.keys(rows).map(function (k) { return rows[k]; })
+          .filter(function (r) { return r.body && r.body.kind === "行程" && r.body.route === routeId(); });
+        return { mod: mod, trips: trips };
+      });
+    }).then(function (ctx) {
+      if (!ctx.trips.length) { statusMsg("云端暂无该路线的历史行程。"); return; }
+      var box = document.createElement("div");
+      box.id = "zs-history";
+      var items = ctx.trips.map(function (t, i) {
+        var b = t.body;
+        var label = (b.date || "未定日期") + " · " + (b.days || 1) + " 天 · " + (b.people || 1) + " 人" +
+          (b.memo ? " · " + b.memo.slice(0, 12) : "");
+        return '<button type="button" data-hi="' + i + '" style="display:block;width:100%;text-align:left;padding:10px 12px;margin-top:8px;background:#0d0d0d;border:1px solid #2a2a2a;border-radius:10px;color:#f5f5f0;font-size:13px;cursor:pointer">' +
+          esc(label) + '<div style="font-size:11px;color:#a0a0a0;margin-top:2px">云端 v' + t.rev + '</div></button>';
+      }).join("");
+      box.innerHTML =
+        '<div style="position:fixed;inset:0;z-index:99;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px">' +
+        '<div style="background:#141517;border:1px solid #2a2a2a;border-radius:18px;padding:22px;width:min(380px,100%);max-height:80vh;overflow:auto;color:#f5f5f0;font-family:system-ui,sans-serif">' +
+        '<h3 style="margin:0 0 4px;font-size:16px">云端历史行程</h3>' +
+        '<p style="margin:0 0 6px;font-size:12px;color:#a0a0a0">选择一条恢复到当前表单（共 ' + ctx.trips.length + ' 条）。</p>' + items +
+        '<button type="button" id="zs-history-close" style="display:block;width:100%;margin-top:12px;padding:9px;background:transparent;color:#a0a0a0;border:0;cursor:pointer;font-size:13px">取消</button>' +
+        '</div></div>';
+      document.body.appendChild(box);
+      box.querySelector("#zs-history-close").onclick = function () { box.remove(); };
+      box.addEventListener("click", function (e) {
+        if (e.target === box) { box.remove(); return; }
+        var btn = e.target.closest("[data-hi]");
+        if (!btn) return;
+        var t = ctx.trips[Number(btn.getAttribute("data-hi"))];
+        restoreTrip(t, route);
+        box.remove();
+      });
+    }).catch(function (e) {
+      if (e && e.needLogin) { openAuth(function () { statusMsg("已登录，再次点击「云端行程」即可拉取。"); }); }
+      else statusMsg(friendly(e));
+    });
+  }
+
+  // 回填表单并记录稳定 ID 映射（后续编辑更新该记录）。
+  function restoreTrip(t, route) {
+    var b = t.body;
+    var set = function (id, v) { var el = document.getElementById(id); if (el && v != null && v !== "") el.value = v; };
+    set("date", b.date); set("start", b.start); set("people", b.people);
+    set("days", b.days); set("hours", b.hours); set("rest", b.rest); set("memo", b.memo);
+    if (b.gear) {
+      var wanted = b.gear.split("、");
+      document.querySelectorAll('#gear input[type="checkbox"]').forEach(function (c) {
+        c.checked = wanted.indexOf(c.value) >= 0;
+      });
+    }
+    var map = loadTripMap();
+    map[routeId()] = { itemId: t.id, rev: t.rev };
+    persistTripMap(map);
+    statusMsg("已恢复云端行程（v" + t.rev + "），再次同步将更新原记录。");
   }
 
   function statusMsg(text) {
@@ -147,6 +244,14 @@
     btn.style.cssText = "padding:9px 14px;background:transparent;color:#defb81;border:1px solid #3a3f2a;border-radius:999px;cursor:pointer;font-size:13px";
     btn.onclick = function () { pushDraft(route); };
     bar.insertBefore(btn, bar.querySelector("#download"));
+    // 云端历史恢复入口
+    var hist = document.createElement("button");
+    hist.id = "zs-history-btn";
+    hist.type = "button";
+    hist.textContent = "云端行程";
+    hist.style.cssText = "padding:9px 14px;background:transparent;color:#a0a0a0;border:1px solid #2a2a2a;border-radius:999px;cursor:pointer;font-size:13px";
+    hist.onclick = function () { openHistory(route); };
+    bar.insertBefore(hist, bar.querySelector("#download"));
   }
 
   // 需要路线对象（rev 用于 routeRev 校验）；从 routes-v3.json 拉一次
