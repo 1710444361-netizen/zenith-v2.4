@@ -47,6 +47,8 @@ const clickSchema = z
     event_id: z.uuid(),
     kind: z.enum(["product", "service"]),
     ref_id: z.string().trim().min(1).max(120),
+    // 事件类型：click=外链点击（默认，兼容旧客户端）/ detail_view=详情查看 / impression=曝光
+    event_type: z.enum(["impression", "detail_view", "click"]).optional(),
     source: z.enum(["gear", "destination", "shop"]).optional(),
     route_id: z.string().max(90).optional(),
     channel: z.string().max(60).optional(),
@@ -158,14 +160,14 @@ export async function POST(req) {
         if (row) owner = row.account;
       }
       await db.query(
-        `insert into zenith_sync.clicks(event_id,owner_id,kind,ref_id,source,route_id,channel,ua)
-         values($1,$2,$3,$4,$5,$6,$7,$8) on conflict(event_id) do nothing`,
-        [ev.event_id, owner, ev.kind, ev.ref_id, ev.source || null, ev.route_id || null, ev.channel || null, ua],
+        `insert into zenith_sync.clicks(event_id,owner_id,kind,ref_id,source,route_id,channel,ua,event_type)
+         values($1,$2,$3,$4,$5,$6,$7,$8,$9) on conflict(event_id) do nothing`,
+        [ev.event_id, owner, ev.kind, ev.ref_id, ev.source || null, ev.route_id || null, ev.channel || null, ua, ev.event_type || "click"],
       );
     } else {
       // 生产 Supabase：走 security definer RPC，owner 由服务端 token 解析（可选）。
       const { cloudClick } = await import("../../../cloud-click.mjs");
-      await cloudClick(ev, ua, token);
+      await cloudClick({ ...ev, event_type: ev.event_type || "click" }, ua, token);
     }
     return reply(req, { recorded: true });
   } catch {

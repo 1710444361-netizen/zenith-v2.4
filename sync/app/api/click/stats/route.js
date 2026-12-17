@@ -71,30 +71,62 @@ export async function GET(req) {
       globalThis.zenithDB ??= openDatabase(path.resolve(process.env.ZENITH_LOCAL_DIR));
       const db = await globalThis.zenithDB;
 
-      const totals = (
+      const range = (
         await db.query(`
-          select count(*)::int as total,
-                 count(*) filter (where kind = 'product')::int as product_clicks,
-                 count(*) filter (where kind = 'service')::int as service_clicks,
-                 count(distinct ref_id)::int as distinct_refs,
+          select count(*)::int as total_events,
                  min(created_at) as first_at,
                  max(created_at) as last_at
           from zenith_sync.clicks`)
       ).rows[0];
 
-      const top = (
+      const byEvent = {};
+      for (const r of (
         await db.query(`
-          select kind, ref_id, coalesce(source, 'unknown') as source, count(*)::int as clicks
-          from zenith_sync.clicks
-          group by 1, 2, 3
-          order by clicks desc, ref_id
-          limit 50`)
-      ).rows;
+          select event_type, count(*)::int as n from zenith_sync.clicks group by 1`)
+      ).rows) {
+        byEvent[r.event_type] = r.n;
+      }
+
+      const clicks = (
+        await db.query(`
+          select count(*)::int as total,
+                 count(*) filter (where kind = 'product')::int as product,
+                 count(*) filter (where kind = 'service')::int as service,
+                 count(distinct ref_id)::int as distinct_refs
+          from zenith_sync.clicks where event_type = 'click'`)
+      ).rows[0];
+
+      const topByKind = async (kind) =>
+        (
+          await db.query(
+            `select ref_id, count(*)::int as clicks
+             from zenith_sync.clicks
+             where event_type = 'click' and kind = $1
+             group by ref_id order by clicks desc, ref_id limit 50`,
+            [kind],
+          )
+        ).rows;
+      const topProducts = await topByKind("product");
+      const topServices = await topByKind("service");
+
+      const byRoute = async (kind) =>
+        (
+          await db.query(
+            `select route_id, count(*)::int as clicks
+             from zenith_sync.clicks
+             where event_type = 'click' and kind = $1
+               and route_id is not null and route_id <> ''
+             group by route_id order by clicks desc, route_id limit 50`,
+            [kind],
+          )
+        ).rows;
+      const byRouteProduct = await byRoute("product");
+      const byRouteService = await byRoute("service");
 
       const bySource = (
         await db.query(`
           select coalesce(source, 'unknown') as source, count(*)::int as clicks
-          from zenith_sync.clicks
+          from zenith_sync.clicks where event_type = 'click'
           group by 1
           order by clicks desc`)
       ).rows;
@@ -102,23 +134,49 @@ export async function GET(req) {
       const byDay = (
         await db.query(`
           select to_char(created_at, 'YYYY-MM-DD') as day, count(*)::int as clicks
-          from zenith_sync.clicks
+          from zenith_sync.clicks where event_type = 'click'
           group by 1
           order by 1`)
       ).rows;
 
+      const byWeek = (
+        await db.query(`
+          select to_char(date_trunc('week', created_at), 'YYYY-MM-DD') as week, count(*)::int as clicks
+          from zenith_sync.clicks where event_type = 'click'
+          group by 1
+          order by 1`)
+      ).rows;
+
+      const conversions = (
+        await db.query(
+          "select count(*)::int as n from zenith_sync.affiliate_conversions",
+        )
+      ).rows[0].n;
+
       return reply(req, {
         mode: "local",
-        total: totals.total,
-        by_kind: { product: totals.product_clicks, service: totals.service_clicks },
-        distinct_refs: totals.distinct_refs,
-        first_at: totals.first_at,
-        last_at: totals.last_at,
-        top,
+        total_events: range.total_events,
+        by_event: byEvent,
+        clicks,
+        first_at: range.first_at,
+        last_at: range.last_at,
+        top_products: topProducts,
+        top_services: topServices,
+        by_route_product: byRouteProduct,
+        by_route_service: byRouteService,
         by_source: bySource,
         by_day: byDay,
+        by_week: byWeek,
+        affiliate: {
+          conversions,
+          status: conversions > 0 ? "has_conversions" : "not_connected",
+          note:
+            conversions > 0
+              ? "已导入联盟平台成交记录（以联盟平台原始报表为准）"
+              : "尚未接入真实联盟成交数据",
+        },
         generated_at: new Date().toISOString(),
-        note: "仅统计外链点击事实，不代表成交、订单或收入。",
+        note: "仅统计站内外链点击、详情查看与曝光事件，不代表成交、订单或收入。",
       });
     }
 
