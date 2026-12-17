@@ -100,3 +100,49 @@ do $$ begin
         grant execute on function public.zenith_click(uuid,jsonb) to service_role;
     end if;
 end $$;
+
+-- 点击归因看板聚合（只读、仅聚合值；不返回 event_id / UA / 任何个人字段）
+create or replace function public.zenith_click_stats()
+returns jsonb language sql stable security definer set search_path = pg_catalog, zenith_sync as $$
+    select jsonb_build_object(
+        'total', (select count(*)::int from clicks),
+        'by_kind', (
+            select coalesce(jsonb_object_agg(kind, n), '{}'::jsonb)
+            from (select kind, count(*)::int as n from clicks group by kind) t
+        ),
+        'distinct_refs', (select count(distinct ref_id)::int from clicks),
+        'first_at', (select min(created_at) from clicks),
+        'last_at', (select max(created_at) from clicks),
+        'top', (
+            select coalesce(jsonb_agg(jsonb_build_object(
+                'kind', kind, 'ref_id', ref_id, 'source', source, 'clicks', n
+            ) order by n desc, ref_id), '[]'::jsonb)
+            from (
+                select kind, ref_id, source, count(*)::int as n
+                from clicks group by kind, ref_id, source
+                order by n desc, ref_id limit 50
+            ) top_t
+        ),
+        'by_source', (
+            select coalesce(jsonb_agg(jsonb_build_object('source', source, 'clicks', n) order by n desc), '[]'::jsonb)
+            from (
+                select coalesce(source, 'unknown') as source, count(*)::int as n
+                from clicks group by coalesce(source, 'unknown')
+            ) src_t
+        ),
+        'by_day', (
+            select coalesce(jsonb_agg(jsonb_build_object('day', day, 'clicks', n) order by day), '[]'::jsonb)
+            from (
+                select to_char(created_at, 'YYYY-MM-DD') as day, count(*)::int as n
+                from clicks group by 1 order by 1
+            ) day_t
+        ),
+        'generated_at', now()
+    );
+$$;
+revoke all on function public.zenith_click_stats() from public;
+do $$ begin
+    if exists(select 1 from pg_roles where rolname='service_role') then
+        grant execute on function public.zenith_click_stats() to service_role;
+    end if;
+end $$;

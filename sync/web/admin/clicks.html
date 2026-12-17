@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>商业运营后台 · 点击归因看板 | ZENITH</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#161719; --panel:#141517; --panel2:#1d1d1d; --line:#f5f5f014; --line-strong:#f5f5f026;
+    --ink:#f5f5f0; --muted:#a0a0a0; --faint:#6f7070; --signal:#f0ff24; --danger:#d45b5b;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    --serif:"Songti SC","Noto Serif CJK SC",Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:40px 28px 72px}
+  .top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:22px}
+  .eyebrow{margin:0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--signal);font-weight:600}
+  h1{margin:10px 0 0;font-family:var(--serif);font-size:30px;letter-spacing:.02em;font-weight:600}
+  .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;font-size:11px;color:var(--muted);background:var(--panel)}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--signal)}
+  .dot--off{background:var(--faint)}
+  button{font:inherit;cursor:pointer}
+  .btn{background:var(--signal);color:#08090a;border:1px solid transparent;border-radius:999px;padding:8px 16px;font-size:12px;font-weight:700}
+  .btn--ghost{background:transparent;border:1px solid var(--line-strong);color:var(--ink);font-weight:500}
+  .btn:hover{filter:brightness(1.05)}
+  .note{margin:18px 0 0;font-size:12.5px;line-height:1.85;color:var(--muted)}
+  .note strong{color:var(--ink)}
+  code{background:#1f2021;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:11.5px;color:#d8d8d0}
+  #error{margin-top:16px;padding:14px 16px;border:1px solid #d45b5b55;border-radius:12px;background:#2a1414;color:#f0c9c9;font-size:13px;line-height:1.8;display:none}
+  #token-box{margin-top:16px;padding:14px 16px;border:1px solid var(--line-strong);border-radius:12px;background:var(--panel);display:none;align-items:center;gap:10px;flex-wrap:wrap}
+  #token-box label{font-size:12px;color:var(--muted)}
+  #admin-token{background:#0f1011;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:8px 10px;font-size:12px;min-width:240px;outline:none}
+  .kpis{margin-top:26px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .kpi{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+  .kpi span{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  .kpi strong{display:block;margin-top:8px;font-size:30px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .kpi small{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
+  .grid2{margin-top:18px;display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
+  .card{padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+  .card h2{margin:0 0 12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:600}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .tag{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10px;border:1px solid var(--line-strong);color:var(--muted)}
+  .tag--product{color:#e8f27a;border-color:#f0ff2455}
+  .tag--service{color:#a9d8ff;border-color:#7cc0ff55}
+  .bars{display:flex;flex-direction:column;gap:8px}
+  .bar-row{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:8px;font-size:11.5px;color:var(--muted)}
+  .bar-track{height:8px;border-radius:999px;background:#1f2021;overflow:hidden}
+  .bar-fill{height:100%;background:var(--signal);border-radius:999px}
+  .bar-val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .empty{padding:22px 10px;text-align:center;color:var(--faint);font-size:12px;line-height:1.8}
+  .foot{margin-top:26px;font-size:11px;color:var(--faint);line-height:1.8}
+  @media (max-width:860px){ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))} .grid2{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <p class="eyebrow">ADMIN · 商业运营后台</p>
+      <h1>点击归因看板</h1>
+    </div>
+    <div class="actions">
+      <span class="chip"><i class="dot dot--off" id="mode-dot"></i><span id="mode-label">加载中…</span></span>
+      <button class="btn btn--ghost" type="button" id="refresh">刷新</button>
+    </div>
+  </div>
+
+  <p class="note">数据来自 <code>GET /api/click/stats</code>（只读聚合接口）。本看板<strong>只统计外链点击事实</strong>，<strong>不代表成交、订单或收入</strong>；不展示任何金额、佣金或用户标识字段。</p>
+
+  <div id="token-box">
+    <label for="admin-token">管理员令牌（X-Admin-Token）</label>
+    <input id="admin-token" type="password" placeholder="生产环境需填写 ZENITH_ADMIN_TOKEN" autocomplete="off">
+    <button class="btn" type="button" id="token-save">保存并重试</button>
+  </div>
+
+  <div id="error" role="alert"></div>
+
+  <section class="kpis" aria-label="汇总指标">
+    <div class="kpi"><span>总点击</span><strong id="kpi-total">—</strong><small>去重事件（event_id 主键）</small></div>
+    <div class="kpi"><span>商品点击</span><strong id="kpi-product">—</strong><small>kind = product</small></div>
+    <div class="kpi"><span>服务点击</span><strong id="kpi-service">—</strong><small>kind = service</small></div>
+    <div class="kpi"><span>去重条目</span><strong id="kpi-refs">—</strong><small>distinct ref_id</small></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>条目 Top（按点击次数）</h2>
+      <div id="top"></div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>按来源（source）</h2>
+        <div id="by-source"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h2>按日（by_day）</h2>
+        <div id="by-day"></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot" id="foot">—</p>
+</div>
+
+<script>
+(function () {
+  var TOKEN_KEY = 'zenith_admin_token_v1';
+  var NAMES = {};
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function getToken() { try { return sessionStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
+  function setToken(t) { try { sessionStorage.setItem(TOKEN_KEY, t); } catch (e) {} }
+
+  function loadCatalogNames() {
+    return fetch('/commerce/catalog.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        (d.products || []).concat(d.services || []).forEach(function (x) {
+          NAMES[x.id] = x.name_zh || x.name || x.id;
+        });
+      })
+      .catch(function () {});
+  }
+
+  function fmtTime(iso) {
+    if (!iso) return '—';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleString('zh-CN', { hour12: false });
+  }
+
+  function bars(rows, labelKey, valueKey) {
+    if (!rows || !rows.length) return '<div class="empty">暂无数据。</div>';
+    var max = Math.max.apply(null, rows.map(function (r) { return Number(r[valueKey]) || 0; })) || 1;
+    return '<div class="bars">' + rows.map(function (r) {
+      var v = Number(r[valueKey]) || 0;
+      var pct = Math.max(2, Math.round((v / max) * 100));
+      return '<div class="bar-row"><span>' + esc(r[labelKey]) + '</span>' +
+        '<span class="bar-track"><span class="bar-fill" style="display:block;width:' + pct + '%"></span></span>' +
+        '<span class="bar-val">' + esc(v) + '</span></div>';
+    }).join('') + '</div>';
+  }
+
+  function render(d) {
+    $('kpi-total').textContent = Number(d.total || 0);
+    var bk = d.by_kind || {};
+    $('kpi-product').textContent = Number(bk.product || 0);
+    $('kpi-service').textContent = Number(bk.service || 0);
+    $('kpi-refs').textContent = Number(d.distinct_refs || 0);
+
+    var top = d.top || [];
+    $('top').innerHTML = top.length
+      ? '<table><thead><tr><th>条目</th><th>类型</th><th>来源</th><th style="text-align:right">点击</th></tr></thead><tbody>' +
+        top.map(function (r) {
+          var name = NAMES[r.ref_id] || '';
+          return '<tr><td><div style="font-weight:600">' + esc(name || r.ref_id) + '</div>' +
+            '<div style="font-size:11px;color:var(--faint)">' + esc(r.ref_id) + '</div></td>' +
+            '<td><span class="tag tag--' + esc(r.kind) + '">' + esc(r.kind) + '</span></td>' +
+            '<td>' + esc(r.source || 'unknown') + '</td>' +
+            '<td class="num">' + esc(r.clicks) + '</td></tr>';
+        }).join('') + '</tbody></table>'
+      : '<div class="empty">还没有点击事件。在商城/路线页点击一次「官方购买」或「官方预订」外链后刷新。</div>';
+
+    $('by-source').innerHTML = bars(d.by_source || [], 'source', 'clicks');
+
+    var days = (d.by_day || []).slice(-14);
+    if (days.length) {
+      $('by-day').innerHTML = bars(days, 'day', 'clicks');
+    } else {
+      $('by-day').innerHTML = '<div class="empty">暂无按日数据。</div>';
+    }
+
+    $('mode-label').textContent = d.mode === 'local' ? '本机 PGlite' : (d.mode === 'supabase' ? 'Supabase 生产' : String(d.mode || '未知'));
+    $('mode-dot').className = 'dot';
+    $('foot').textContent = '生成时间：' + fmtTime(d.generated_at) + '　·　首次点击：' + fmtTime(d.first_at) + '　·　最近点击：' + fmtTime(d.last_at) + '　·　' + (d.note || '');
+  }
+
+  function showError(msg) {
+    var e = $('error');
+    e.textContent = msg;
+    e.style.display = 'block';
+  }
+
+  function load() {
+    $('error').style.display = 'none';
+    var headers = {};
+    var t = getToken();
+    if (t) headers['X-Admin-Token'] = t;
+    fetch('/api/click/stats', { headers: headers, cache: 'no-store' })
+      .then(function (r) {
+        return r.json().then(function (body) { return { ok: r.ok, status: r.status, body: body }; });
+      })
+      .then(function (res) {
+        if (res.status === 403) {
+          $('token-box').style.display = 'flex';
+          showError('未授权：需要管理员令牌，或当前环境未配置 ZENITH_ADMIN_TOKEN（未配置时仅本机 localhost 可访问）。');
+          return;
+        }
+        if (!res.ok) {
+          showError('统计接口不可用（HTTP ' + res.status + '）：' + ((res.body && res.body.error) || '请确认同步后端已启动。'));
+          return;
+        }
+        $('token-box').style.display = 'none';
+        render(res.body || {});
+      })
+      .catch(function (err) {
+        showError('请求失败：' + (err && err.message ? err.message : String(err)) + '。请确认站点通过 HTTP 服务访问且 /api/click/stats 可用。');
+      });
+  }
+
+  $('refresh').addEventListener('click', load);
+  $('token-save').addEventListener('click', function () {
+    setToken($('admin-token').value.trim());
+    load();
+  });
+
+  $('mode-label').textContent = '加载中…';
+  loadCatalogNames().then(load);
+})();
+</script>
+</body>
+</html>
