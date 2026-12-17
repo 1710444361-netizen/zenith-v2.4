@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>商业运营后台 · 点击归因看板 | ZENITH</title>
+<title>商业运营后台 · 商业转化看板 | ZENITH</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <style>
@@ -30,6 +30,8 @@
   .btn:hover{filter:brightness(1.05)}
   .note{margin:18px 0 0;font-size:12.5px;line-height:1.85;color:var(--muted)}
   .note strong{color:var(--ink)}
+  .mini{margin:10px 0 0;font-size:11.5px;line-height:1.8;color:var(--faint)}
+  .mini strong{color:var(--muted)}
   code{background:#1f2021;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:11.5px;color:#d8d8d0}
   #error{margin-top:16px;padding:14px 16px;border:1px solid #d45b5b55;border-radius:12px;background:#2a1414;color:#f0c9c9;font-size:13px;line-height:1.8;display:none}
   #token-box{margin-top:16px;padding:14px 16px;border:1px solid var(--line-strong);border-radius:12px;background:var(--panel);display:none;align-items:center;gap:10px;flex-wrap:wrap}
@@ -41,6 +43,7 @@
   .kpi strong{display:block;margin-top:8px;font-size:30px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .kpi small{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
   .grid2{margin-top:18px;display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
+  .grid2--even{grid-template-columns:1fr 1fr}
   .card{padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
   .card h2{margin:0 0 12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
   table{width:100%;border-collapse:collapse;font-size:12.5px}
@@ -51,13 +54,19 @@
   .tag--product{color:#e8f27a;border-color:#f0ff2455}
   .tag--service{color:#a9d8ff;border-color:#7cc0ff55}
   .bars{display:flex;flex-direction:column;gap:8px}
-  .bar-row{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:8px;font-size:11.5px;color:var(--muted)}
+  .bar-row{display:grid;grid-template-columns:120px 1fr 44px;align-items:center;gap:8px;font-size:11.5px;color:var(--muted)}
   .bar-track{height:8px;border-radius:999px;background:#1f2021;overflow:hidden}
   .bar-fill{height:100%;background:var(--signal);border-radius:999px}
   .bar-val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
-  .empty{padding:22px 10px;text-align:center;color:var(--faint);font-size:12px;line-height:1.8}
+  .empty{padding:18px 10px;text-align:center;color:var(--faint);font-size:12px;line-height:1.9}
+  .kv{margin:0;display:flex;flex-direction:column;gap:0}
+  .kv>div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px}
+  .kv dt{color:var(--faint);margin:0}
+  .kv dd{margin:0;color:var(--ink);line-height:1.7}
+  .fields{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .field{padding:2px 9px;border:1px dashed var(--line-strong);border-radius:999px;font-size:11px;color:var(--muted)}
   .foot{margin-top:26px;font-size:11px;color:var(--faint);line-height:1.8}
-  @media (max-width:860px){ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))} .grid2{grid-template-columns:1fr} }
+  @media (max-width:860px){ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))} .grid2,.grid2--even{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -65,7 +74,7 @@
   <div class="top">
     <div>
       <p class="eyebrow">ADMIN · 商业运营后台</p>
-      <h1>点击归因看板</h1>
+      <h1>商业转化看板</h1>
     </div>
     <div class="actions">
       <span class="chip"><i class="dot dot--off" id="mode-dot"></i><span id="mode-label">加载中…</span></span>
@@ -73,7 +82,7 @@
     </div>
   </div>
 
-  <p class="note">数据来自 <code>GET /api/click/stats</code>（只读聚合接口）。本看板<strong>只统计外链点击事实</strong>，<strong>不代表成交、订单或收入</strong>；不展示任何金额、佣金或用户标识字段。</p>
+  <p class="note">数据来自 <code>GET /api/click/stats</code>（只读聚合接口），口径分为三层且<strong>互不混淆</strong>：<strong>点击数据</strong>（本看板：曝光 / 详情查看 / 外链点击，均为站内匿名行为事实，去重 <code>event_id</code>）、<strong>联盟平台数据</strong>（当前未接入，见下方「联盟渠道接入状态」）、<strong>实际结算数据</strong>（当前未接入，见「联盟成交（真实回传）」）。本看板<strong>不代表成交、订单或收入</strong>；不展示任何金额、佣金或用户标识字段。</p>
 
   <div id="token-box">
     <label for="admin-token">管理员令牌（X-Admin-Token）</label>
@@ -83,28 +92,72 @@
 
   <div id="error" role="alert"></div>
 
-  <section class="kpis" aria-label="汇总指标">
-    <div class="kpi"><span>总点击</span><strong id="kpi-total">—</strong><small>去重事件（event_id 主键）</small></div>
+  <section class="kpis" aria-label="外链点击汇总">
+    <div class="kpi"><span>外链点击</span><strong id="kpi-total">—</strong><small>event_type = click · 去重 event_id</small></div>
     <div class="kpi"><span>商品点击</span><strong id="kpi-product">—</strong><small>kind = product</small></div>
     <div class="kpi"><span>服务点击</span><strong id="kpi-service">—</strong><small>kind = service</small></div>
-    <div class="kpi"><span>去重条目</span><strong id="kpi-refs">—</strong><small>distinct ref_id</small></div>
+    <div class="kpi"><span>去重条目</span><strong id="kpi-refs">—</strong><small>distinct ref_id（click）</small></div>
   </section>
 
-  <section class="grid2">
+  <section class="grid2 grid2--even" aria-label="事件构成与来源">
     <div class="card">
-      <h2>条目 Top（按点击次数）</h2>
-      <div id="top"></div>
+      <h2>事件构成（曝光 / 详情查看 / 外链点击）</h2>
+      <div id="by-event"></div>
+      <p class="mini">全部事件总数 <strong id="ev-total">—</strong>（曝光与详情查看是站内行为，<strong>不等于点击，更不等于成交</strong>）</p>
     </div>
-    <div>
-      <div class="card">
-        <h2>按来源（source）</h2>
-        <div id="by-source"></div>
-      </div>
-      <div class="card" style="margin-top:16px">
-        <h2>按日（by_day）</h2>
-        <div id="by-day"></div>
-      </div>
+    <div class="card">
+      <h2>按来源渠道（source · 外链点击）</h2>
+      <div id="by-source"></div>
     </div>
+  </section>
+
+  <section class="grid2 grid2--even" aria-label="商品与服务点击排行">
+    <div class="card">
+      <h2>商品点击排行</h2>
+      <div id="top-products"></div>
+    </div>
+    <div class="card">
+      <h2>服务点击排行</h2>
+      <div id="top-services"></div>
+    </div>
+  </section>
+
+  <section class="grid2 grid2--even" aria-label="路线归因与分类表现">
+    <div class="card">
+      <h2>路线带来的点击（route_id 归因）</h2>
+      <div id="by-route"></div>
+    </div>
+    <div class="card">
+      <h2>商品分类表现（click）</h2>
+      <div id="by-category"></div>
+    </div>
+  </section>
+
+  <section class="grid2 grid2--even" aria-label="趋势">
+    <div class="card">
+      <h2>每日趋势（近 14 天 · click）</h2>
+      <div id="by-day"></div>
+    </div>
+    <div class="card">
+      <h2>每周趋势（近 8 周 · click）</h2>
+      <div id="by-week"></div>
+    </div>
+  </section>
+
+  <section class="grid2 grid2--even" aria-label="数据源状态">
+    <div class="card">
+      <h2>商品数据更新时间与来源状态</h2>
+      <div id="catalog-status"></div>
+    </div>
+    <div class="card">
+      <h2>联盟渠道接入状态</h2>
+      <div id="affiliate-status"></div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:18px" aria-label="联盟成交">
+    <h2>联盟成交（真实回传 · 预留结构）</h2>
+    <div id="affiliate-conversions"></div>
   </section>
 
   <p class="foot" id="foot">—</p>
@@ -113,7 +166,7 @@
 <script>
 (function () {
   var TOKEN_KEY = 'zenith_admin_token_v1';
-  var NAMES = {};
+  var state = { catalog: null, routeTitles: {} };
   var $ = function (id) { return document.getElementById(id); };
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -123,16 +176,29 @@
   function getToken() { try { return sessionStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
   function setToken(t) { try { sessionStorage.setItem(TOKEN_KEY, t); } catch (e) {} }
 
-  function loadCatalogNames() {
-    return fetch('/commerce/catalog.json', { cache: 'no-store' })
+  function loadJson(url) {
+    return fetch(url, { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (!d) return;
-        (d.products || []).concat(d.services || []).forEach(function (x) {
-          NAMES[x.id] = x.name_zh || x.name || x.id;
-        });
-      })
-      .catch(function () {});
+      .catch(function () { return null; });
+  }
+
+  function loadCatalog() {
+    return loadJson('/commerce/catalog.json').then(function (d) { state.catalog = d || null; });
+  }
+
+  function loadRoutes() {
+    return loadJson('/routes-v3.json').then(function (d) {
+      if (!d || !d.rows) return;
+      d.rows.forEach(function (r) { state.routeTitles[r.id] = r.title || r.id; });
+    });
+  }
+
+  function itemInfo(id) {
+    var c = state.catalog;
+    if (!c) return null;
+    var all = (c.products || []).concat(c.services || []);
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+    return null;
   }
 
   function fmtTime(iso) {
@@ -154,38 +220,155 @@
     }).join('') + '</div>';
   }
 
-  function render(d) {
-    $('kpi-total').textContent = Number(d.total || 0);
-    var bk = d.by_kind || {};
-    $('kpi-product').textContent = Number(bk.product || 0);
-    $('kpi-service').textContent = Number(bk.service || 0);
-    $('kpi-refs').textContent = Number(d.distinct_refs || 0);
+  function renderEvents(d) {
+    var ev = d.by_event || {};
+    $('by-event').innerHTML = bars([
+      { label: '曝光 impression', n: Number(ev.impression || 0) },
+      { label: '详情查看 detail_view', n: Number(ev.detail_view || 0) },
+      { label: '外链点击 click', n: Number(ev.click || 0) }
+    ], 'label', 'n');
+    $('ev-total').textContent = String(Number(d.total_events || 0));
+  }
 
-    var top = d.top || [];
-    $('top').innerHTML = top.length
-      ? '<table><thead><tr><th>条目</th><th>类型</th><th>来源</th><th style="text-align:right">点击</th></tr></thead><tbody>' +
-        top.map(function (r) {
-          var name = NAMES[r.ref_id] || '';
-          return '<tr><td><div style="font-weight:600">' + esc(name || r.ref_id) + '</div>' +
-            '<div style="font-size:11px;color:var(--faint)">' + esc(r.ref_id) + '</div></td>' +
-            '<td><span class="tag tag--' + esc(r.kind) + '">' + esc(r.kind) + '</span></td>' +
-            '<td>' + esc(r.source || 'unknown') + '</td>' +
-            '<td class="num">' + esc(r.clicks) + '</td></tr>';
-        }).join('') + '</tbody></table>'
-      : '<div class="empty">还没有点击事件。在商城/路线页点击一次「官方购买」或「官方预订」外链后刷新。</div>';
+  function topTable(rows, kind) {
+    if (!rows || !rows.length) {
+      return '<div class="empty">暂无' + (kind === 'product' ? '商品' : '服务') + '点击。</div>';
+    }
+    return '<table><thead><tr><th>条目</th><th>' + (kind === 'product' ? '分类' : '类型 / 区域') +
+      '</th><th style="text-align:right">点击</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        var info = itemInfo(r.ref_id);
+        var name = info ? (info.name_zh || info.name || r.ref_id) : r.ref_id;
+        var meta = info
+          ? (kind === 'product'
+              ? (info.category_label || info.category || '—')
+              : ((info.service_type || '—') + ' · ' + (info.region || '—')))
+          : '目录中未找到';
+        return '<tr><td><div style="font-weight:600">' + esc(name) + '</div>' +
+          '<div style="font-size:11px;color:var(--faint)">' + esc(r.ref_id) + '</div></td>' +
+          '<td>' + esc(meta) + '</td>' +
+          '<td class="num">' + esc(r.clicks) + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  }
+
+  function renderRoutes(d) {
+    var map = {};
+    function add(list, field) {
+      (list || []).forEach(function (r) {
+        if (!r.route_id) return;
+        map[r.route_id] = map[r.route_id] || { route_id: r.route_id, product: 0, service: 0 };
+        map[r.route_id][field] = Number(r.clicks) || 0;
+      });
+    }
+    add(d.by_route_product, 'product');
+    add(d.by_route_service, 'service');
+    var rows = Object.keys(map).map(function (k) { return map[k]; });
+    rows.sort(function (a, b) { return (b.product + b.service) - (a.product + a.service); });
+    if (!rows.length) {
+      return '<div class="empty">还没有带路线归因的外链点击。从路线详情页（?route=…）点击商品或服务外链后会出现在这里。</div>';
+    }
+    return '<table><thead><tr><th>路线</th><th style="text-align:right">商品点击</th><th style="text-align:right">服务点击</th><th style="text-align:right">合计</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        var title = state.routeTitles[r.route_id];
+        return '<tr><td><div style="font-weight:600">' + esc(title || r.route_id) + '</div>' +
+          '<div style="font-size:11px;color:var(--faint)">' + esc(r.route_id) + '</div></td>' +
+          '<td class="num">' + esc(r.product) + '</td>' +
+          '<td class="num">' + esc(r.service) + '</td>' +
+          '<td class="num">' + esc(r.product + r.service) + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  }
+
+  function renderCategories(d) {
+    var agg = {};
+    (d.top_products || []).forEach(function (r) {
+      var info = itemInfo(r.ref_id);
+      var key = info ? (info.category_label || info.category || '未分类') : '未知条目';
+      agg[key] = (agg[key] || 0) + (Number(r.clicks) || 0);
+    });
+    var rows = Object.keys(agg).map(function (k) { return { label: k, n: agg[k] }; })
+      .sort(function (a, b) { return b.n - a.n; });
+    $('by-category').innerHTML = rows.length ? bars(rows, 'label', 'n')
+      : '<div class="empty">暂无商品点击。</div>';
+  }
+
+  function renderCatalogStatus() {
+    var c = state.catalog;
+    if (!c) {
+      $('catalog-status').innerHTML = '<div class="empty">商品/服务目录未加载（/commerce/catalog.json 不可用）。</div>';
+      return;
+    }
+    var prods = c.products || [];
+    var svcs = c.services || [];
+    var prov = {};
+    prods.concat(svcs).forEach(function (x) { var k = x.provenance || 'UNKNOWN'; prov[k] = (prov[k] || 0) + 1; });
+    var latest = prods.reduce(function (m, x) { return (x.updated_at || '') > m ? x.updated_at : m; }, '');
+    var provText = Object.keys(prov).sort().map(function (k) { return k + ' ' + prov[k]; }).join(' / ');
+    $('catalog-status').innerHTML =
+      '<dl class="kv">' +
+        '<div><dt>快照日期</dt><dd>' + esc(c.snapshot_at || '—') + '</dd></div>' +
+        '<div><dt>条目数</dt><dd>商品 ' + prods.length + ' · 服务 ' + svcs.length + '</dd></div>' +
+        '<div><dt>商品最近更新</dt><dd>' + esc(latest || '—') + '</dd></div>' +
+        '<div><dt>来源状态（provenance）</dt><dd>' + esc(provText || '—') + '</dd></div>' +
+        '<div><dt>价格/库存来源</dt><dd>品牌与官方平台公开页面快照；以官方页面为准</dd></div>' +
+      '</dl>';
+  }
+
+  function renderAffiliateStatus(d) {
+    var a = (state.catalog && state.catalog.affiliate_status) || null;
+    var connected = Boolean(a && a.connected);
+    var nets = (a && a.networks) || [];
+    $('affiliate-status').innerHTML =
+      '<dl class="kv">' +
+        '<div><dt>接入状态</dt><dd>' + (connected ? '已接入' : '未接入（0 接入）') + '</dd></div>' +
+        '<div><dt>已接入联盟</dt><dd>' + (nets.length ? esc(nets.join('、')) : '无') + '</dd></div>' +
+        '<div><dt>说明</dt><dd>' + esc((a && a.note) || '尚未接入任何联盟计划') + '</dd></div>' +
+        '<div><dt>状态更新</dt><dd>' + esc((a && a.updated_at) || '—') + '</dd></div>' +
+      '</dl>';
+  }
+
+  function renderAffiliateConversions(d) {
+    var af = d.affiliate || {};
+    var n = Number(af.conversions || 0);
+    var fields = ['订单参考号', '交易时间', '订单金额', '佣金金额', '审核状态', '退款状态', '结算状态'];
+    var head = '<p class="mini" id="affiliate-note">' + esc(af.note || '尚未接入真实联盟成交数据') +
+      '（已导入记录数：' + n + '）</p>';
+    if (!n) {
+      $('affiliate-conversions').innerHTML = head +
+        '<div class="empty">尚未接入真实联盟成交数据。数据库已预留 <code>zenith_sync.affiliate_conversions</code>，只有联盟平台真实返回订单报表 / API 数据后才会写入：' +
+        '<div class="fields">' + fields.map(function (f) { return '<span class="field">' + esc(f) + '</span>'; }).join('') + '</div></div>';
+      return;
+    }
+    $('affiliate-conversions').innerHTML = head +
+      '<div class="empty">已导入 ' + n + ' 条联盟平台成交记录；明细查询与结算对账视图待接入真实联盟报表后启用。</div>';
+  }
+
+  function render(d) {
+    var c = d.clicks || {};
+    $('kpi-total').textContent = String(Number(c.total || 0));
+    $('kpi-product').textContent = String(Number(c.product || 0));
+    $('kpi-service').textContent = String(Number(c.service || 0));
+    $('kpi-refs').textContent = String(Number(c.distinct_refs || 0));
+
+    renderEvents(d);
+    $('top-products').innerHTML = topTable(d.top_products || [], 'product');
+    $('top-services').innerHTML = topTable(d.top_services || [], 'service');
+    $('by-route').innerHTML = renderRoutes(d);
+    renderCategories(d);
 
     $('by-source').innerHTML = bars(d.by_source || [], 'source', 'clicks');
-
     var days = (d.by_day || []).slice(-14);
-    if (days.length) {
-      $('by-day').innerHTML = bars(days, 'day', 'clicks');
-    } else {
-      $('by-day').innerHTML = '<div class="empty">暂无按日数据。</div>';
-    }
+    $('by-day').innerHTML = days.length ? bars(days, 'day', 'clicks') : '<div class="empty">暂无按日数据。</div>';
+    var weeks = (d.by_week || []).slice(-8);
+    $('by-week').innerHTML = weeks.length ? bars(weeks, 'week', 'clicks') : '<div class="empty">暂无按周数据。</div>';
+
+    renderCatalogStatus();
+    renderAffiliateStatus(d);
+    renderAffiliateConversions(d);
 
     $('mode-label').textContent = d.mode === 'local' ? '本机 PGlite' : (d.mode === 'supabase' ? 'Supabase 生产' : String(d.mode || '未知'));
     $('mode-dot').className = 'dot';
-    $('foot').textContent = '生成时间：' + fmtTime(d.generated_at) + '　·　首次点击：' + fmtTime(d.first_at) + '　·　最近点击：' + fmtTime(d.last_at) + '　·　' + (d.note || '');
+    $('foot').textContent = '生成时间：' + fmtTime(d.generated_at) + '　·　首次事件：' + fmtTime(d.first_at) +
+      '　·　最近事件：' + fmtTime(d.last_at) + '　·　' + (d.note || '');
   }
 
   function showError(msg) {
@@ -228,7 +411,7 @@
   });
 
   $('mode-label').textContent = '加载中…';
-  loadCatalogNames().then(load);
+  Promise.all([loadCatalog(), loadRoutes()]).then(load);
 })();
 </script>
 </body>
