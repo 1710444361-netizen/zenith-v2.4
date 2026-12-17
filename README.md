@@ -24,9 +24,10 @@
 | 真实商品渠道 | 16 官方商品，按预算档位关联外链 | REAL |
 | 目的地服务 | 14 官方服务，按区域匹配外部预订（美国 / 台湾 / 香港 / 内地） | REAL |
 | 知识检索 | BM25 确定性检索（48 切片）+ 抽取式降级回答（无 Key 时原文摘录、逐句出处） | REAL |
-| 商业点击归因 | 服务端 `/api/click` 记录外链点击（匿名、幂等去重、离线重放） | REAL |
-| 运营看板 | `/admin/clicks.html` 读 `/api/click/stats` 聚合（只读、无金额/无成交） | REAL |
+| 商业事件体系 | 服务端 `/api/click` 记录 外链点击 / 详情查看 / 曝光 三类事件（匿名、event_id 幂等去重、离线重放，三类不混淆） | REAL |
+| 运营看板 | `/admin/clicks.html` 读 `/api/click/stats`：商品/服务点击排行、路线归因、分类表现、来源/日/周趋势、数据来源状态、联盟接入状态（只读、无金额/无成交） | REAL |
 | 数据可信度 | 商品/服务带 provenance 标记（REAL / DEMO / INFERRED / UNKNOWN） | REAL |
+| 联盟成交回传 | 预留 `zenith_sync.affiliate_conversions` 结构；当前 0 接入、无写入，看板如实显示「尚未接入真实联盟成交数据」 | 待接入 |
 | 账号同步 | 邮箱注册，RLS 数据隔离，乐观并发+冲突解决 | REAL |
 | 站内支付/订单 | 未实现（无商户主体与支付通道，不伪造） | NOT IMPLEMENTED |
 
@@ -71,26 +72,26 @@ work 2/
 │   ├── gear-commerce.js   # 装备→真实商品（迭代B）
 │   ├── destination-services.js  # 目的地服务（迭代C，按区域匹配）
 │   ├── topbar-plus.js     # 右上角功能栏 + AI 助手入口（迭代04）
-│   ├── track.js           # 外链点击归因（前端 → /api/click，离线降级）
-│   ├── admin/clicks.html  # 商业运营后台 · 点击归因看板（迭代09）
+│   ├── track.js           # 商业事件追踪：点击/详情/曝光（→ /api/click，离线降级）
+│   ├── admin/clicks.html  # 商业运营后台 · 商业转化看板（迭代09/11）
 │   └── commerce/catalog.json    # 16 商品 + 14 服务（含 provenance/region）
 ├── sync/                  # 独立 Next.js 同步服务
 │   ├── app/api/sync/route.js       # 同步 API（login/signup/pull/push）
-│   ├── app/api/click/route.js      # 点击归因（匿名/幂等）
+│   ├── app/api/click/route.js      # 商业事件归因：点击/详情/曝光（匿名/幂等）
 │   ├── app/api/click/stats/route.js # 点击聚合（只读）
 │   ├── app/api/knowledge/{ask,search,library}/route.js  # 知识问答后端
 │   ├── lib/knowledge/      # BM25 检索 + 抽取式回答（纯 JS）
 │   ├── client.js           # 浏览器/App 共用同步客户端
 │   ├── local-db.mjs        # 本地 PGlite 后端
 │   ├── cloud.mjs           # 生产 Supabase 后端
-│   └── schema.sql          # 数据表 + RLS + RPC（zenith_exchange/click/click_stats）
+│   └── schema.sql          # 数据表 + RLS + RPC（zenith_exchange/click/click_stats；含 affiliate_conversions 预留）
 ├── app/taozhiyaoyao-app/  # Vue3 + Capacitor App 工程
 │   └── src/
 │       ├── views/         # 43 个页面
 │       ├── components/Sync.vue  # App 端同步 UI
 │       ├── store/         # 状态（commerce/creds/green）
 │       └── utils/pro.js   # 户外计算纯函数引擎
-└── evidence/              # AI 协同证据链（9 组）
+└── evidence/              # AI 协同证据链（11 组）
     ├── iteration-01-expedition/
     ├── iteration-02-gear-commerce/
     ├── iteration-03-destination-services/
@@ -99,7 +100,9 @@ work 2/
     ├── iteration-06-click-attribution/
     ├── iteration-07-knowledge-rag/
     ├── iteration-08-provenance-regions/
-    └── iteration-09-ops-dashboard/
+    ├── iteration-09-ops-dashboard/
+    ├── iteration-10-production-hardening/
+    └── iteration-11-commerce-conversion/
 ```
 
 ## 本地运行（10 分钟极速复现）
@@ -165,8 +168,10 @@ node smoke.mjs    # 冒烟测试
 ## 技术文档与演示
 
 - 联盟营销渠道研究：`docs/联盟营销渠道研究.md`
+- 商业转化数据字典：`docs/商业转化数据字典.md`
+- 运营后台使用说明：`docs/运营后台使用说明.md`
 - 部署与验收清单：`docs/部署与验收清单.md`
 - 技术文档：`docs/技术文档.md`
 - 作品介绍：`docs/作品介绍.md`
 - 演示视频脚本：`docs/演示视频脚本.md`
-- AI 协同证据：`evidence/`（9 组迭代：prompt/方案/bug 修复/测试/截图）
+- AI 协同证据：`evidence/`（11 组迭代：prompt/方案/bug 修复/测试/截图）
