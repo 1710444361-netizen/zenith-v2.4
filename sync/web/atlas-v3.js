@@ -683,16 +683,16 @@ ${t.gpx ? `<section><h2>\u6D77\u62D4\u5256\u9762</h2>${_([t.profile.map((m, p) =
   function Z() {
     j.innerHTML =
       '<h1>\u6237\u5916\u77E5\u8BC6\u68C0\u7D22</h1><p>\u68C0\u7D22\u56E2\u961F\u6559\u5B66\u8D44\u6599\uFF0C\u6838\u5BF9\u5F15\u6587\u3002\u8DEF\u7EBF\u8BF7\u5230 <a href="routes.html">\u8DEF\u7EBF\u5E93</a> \u67E5\u8BE2\u3002</p><form id="search"><input id="q" required placeholder="\u4F8B\u5982\uFF0C\u9AD8\u539F\u5F92\u6B65\u600E\u4E48\u9884\u9632\u6025\u6027\u9AD8\u5C71\u75C5\uFF1F"><button class="main">\u67E5\u627E\u4F9D\u636E</button></form><div id="answer" aria-live="polite"></div>';
-    let t = document.createElement("script");
-    t.src = "zenith-local.js";
-    let n = new Promise((a) => {
-      ((t.onload = () => a(!0)), (t.onerror = () => a(!1)));
-    });
-    (document.head.append(t),
-      (o("search").onsubmit = async (a) => {
+    const button=o("search").querySelector("button");
+    o("q").setAttribute("aria-label","知识检索问题");
+    o("q").maxLength=200;
+    o("search").onsubmit = async a => {
+        if(button.disabled){a.preventDefault();return;}
         a.preventDefault();
         let r = o("q").value.trim(),
           m = o("answer");
+        if(r.length<2){m.textContent="请至少输入两个字符。";o("q").focus();return;}
+        o("q").readOnly=button.disabled=true;
         m.textContent = "\u68C0\u7D22\u4E2D\u2026";
         let p = /高山病|高原|高反/.test(r)
           ? "<section>\u524D\u5F80\u9AD8\u6D77\u62D4\u5730\u533A\u5E94\u9010\u6B65\u9002\u5E94\uFF0C\u5C3D\u91CF\u907F\u514D\u4ECE\u4F4E\u6D77\u62D4\u4E00\u5929\u5185\u76F4\u63A5\u5230\u7EA6 2750 \u7C73\u6216\u66F4\u9AD8\u5904\u8FC7\u591C\u3002" +
@@ -703,10 +703,11 @@ ${t.gpx ? `<section><h2>\u6D77\u62D4\u5256\u9762</h2>${_([t.profile.map((m, p) =
             "</section>"
           : "";
         try {
-          if (!(await n)) throw Error();
+
           let e = (
             await (
               await fetch("/api/knowledge/ask", {
+                signal:AbortSignal.timeout(15000),
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ query: r, top_k: 5 }),
@@ -735,8 +736,8 @@ ${t.gpx ? `<section><h2>\u6D77\u62D4\u5256\u9762</h2>${_([t.profile.map((m, p) =
           m.innerHTML =
             p +
             "\u6559\u5B66\u8D44\u6599\u672A\u80FD\u52A0\u8F7D\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002";
-        }
-      }));
+        } finally { o("q").readOnly=button.disabled=false; }
+      };
   }
   async function K() {
     if (/^\/ask(?:\.html)?$/.test(location.pathname)) return Z();

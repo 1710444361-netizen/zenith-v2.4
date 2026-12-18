@@ -218,7 +218,7 @@
       '<span class="zn-guide-avatar">' + COMPASS_ICON + '</span>' +
       '<div class="zn-guide-titlebox">' +
       '<p class="zn-guide-title">ZENITH 探险向导</p>' +
-      '<p class="zn-guide-sub">真实检索 · 标注来源</p>' +
+      '<p class="zn-guide-sub">本页保留最近 20 轮 · 每次独立检索</p>' +
       '</div>' +
       '<button type="button" class="zn-guide-close" data-zn-guide-close aria-label="收起向导">' + X_ICON + '</button>' +
       '</div>' +
@@ -231,11 +231,40 @@
       '</form>' +
       '</div>';
     g.root.innerHTML = html;
+    const panel=g.root.querySelector('.zn-guide-panel');
+    panel.style.display='flex';
+    panel.style.flexDirection='column';
+    panel.style.maxHeight='calc(100dvh - 106px)';
+    const tasks=document.createElement('div');
+    tasks.style.cssText='display:flex;gap:12px;flex-wrap:wrap;padding:8px 16px;font-size:13px';
+    const id=new URLSearchParams(location.search).get('route');
+    const suffix=id?'?route='+encodeURIComponent(id):'';
+    const latest=[...g.msgs].reverse().find(m=>m.role==='user')?.content || '';
+    const links=[['找路线','/routes.html'],['做计划','/plan.html'+suffix],['天气与通行',id?'/routes.html'+suffix+'#weather':'/intelligence'],['装备','/shop.html']];
+    for(const [text,href] of links){
+      const a=document.createElement('a'); a.textContent=text;a.href=href;a.style.color='inherit';
+      tasks.append(a);
+    }
+    if(latest && !g.busy){
+      const last=g.msgs.at(-1);
+      if(last.meta?.status==='unavailable'){
+        const retry=document.createElement('button');
+        retry.type='button';retry.textContent='重试';retry.onclick=()=>askGuide(latest);
+        tasks.append(retry);
+      }
+      const clear=document.createElement('button');
+      clear.type='button';clear.textContent='清空对话';clear.onclick=()=>{g.msgs=g.msgs.slice(0,1);g.draft='';renderGuide()};
+      tasks.append(clear);
+    }
+    panel.querySelector('form').before(tasks);
 
     var msgsEl = g.root.querySelector('.zn-guide-msgs');
     var input = g.root.querySelector('.zn-guide-input');
     var sendBtn = g.root.querySelector('.zn-guide-send');
 
+    input.maxLength=200;
+    input.value=g.draft||'';
+    input.minLength=2;
     g.msgs.forEach(function (m) {
       var row = document.createElement('div');
       row.className = 'zn-guide-row ' + (m.role === 'user' ? 'is-user' : 'is-ai');
@@ -248,7 +277,8 @@
         var meta = document.createElement('div');
         meta.className = 'zn-guide-meta';
         var statusMap = {
-          ok: { label: '真实检索 · 已引用', cls: 'ok' },
+          empty:{label:'未找到依据',cls:'warn'},
+          ok: { label: '知识库引用', cls: 'ok' },
           degraded: { label: '摘录模式 · 未用生成模型', cls: 'warn' },
           unavailable: { label: '不可用 · 未编造', cls: 'bad' }
         };
@@ -291,10 +321,11 @@
     }
 
     msgsEl.scrollTop = msgsEl.scrollHeight;
-    sendBtn.disabled = g.busy || !input.value.trim();
+    sendBtn.disabled = g.busy || input.value.trim().length<2;
 
     input.addEventListener('input', function () {
-      sendBtn.disabled = g.busy || !input.value.trim();
+      g.draft=input.value;
+      sendBtn.disabled = g.busy || input.value.trim().length<2;
     });
     g.root.querySelector('.zn-guide-form').addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -322,9 +353,11 @@
   function askGuide(text) {
     var g = ensureGuideState();
     var q = String(text || '').trim();
-    if (!q || g.busy) return;
+    if (q.length<2 || g.busy) return;
+    g.draft="";
     g.open = true;
     if (!g.msgs) g.msgs = [{ role: 'assistant', content: GUIDE_INTRO }];
+    if(g.msgs.length>39) g.msgs.splice(1,2);
     g.msgs.push({ role: 'user', content: q });
     g.busy = true;
     renderGuide();
@@ -336,7 +369,7 @@
       if (timer) clearTimeout(timer);
       g.msgs.push({ role: 'assistant', content: content, meta: meta });
       g.busy = false;
-      renderGuide();
+      if(g.open) renderGuide();
     }
 
     function request() {
@@ -351,7 +384,7 @@
     try {
       request().then(function (res) {
         if (!res.ok) {
-          finish('知识库服务暂时返回异常（HTTP ' + res.status + '）。我没有用任何模拟值替代，也未生成结论——请稍后重试或前往「户外知识库」页面。', { status: 'unavailable' });
+          finish('知识库服务暂时返回异常（HTTP ' + res.status + '）。请稍后重试。', { status: 'unavailable' });
           return;
         }
         return res.json().then(function (x) {
@@ -376,7 +409,7 @@
                 ? '检索完成，但没有生成可展示的回答文本。'
                 : '没有检索到可支撑该问题的来源，按「无出处不展示结论」未生成回答。');
           finish(display, {
-            status: status,
+            status: status==='unavailable'?status:!grounded?'empty':mode==='extractive'?'degraded':status,
             sourceName: x && x.source ? x.source.name : undefined,
             hits: hits,
             citations: citations.length,
