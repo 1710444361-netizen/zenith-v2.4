@@ -19,30 +19,11 @@ const catalog = routes.map(
 );
 await writeFile("catalog.json", JSON.stringify(catalog));
 await mkdir("web", { recursive: true });
+await import("./adapt-export.mjs");
 await cp(live, "web", { recursive: true });
 await cp("sync.html", "web/sync.html");
-for (const page of ["index", "routes", "plan", "ask"]) {
-  const file = "web/" + page + ".html";
-  let html = await readFile(file, "utf8");
-  html =
-    page === "index"
-      ? html
-          .replace("<nav>", '<nav><a href="sync.html">同步行程</a>')
-          .replace(
-            '<a href="plan.html">行程规划</a><details>',
-            '<a href="sync.html">同步行程</a><details>',
-          )
-      : html.replace(
-          '<a href="ask.html">查知识</a>',
-          '<a href="ask.html">查知识</a><a href="sync.html">同步行程</a>',
-        );
-  if (page === "plan")
-    html = html.replace(
-      "</html>",
-      '<script src="import-draft.js"></script></html>',
-    );
-  await writeFile(file, html);
-}
+// Account actions live in sync-ui. Do not re-inject a second toolbar after </html>.
+if (process.argv.includes("--web-only")) process.exit(0);
 await cp("import-draft.js", "web/import-draft.js");
 for (const args of [
   ["--config", "sync-web.config.js"],

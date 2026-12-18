@@ -1,0 +1,7 @@
+PASS web to app, multiple trips
+PASS offline, reopen and return
+PASS competing edits preserve both
+PASS interrupted response replay
+PASS retries, auth isolation, restrictions
+PASS deletion vs offline edit
+PASS all record types, logout

@@ -1,6 +1,7 @@
 /* ZENITH commerce nav entry. Adds a "商城" link to existing page headers at runtime
  * (after React hydration), for both the app-shell header and legacy static headers. */
 (function () {
+  if(document.querySelector('script[src="/zenith-rail.js"]'))return;
   var SELECTOR_NEW = 'a[href="/gear"]';
   var SHOP_HREF = '/shop';
   var LABEL = '商城';

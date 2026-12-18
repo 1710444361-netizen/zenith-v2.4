@@ -8,6 +8,8 @@
   'use strict';
   if (document.getElementById('zs-track3d')) return;
   var rid = new URLSearchParams(location.search).get('route');
+  const standalone = !rid && new URLSearchParams(location.search).get("track");
+  if(standalone && ["app-wutaishan","app-jiyuan"].includes(standalone)) rid=standalone;
   if (!rid) return; // 仅路线详情页
 
   var CSS =
@@ -31,6 +33,7 @@
   function mount() {
     var app = document.getElementById('app');
     if (!app || document.getElementById('zs-track3d')) return false;
+    if(standalone && host.dataset.trackName && app.querySelector("h1")) app.querySelector("h1").textContent=host.dataset.trackName;
     // 插在「路线依据」section 之后
     var secs = app.querySelectorAll('section');
     var anchor = null;
@@ -65,8 +68,14 @@
       host.querySelector('#zs-t3-empty').style.display = 'block';
       return;
     }
+    if(standalone){
+      host.dataset.trackName=track.name;
+      const title=document.querySelector('#app h1');
+      if(title) title.textContent=track.name;
+      document.title=track.name+" · 用户轨迹";
+    }
     var wrap = host.querySelector('#zs-t3-canvas-wrap');
-    wrap.innerHTML = '<canvas id="zs-t3-cv"></canvas>' +
+    wrap.innerHTML = '<canvas aria-label="采样轨迹海拔变化" id="zs-t3-cv"></canvas>' +
       '<div class="zs-t3-row"><input type="range" id="zs-t3-range" min="0" max="1000" value="0" step="1" aria-label="沿轨迹里程">' +
       '<span class="zs-t3-num" id="zs-t3-num">0.0 / ' + track.km.toFixed(1) + ' km</span></div>';
     var cv = wrap.querySelector('#zs-t3-cv');

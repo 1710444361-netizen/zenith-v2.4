@@ -218,7 +218,7 @@
       '<span class="zn-guide-avatar">' + COMPASS_ICON + '</span>' +
       '<div class="zn-guide-titlebox">' +
       '<p class="zn-guide-title">ZENITH 探险向导</p>' +
-      '<p class="zn-guide-sub">本页保留最近 20 轮 · 每次独立检索</p>' +
+      '<p class="zn-guide-sub">教学资料 · 每次独立检索 · 本页保留 20 轮</p>' +
       '</div>' +
       '<button type="button" class="zn-guide-close" data-zn-guide-close aria-label="收起向导">' + X_ICON + '</button>' +
       '</div>' +
@@ -246,6 +246,9 @@
       tasks.append(a);
     }
     if(latest && !g.busy){
+      const search=document.createElement('a');
+      search.textContent='按关键词查路线';search.href='/routes.html?q='+encodeURIComponent(latest);search.style.color='inherit';
+      tasks.append(search);
       const last=g.msgs.at(-1);
       if(last.meta?.status==='unavailable'){
         const retry=document.createElement('button');

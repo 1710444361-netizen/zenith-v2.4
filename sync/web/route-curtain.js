@@ -385,8 +385,7 @@ function draw(ctx, model, km, opt) {
   var pts = model.pts;
   /* 注意：null / undefined / "" 都表示「不显示当前位置」。
    * 不能只写 isFinite(Number(km)) —— Number(null) === 0 会被误判成「0km」。 */
-  var hasProg = km !== null && km !== undefined && km !== "" &&
-    isFinite(Number(km)) && Number(km) >= 0;
+  var hasProg = valid(km) && Number(km) >= 0;
   var cur = hasProg ? progressAt(model, km) : null;
 
   /* ---- 0) 地面阴影：贴着地面的底线，让幕帘「站得住」 ---- */

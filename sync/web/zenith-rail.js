@@ -109,7 +109,7 @@
     'html.zn-rail-collapsed .zn-rail-item{padding:0 14px}' +
     'html.zn-rail-collapsed .zn-rail-group{padding-top:8px}' +
     '.zn-guide{left:auto!important;right:24px!important;bottom:24px!important}' +
-    '.app-shell-dock{left:calc(var(--zn-rail-w) + 16px)!important}' +
+    '.app-shell-dock.fixed{right:20px!important;left:auto!important;display:flex;justify-content:flex-end}' +
     '@media(max-width:820px){' +
       ':root,html.zn-rail-collapsed{--zn-rail-w:0px}' +
       'body{padding-left:0!important;padding-bottom:60px!important}' +
@@ -120,7 +120,7 @@
       '.zn-rail-item{height:58px;flex-direction:column;gap:3px;padding:8px 12px;margin:0;border-radius:0;border-left:0;border-bottom:2px solid transparent;min-width:64px;align-items:center;justify-content:center}' +
       '.zn-rail-item.zn-active{background:transparent;border-left:0;border-bottom-color:var(--zn-rail-accent)}' +
       'html.zn-rail-collapsed .zn-rail-label{display:block;font-size:9.5px}' +
-      '.zn-guide{left:auto!important;right:16px!important;bottom:16px!important}.app-shell-dock{left:16px!important}' +
+      '.zn-guide{left:auto!important;right:16px!important;bottom:16px!important}.app-shell-dock.fixed{right:16px!important}' +
     '}';
 
   var style = document.createElement('style');
@@ -136,6 +136,16 @@
     .zn-tools select,.zn-tools a{padding:8px 10px;background:var(--zn-rail-bg);color:var(--zn-rail-fg);border:1px solid var(--zn-rail-line);border-radius:10px;min-height:38px;flex:none}
     .zn-tools a{text-decoration:none}
     #app{min-width:0}
+    .zn-guide:has(.zn-guide-launch){width:auto}
+    #zs-gear-grid>div,#zs-dest-grid>div{color:#eef5f1}
+    html[data-theme=light] #app #zs-gear-grid>div[style*="transparent"]{color:#19392e}
+    html[data-theme=light] #app :is(#zs-dest-services,#zs-gear-commerce)>:is(p,small) :is(b,strong){color:#105b4a!important}
+    html[data-theme=light] #app #zs-dest-services>p{color:#3a6258!important}
+    .zn-guide-panel form,.zn-guide-head{flex:none}
+    .zn-guide-panel button:not([class]){padding:4px 8px;color:#e8f8f0;background:#233932;border:1px solid #79aa92;border-radius:8px;cursor:pointer}
+    .zn-rail-item{scroll-margin:8px}
+    @media(max-width:500px){.app-shell-topbar>div:first-child{padding:9px 10px;gap:5px}.app-shell-topbar .zn-tools a{padding:6px;font-size:12px}.app-shell-topbar .zn-tools a:first-child{display:inline-flex}}
+    @media(prefers-reduced-motion:reduce){#zn-rail,.zn-guide-panel,body{transition:none!important;animation:none!important}}
     body:has(>main#app){padding-left:calc(var(--zn-rail-w) + 4vw)!important;padding-right:4vw;max-width:calc(1080px + var(--zn-rail-w))}
     body:has(>main#app) header{margin-bottom:24px}
     html[data-theme=light] body:has(>main#app){color:#152f29;background:#f3f7f5;--lime:#08685e;color-scheme:light}
@@ -149,7 +159,7 @@
     @media(max-width:820px){
       #zn-rail{padding-bottom:env(safe-area-inset-bottom);height:calc(58px + env(safe-area-inset-bottom))}
       #zn-rail .zn-rail-label{font-size:11px;white-space:nowrap}
-      .zn-guide,.app-shell-dock{bottom:calc(72px + env(safe-area-inset-bottom))!important}
+      .zn-guide,.app-shell-dock.fixed{bottom:calc(72px + env(safe-area-inset-bottom))!important}
       .zn-guide-panel{max-height:calc(100dvh - 92px - env(safe-area-inset-bottom))}
       .zn-guide-msgs{min-height:0}
       .zn-guide-launch>span:nth-child(2),.zn-guide-spark{display:none}
@@ -238,12 +248,9 @@
   // Allow the exported shell to hydrate before adding siblings to its toolbar.
   let ready = !document.querySelector('.app-shell-topbar');
   if (!ready) {
-    const mounted = () => requestAnimationFrame(() => requestAnimationFrame(() => {
-      ready = true;
-      tools();
-    }));
-    if (document.readyState === 'complete') mounted();
-    else window.addEventListener('load', mounted, {once:true});
+    const mounted = () => {ready=true; tools();};
+    if(window.zenithShellMounted) mounted();
+    else window.addEventListener("zenith-shell-mounted",mounted,{once:true});
   }
   function tools() {
     if (!ready) return;
@@ -282,11 +289,20 @@
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href]');
     if(!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target || a.origin!==location.origin || !document.querySelector('.app-shell-topbar')) return;
+    if(['/settings','/register','/login'].includes(a.pathname)){
+      e.preventDefault();e.stopPropagation();
+      location.assign(a.pathname==='/settings'?'/settings.html':'/sync.html');return;
+    }
     if(a.pathname===location.pathname && a.search===location.search && a.hash) return;
     e.preventDefault();e.stopPropagation();
     location.assign(a.href);
   },true);
 
+  const current=document.querySelector('#zn-rail .zn-active');
+  if(current && innerWidth<=820) {
+    const nav=document.getElementById("zn-rail");
+    nav.scrollLeft=Math.max(0,current.getBoundingClientRect().left-nav.clientWidth/2+current.clientWidth/2);
+  }
   // Only repair our own mount. Source notices and React payloads must stay intact.
   new MutationObserver(function () {
     if(document.body) tools();

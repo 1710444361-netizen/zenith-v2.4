@@ -430,6 +430,7 @@ ${t.gpx ? `<section><h2>\u6D77\u62D4\u5256\u9762</h2>${_([t.profile.map((m, p) =
     const nearby=document.createElement("a");
     nearby.href="#weather"; nearby.textContent=" 地图、天气与周边服务 ↓";
     fav.after(nearby);
+    if (location.hash==="#weather") requestAnimationFrame(()=>o("weather").scrollIntoView());
     j.routeRecord=t;
     document.dispatchEvent(new CustomEvent("route-ready",{detail:t}));
   }
@@ -746,7 +747,15 @@ ${t.gpx ? `<section><h2>\u6D77\u62D4\u5256\u9762</h2>${_([t.profile.map((m, p) =
       x.has("info"))
     )
       return Y();
-    if (!x.has("route")) return X();
+    if (!S && !x.has("route") && x.has("track")) {
+      j.innerHTML='<a href="routes.html">‹ 路线库</a><h1>用户轨迹</h1><p>仅展示原始文件的采样轨迹，未关联路线档案。请勿用于导航。</p>';
+      return;
+    }
+    if (!x.has("route")) {
+      X();
+      if(!S) j.insertAdjacentHTML("beforeend",'<section><h2>用户提供的 GPX</h2><a href="routes.html?track=app-wutaishan">五台山冬季大朝台</a>　<a href="routes.html?track=app-jiyuan">济源市骑行</a></section>');
+      return;
+    }
     let n = M.find((a) => a.id === x.get("route"));
     n
       ? J(n)

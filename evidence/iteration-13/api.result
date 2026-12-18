@@ -1,0 +1,4 @@
+PASS schema twice, 4 RLS tables, isolated PGlite
+PASS stats fail closed, missing env and missing token, no cloud connection
+PASS idempotent event types, catalog validation and empty conversions
+PASS auth, knowledge query rules, search, library

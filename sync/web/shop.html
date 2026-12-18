@@ -161,6 +161,10 @@
   html[data-theme=light] :is(.zs-search,.zs-select,.zs-close){background:white;color:#14332c}
   .zs-controls input,.zs-controls select{min-width:0;max-width:100%}
   @media(max-width:650px){.zs-frame{margin:0;border-radius:0}.zs-wrap{padding:24px 16px 110px}.zs-top-in{padding:12px}.zs-brand svg{display:none}.zs-modal{padding:8px}.zs-dialog{padding:16px}}
+  html[data-theme=light] :is(.zs-dgrid dd,.zs-dsec p,.zs-notice,.zs-srange,.zs-prov){color:#274e45}
+  html[data-theme=light] .zs-prov{background:#e7f6ec;border-color:#c8dfd7}
+  .zs-media[data-missing]::after,.zs-dhero[data-missing]::after{content:"图片暂不可用";position:absolute;inset:42% 0 auto;color:#51665d;text-align:center;background:#f4f6f4;padding:10px}
+  .zs-top-in .zn-tools select{width:auto}
 </style>
 </head>
 <body data-page-node-id="PIx1enaAaSfeVxrrvPAE2r">
@@ -248,6 +252,11 @@
 <script src="/track.js" defer></script>
 <script>
 (function(){
+  document.addEventListener('error',e=>{
+    if(e.target.tagName!=='IMG')return;
+    const frame=e.target.closest('.zs-media,.zs-dhero');
+    if(frame){e.target.hidden=true;frame.dataset.missing='true';}
+  },true);
   var CATALOG = null;
   var CLICK_KEY = 'zenith_commerce_clicks_v1';
   var state = { tab: 'products', category: 'all', brand: 'all', sort: 'featured', inStock: false, q: '' };
