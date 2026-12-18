@@ -31,6 +31,7 @@ var MAX_SEG = 96;
 var TAU = Math.PI * 2;
 
 function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+function valid(v) { return (typeof v==="number" || typeof v==="string" && v.trim()!=="") && Number.isFinite(Number(v)); }
 function num(v, d) { var n = Number(v); return isFinite(n) ? n : d; }
 function mix(a, b, k) {
   return [
@@ -75,11 +76,11 @@ function rgbCss(c, alpha) {
 function normalize(raw) {
   var arr = [];
   (raw || []).forEach(function (p) {
-    if (!p) return;
+    if (!p || !valid(p.ele) || !valid(p.km)) return;
     var km = Number(p.km);
     if (!isFinite(km)) return;
     var o = { km: km, ele: num(p.ele, 0) };
-    if (isFinite(Number(p.x)) && isFinite(Number(p.y))) {
+    if (valid(p.x) && valid(p.y)) {
       o.x = Number(p.x);
       o.y = Number(p.y);
     }
@@ -237,6 +238,7 @@ function build(raw, W, H, opt) {
  * 注意：入参 km 是「相对起点已走的公里数」，模型内部按绝对里程查找。
  */
 function progressAt(model, km) {
+  if (!valid(km) || !model || !model.pts || model.pts.length<2) return null;
   var pts = model.pts;
   var n = pts.length;
   var kAbs = num(km, 0) + pts[0].km;               // 入参是相对里程

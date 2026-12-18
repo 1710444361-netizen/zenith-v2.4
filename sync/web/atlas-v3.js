@@ -266,13 +266,18 @@
   function X() {
     ((j.innerHTML = `<div class="chip">OPEN ATLAS\u3000 /\u3000 ${M.length} \u6761\u6863\u6848</div><h1>${S ? "\u9009\u62E9\u8BA1\u5212\u8DEF\u7EBF" : "\u63A2\u7D22\u8DEF\u7EBF"}</h1>
 <input id="q" type="search" placeholder="\u8DEF\u7EBF\u3001\u57CE\u5E02\u3001\u6CBF\u9014\u5730\u70B9" aria-label="\u641C\u7D22\u8DEF\u7EBF">
-<div class="flex"><select aria-label="\u5730\u533A" id="area"><option value="">\u5168\u90E8\u5730\u533A</option><option>\u5185\u5730</option><option>\u9999\u6E2F</option><option>\u53F0\u6E7E</option><option>\u7F8E\u56FD</option></select><select aria-label="\u91CC\u7A0B" id="km"><option>\u5168\u90E8\u8DDD\u79BB</option><option>\u2264 5 km</option><option>5\u201315 km\uFF08\u542B\uFF09</option><option>\u8D85\u8FC7 15 km</option></select><select id="mode" aria-label="\u8D44\u6599"><option>\u5168\u90E8\u8D44\u6599</option><option>\u5B98\u65B9 GPX</option><option>\u9644\u6E38\u8BB0</option><option>\u4E24\u9875\u91CC\u7A0B\u76F8\u7B26</option><option>\u6570\u636E\u5F85\u6838</option><option>\u6682\u505C\u89C4\u5212</option><option>\u672C\u673A\u8BA1\u5212</option><option>\u9A91\u884C</option></select></div>
-<div id="results"></div>`),
+<div class="flex"><select aria-label="\u5730\u533A" id="area"><option value="">\u5168\u90E8\u5730\u533A</option><option>\u5185\u5730</option><option>\u9999\u6E2F</option><option>\u53F0\u6E7E</option><option>\u7F8E\u56FD</option></select><select aria-label="\u91CC\u7A0B" id="km"><option>\u5168\u90E8\u8DDD\u79BB</option><option>\u2264 5 km</option><option>5\u201315 km\uFF08\u542B\uFF09</option><option>\u8D85\u8FC7 15 km</option></select><select id="mode" aria-label="\u8D44\u6599"><option>\u5168\u90E8\u8D44\u6599</option><option>\u5B98\u65B9 GPX</option><option>\u9644\u6E38\u8BB0</option><option>\u4E24\u9875\u91CC\u7A0B\u76F8\u7B26</option><option>\u6570\u636E\u5F85\u6838</option><option>\u6682\u505C\u89C4\u5212</option><option>\u672C\u673A\u8BA1\u5212</option><option>\u9A91\u884C</option><option>本机收藏</option></select></div>
+<div class="flex"><select aria-label="排序" id="order"><option value="">默认顺序</option><option value="asc">短途优先</option><option value="desc">长途优先</option></select>
+<button id="reset">重置条件</button><a href="?mode=8">本机收藏</a><a href="?mode=6">本机计划</a></div>
+<div id="results" aria-live="polite"></div>`),
       (o("q").value = x.get("q") || ""),
       (o("area").value = x.get("area") || ""),
       (o("km").selectedIndex = +x.get("km") || 0),
       (o("mode").selectedIndex = +x.get("mode") || 0));
-    let t = 12;
+    for (const id of ["km","area","mode"]) if(o(id).selectedIndex<0) o(id).selectedIndex=0;
+    o("order").value=["asc","desc"].includes(x.get("order"))?x.get("order"):"";
+    let t = Math.min(396,Math.max(12,parseInt(x.get("limit"),10)||12));
+    o("reset").onclick=()=>location.assign(location.pathname);
     function n() {
       let a = o("q").value.trim().toLowerCase(),
         r = o("area").value,
@@ -291,6 +296,7 @@
               e.blocked,
               p === 6 && B("trip:" + e.id),
               e.sport === "\u9A91\u884C",
+            p === 8 && B("favorite:" + e.id),
             ][p] &&
             a
               .split(/\s+/)
@@ -309,17 +315,19 @@
                   .includes(c),
               ),
         );
+      const order=o("order").value;
+      if(order) d.sort((a,b)=>a.km==null?Number(b.km!=null):b.km==null?-1:(a.km-b.km)*(order==="asc"?1:-1));
       (history.replaceState(
         null,
         "",
-        "?" + new URLSearchParams({ q: a, area: r, km: m, mode: p }),
+        "?" + new URLSearchParams({ q: o("q").value, area: r, km: m, mode: p, order, limit:t }),
       ),
         (o("results").innerHTML =
           `<p class="muted">${d.length} \u6761\u8BB0\u5F55 \xB7 \u540C\u540D\u652F\u7EBF\u6309\u6765\u6E90\u7F16\u53F7\u533A\u5206</p><div class="grid">${d
             .slice(0, t)
             .map(
               (e) =>
-                `<a class="card" href="${U(e)}"><article><div class="row"><small>${s(e.area)}</small>${G(e)}</div><h3>${s(e.title)}</h3>${s([q(e), e.duration, e.sport].filter(Boolean).join("\u3000\xB7\u3000"))} <b>\u2197</b><br><small>${s(e.id)}</small></article></a>`,
+                `<a class="card" id="row-${s(e.id)}" href="${U(e)}&amp;list=${encodeURIComponent(location.search)}"><article><div class="row"><small>${s(e.area)}</small>${G(e)}</div><h3>${s(e.title)}</h3>${s([q(e), e.duration, e.sport].filter(Boolean).join("\u3000\xB7\u3000"))} <b>\u2197</b><br><small>${s(e.id)}</small></article></a>`,
             )
             .join(
               "",
@@ -329,11 +337,15 @@
             ((t += 12), n());
           }));
     }
-    for (let a of ["q", "area", "km", "mode"])
-      o(a).oninput = () => {
+    for (let a of ["q", "area", "km", "mode","order"])
+      o(a).oninput = event => {
+        if(event.isComposing) return;
         ((t = 12), n());
       };
+    o("q").oncompositionend=()=>o("q").oninput({});
     n();
+    const selected = document.getElementById(location.hash.slice(1));
+    if (selected && selected.matches("#results .card")) selected.focus();
   }
   function _(t) {
     let n = t.flat(),
@@ -395,6 +407,31 @@ ${t.gpx ? `<section><h2>\u6D77\u62D4\u5256\u9762</h2>${_([t.profile.map((m, p) =
       S && !t.blocked && W(t),
       H(t, o("compare")),
       V(t));
+    const back = j.querySelector("a");
+    const list = x.get("list") || "";
+    const query = list.startsWith("?") ? "?" + new URLSearchParams(list) : "";
+    const link = U(t) + "&list=" + encodeURIComponent(query);
+    const fromRoute = S && x.get("from")==="detail";
+    back.href = fromRoute ? link.replace("plan.html","routes.html") :
+      (S?"plan.html":"routes.html") + query + "#row-" + encodeURIComponent(t.id);
+    back.textContent = fromRoute ? "‹ 返回路线详情" : S ? "‹ 选择计划路线" : "‹ 路线库";
+    const plan = j.querySelector("a.btn");
+    if (plan && !S) plan.href = link.replace("routes.html","plan.html") + "&from=detail";
+    const fav=document.createElement("button"), key="favorite:"+t.id;
+    const update=()=>{
+      fav.textContent=B(key)?"已收藏 · 取消":"收藏到本机";
+      fav.setAttribute("aria-pressed", String(!!B(key)));
+    };
+    fav.onclick=()=>{
+      try { if(B(key)) localStorage.removeItem(key); else localStorage.setItem(key,"1"); update(); }
+      catch { fav.textContent="本机存储不可用"; }
+    };
+    fav.id="favorite"; update(); j.querySelector("h3").after(fav);
+    const nearby=document.createElement("a");
+    nearby.href="#weather"; nearby.textContent=" 地图、天气与周边服务 ↓";
+    fav.after(nearby);
+    j.routeRecord=t;
+    document.dispatchEvent(new CustomEvent("route-ready",{detail:t}));
   }
   function V(t) {
     var r, m, p, d;

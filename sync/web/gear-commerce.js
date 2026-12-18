@@ -180,7 +180,7 @@
   }
 
   function start() {
-    if (!new URLSearchParams(location.search).get("route")) return;
+    if (!document.getElementById("prices")) return;
     load().then(inject).catch(function () {
       var anchor = document.getElementById("prices");
       if (anchor && !document.getElementById("zs-gear-commerce")) {
@@ -190,11 +190,7 @@
         anchor.parentNode.insertBefore(box, anchor.nextSibling);
       }
     });
-    // 兜底：表单同步渲染，延迟重试
-    setTimeout(function () { if (new URLSearchParams(location.search).get("route")) inject(cachedCatalog || { products: [], snapshot_at: "" }); }, 400);
-    setTimeout(function () { if (new URLSearchParams(location.search).get("route")) inject(cachedCatalog || { products: [], snapshot_at: "" }); }, 1200);
   }
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+  if(document.getElementById("prices")) start();
+  else document.addEventListener("trip-ready",start,{once:true});
 })();

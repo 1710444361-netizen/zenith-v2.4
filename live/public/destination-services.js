@@ -134,17 +134,7 @@
     });
   }
 
-  function loadRoute(cb) {
-    var rid = new URLSearchParams(location.search).get("route");
-    if (!rid) return;
-    fetch("routes-v3.json").then(function (r) { return r.json(); }).then(function (d) {
-      cb(d.rows.find(function (x) { return x.id === rid; }));
-    }).catch(function () { cb(null); });
-  }
-
-  function start() {
-    if (!new URLSearchParams(location.search).get("route")) return;
-    var doInject = function (route) {
+  function start(route) {
       fetch("commerce/catalog.json", { cache: "no-store" })
         .then(function (r) { if (!r.ok) throw Error("HTTP " + r.status); return r.json(); })
         .then(function (c) { inject(c, route); })
@@ -157,12 +147,8 @@
             anchor.parentNode.insertBefore(box, anchor.nextSibling);
           }
         });
-    };
-    loadRoute(doInject);
-    setTimeout(function () { loadRoute(doInject); }, 400);
-    setTimeout(function () { loadRoute(doInject); }, 1200);
   }
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+  const app=document.getElementById("app");
+  if(app?.routeRecord) start(app.routeRecord);
+  else document.addEventListener("route-ready",e=>start(e.detail),{once:true});
 })();

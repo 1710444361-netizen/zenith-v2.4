@@ -24,7 +24,7 @@
 
   var host = document.createElement('section');
   host.id = 'zs-track3d';
-  host.innerHTML = '<h2>立体轨迹 · 3D 幕帘<span class="zs-t3-badge">真实 GPX</span></h2>' +
+  host.innerHTML = '<h2>立体轨迹 · 3D 幕帘<span class="zs-t3-badge">核对数据中</span></h2>' +
     '<p class="zs-t3-sub">顶边是路线山脊，垂帘颜色随海拔变化（红高→绿低）。拖动滑块沿真实轨迹定位；这是里程推算，不是 GPS 实时位置。</p>' +
     '<div id="zs-t3-canvas-wrap"></div><div id="zs-t3-empty" class="zs-t3-empty" style="display:none">暂无该路线可核实的 GPX 轨迹数据。香港路线来自渔护署官方 GPX；台湾路线为官方步道经纬度 + Open-Meteo 真实海拔；五台山/济源为用户提供的真实 GPX。</div>';
 
@@ -58,13 +58,8 @@
   ]).then(function (res) {
     var data = res[0], R = res[1];
     if (!data) throw new Error('tracks load failed');
-    var track = (data.tracks || []).filter(function (t) { return t.id === rid || t.name === (window.__routeTitle || ''); })[0];
-    if (!track) {
-      // 用路线档案标题兜底匹配
-      var h1 = document.querySelector('#app h1');
-      var title = h1 ? h1.textContent.trim() : '';
-      track = (data.tracks || []).filter(function (t) { return t.name === title; })[0];
-    }
+    var track = data.tracks.find(t=>t.id===rid);
+    host.querySelector(".zs-t3-badge").textContent=track ? track.source_label : "暂无轨迹";
     if (!track || !track.points || track.points.length < 2) {
       host.querySelector('#zs-t3-canvas-wrap').style.display = 'none';
       host.querySelector('#zs-t3-empty').style.display = 'block';
@@ -101,6 +96,7 @@
       cv.width = w * dpr; cv.height = h * dpr;
       var ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
       model = R.build(toRaw(), w, h, {});
+      if (!model) throw Error("缺少有效海拔数据");
       return ctx;
     }
     function paint() {
@@ -110,7 +106,7 @@
       var kmDone = u * model.axisKm;
       var theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
       R.draw(ctx, model, kmDone, { theme: theme, exact: true, axisKm: model.axisKm });
-      num.textContent = (kmDone).toFixed(1) + ' / ' + track.km.toFixed(1) + ' km';
+      num.textContent = (u * track.km).toFixed(1) + ' / ' + track.km.toFixed(1) + ' km';
     }
     function rebuild() { buildModel(); paint(); window.__zs3dRepaint = rebuild; }
     rebuild();
@@ -123,6 +119,7 @@
   }).catch(function (e) {
     host.querySelector('#zs-t3-canvas-wrap').style.display = 'none';
     host.querySelector('#zs-t3-empty').style.display = 'block';
+    host.querySelector('.zs-t3-badge').textContent='暂不可用';
     host.querySelector('#zs-t3-empty').textContent = '3D 轨迹渲染暂不可用：' + (e && e.message ? e.message : '未知错误');
   });
 })();

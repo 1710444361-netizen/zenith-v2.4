@@ -1,0 +1,10 @@
+MODULE routes
+PASS pagination
+PASS favorite
+PASS 9.8 / 9.8 km
+PASS gear and services
+PASS plan to detail to filtered list
+PASS forward
+PASS unfavorite
+PASS invalid route
+PASS missing elevation and progress
