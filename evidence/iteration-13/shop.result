@@ -1,0 +1,17 @@
+MODULE shop
+PASS products
+PASS restore
+PASS Shift+Tab remains in dialog
+PASS Tab remains in dialog
+PASS Tab remains in dialog
+PASS Tab remains in dialog
+PASS return focus
+external www.decathlon.com https://www.decathlon.com/products/quechua-2-second-easy-fresh-black-waterproof-
+PASS external tab and click
+PASS channels
+PASS services
+PASS service search
+PASS empty
+PASS distances
+PASS service map
+PASS service return

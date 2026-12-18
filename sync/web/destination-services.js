@@ -94,6 +94,23 @@
       '<div id="zs-dest-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px">' +
       matched.map(function (s) { return serviceCard(s, affiliateNote(catalog)); }).join('') + '</div>';
 
+    const browse=document.createElement("a");
+    browse.textContent="筛选服务与查看位置 →";
+    browse.href="/shop.html?"+new URLSearchParams({tab:"services",region,route:route.id,
+      origin:document.getElementById("trip")?"plan":"routes",list:new URLSearchParams(location.search).get("list")||""});
+    box.querySelector("h2").after(browse);
+    if(route.point){
+      const [lat,lon]=route.point;
+      const links=document.createElement("p");
+      links.textContent="参考点周边地图（外部查询） ";
+      for(const [label,query] of [["住宿","hotel"],["餐饮","restaurant"],["交通","bus station"]]){
+        const a=document.createElement("a");
+        a.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(query+" near "+lat+","+lon);
+        a.textContent=label+" ↗　"; a.target="_blank"; a.rel="noopener noreferrer";
+        links.append(a);
+      }
+      browse.after(links);
+    }
     anchor.parentNode.insertBefore(box, anchor.nextSibling);
 
     // 曝光事件：服务链接进入视口时上报（每会话每条目一次，由 track.js 去重）

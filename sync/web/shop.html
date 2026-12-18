@@ -153,6 +153,14 @@
     .zs-price{font-size:16px}
     .zs-nav{max-width:62vw}
   }
+  .zs-modal{width:100%;max-width:none;height:100dvh;max-height:none;color:inherit;border:none;margin:0}
+  .zs-close{position:sticky;top:0;float:right;z-index:1}
+  html[data-theme=light]{--zs-canvas:#edf3f0;--zs-frame:white;--zs-tile:#f7faf9;--zs-raised:#edf3f1;--zs-elev:#dbe8e5;--zs-ink:#14332c;--zs-muted:#44665d;--zs-faint:#4b6861;--zs-line:#d5e3de;--zs-line-strong:#9fbab2;--zs-signal:#116657}
+  html[data-theme=light] .zs-top{background:white}
+  html[data-theme=light] :is(.zs-btn:not(.zs-btn--ghost),.zs-cat[aria-pressed=true]){color:white}
+  html[data-theme=light] :is(.zs-search,.zs-select,.zs-close){background:white;color:#14332c}
+  .zs-controls input,.zs-controls select{min-width:0;max-width:100%}
+  @media(max-width:650px){.zs-frame{margin:0;border-radius:0}.zs-wrap{padding:24px 16px 110px}.zs-top-in{padding:12px}.zs-brand svg{display:none}.zs-modal{padding:8px}.zs-dialog{padding:16px}}
 </style>
 </head>
 <body data-page-node-id="PIx1enaAaSfeVxrrvPAE2r">
@@ -203,7 +211,7 @@
           <label data-page-node-id="Wsf4Eo9de96QNF89T368yE">品牌 <select class="zs-select" id="zs-brand" data-page-node-id="iyTyAkR2IHnAkPor1dqbnp"><option value="all" data-page-node-id="fw7ZUalWFLHFLwNHrcKBtY">全部品牌</option></select></label>
           <label data-page-node-id="sBklGB5k9TWficPJuW6vX5">排序
             <select class="zs-select" id="zs-sort" data-page-node-id="3djvJ8zuvXzQSGEeGhmX8H">
-              <option value="featured" data-page-node-id="tn1P8JT2DUuBj8n8aQrsyq">推荐顺序（在售优先）</option>
+              <option value="featured" data-page-node-id="tn1P8JT2DUuBj8n8aQrsyq">目录顺序</option>
               <option value="price-asc" data-page-node-id="XkVTp3gdvKezHYF8HxbVn3">价格从低到高</option>
               <option value="price-desc" data-page-node-id="izFV6CBmp2HmFByq1PgfVO">价格从高到低</option>
             </select>
@@ -213,6 +221,15 @@
           <span class="zs-count" id="zs-count" data-page-node-id="1gko0jgtK48l2nuY24obqF"></span>
         </div>
       </div>
+      <div id="service-tools" hidden>
+        <a id="context-back" hidden>‹ 返回路线或计划</a>
+        <div class="zs-controls">
+          <input class="zs-search" type="search" id="service-q" aria-label="搜索服务" placeholder="住宿、营地、名称或地点">
+          <select class="zs-select" id="service-region" aria-label="服务区域"><option value="">全部区域</option></select>
+          <select class="zs-select" id="service-sort" aria-label="服务顺序" disabled><option value="">目录顺序</option><option value="distance">距区域参考点由近到远</option></select>
+        </div>
+        <p class="zs-count" id="service-count" role="status"></p>
+      </div>
       <div class="zs-grid" id="zs-grid" aria-live="polite" data-page-node-id="wHDZuLVoZk8T0R8vhKorvS"></div>
     </div>
 
@@ -221,12 +238,12 @@
   </main>
 </div>
 
-<div class="zs-modal" id="zs-modal" role="dialog" aria-modal="true" aria-labelledby="zs-modal-title" data-page-node-id="HGPzWp6PuBcsQvxsktqme3">
+<dialog class="zs-modal" id="zs-modal" role="dialog" aria-modal="true" aria-labelledby="zs-modal-title" data-page-node-id="HGPzWp6PuBcsQvxsktqme3">
   <div class="zs-dialog" id="zs-dialog" data-page-node-id="wAx7kL8FAbIpv56ewpvZhi">
     <button class="zs-close" type="button" id="zs-close" aria-label="关闭详情" data-page-node-id="BFh5cKElRUlk7FqKT8SXU8">✕</button>
     <div id="zs-modal-body" data-page-node-id="fcPncqIdimA4aTqCJryxAC"></div>
   </div>
-</div>
+</dialog>
 
 <script src="/track.js" defer></script>
 <script>
@@ -246,7 +263,7 @@
   function fxRate(){ return (CATALOG && CATALOG.fx && CATALOG.fx.rate) || 6.711881; }
   function priceCny(p){ return p.price_cny != null ? p.price_cny : (p.price != null ? Number(p.price) * fxRate() : null); }
   function priceHtml(p){
-    if (p.entry_type === 'marketplace_search') return '<div class="zs-price">平台实时价 <small>CNY</small></div>';
+    if (p.entry_type === 'marketplace_search') return '<div class="zs-price">到平台查价 <small>CNY</small></div>';
     var v = priceCny(p);
     return '<div class="zs-price">' + (v != null ? cny(v) : '—') +
       (p.price != null ? '<small>≈ ' + money(p.price) + ' USD</small>' : '<small>CNY</small>') + '</div>';
@@ -267,6 +284,7 @@
   }
   function provInfo(item){
     var info = prov(item.provenance);
+    if (item.kind==='service' && info.key==='REAL') return {key:info.key,label:'官方服务入口',hint:'仅提供外部查询，价格和可订状态以来源平台为准。'};
     if (isChannel(item)) {
       return { key: info.key, label: 'REAL · 购买渠道入口', hint: '淘宝公开品类搜索入口：不抓取平台商品、价格或库存，链接不含联盟参数，商品与交易以淘宝页面为准。' };
     }
@@ -296,7 +314,7 @@
   }
 
   function loadClicks(){
-    try { return JSON.parse(localStorage.getItem(CLICK_KEY) || '[]'); } catch(e){ return []; }
+    try { return JSON.parse(localStorage.getItem(CLICK_KEY) || '[]').filter(v=>!v.event_id); } catch(e){ return []; }
   }
   function recordClick(item){
     var list = loadClicks();
@@ -324,7 +342,7 @@
     var imgNote = channel && p.image ? '<span class="zs-img-note">同类装备示意图</span>' : '';
     var badge = channel ? '国内购买 · 淘宝搜索' : '官方直营 · 外部购买';
     var stock = channel ? '' :
-      '<span class="zs-stock' + (p.in_stock ? '' : ' zs-stock--out') + '">' + (p.in_stock ? '有货' : '官方缺货') + '</span>';
+      '<span class="zs-stock' + (p.in_stock ? '' : ' zs-stock--out') + '">' + (p.in_stock ? '快照有货' : '快照缺货') + '</span>';
     return '<article class="zs-card" data-open="' + esc(p.id) + '" tabindex="0" role="button" aria-label="查看 ' + esc(p.name) + ' 详情">' +
       '<div class="zs-media zs-media--product">' + media +
         '<span class="zs-badge">' + badge + '</span>' + stock + imgNote +
@@ -335,7 +353,7 @@
         '<h3>' + esc(p.name) + '</h3>' +
         '<p class="zs-sum">' + esc(p.summary_zh) + '</p>' +
         '<div class="zs-foot"><div>' + priceHtml(p) + was + '</div>' +
-        '<button type="button" class="zs-btn zs-btn--sm" data-buy="' + esc(p.id) + '">' + (channel ? '去淘宝看看 ↗' : '官方购买 ↗') + '</button></div>' +
+        '<a target="_blank" rel="noopener noreferrer" href="' + esc(p.url) + '" class="zs-btn zs-btn--sm" data-buy="' + esc(p.id) + '">' + (channel ? '去淘宝看看 ↗' : '官方购买 ↗') + '</a></div>' +
       '</div></article>';
   }
 
@@ -347,11 +365,11 @@
       media +
       '<div class="zs-body">' +
         '<div class="zs-meta"><span>' + esc(s.service_type) + '</span><span>' + esc((s.region || '美国') + ' · 官方平台') + '</span></div>' +
-        provBadge(s.provenance) +
+        (s.distance!=null?'<p>距区域参考点直线 '+s.distance.toFixed(1)+' km</p>':'') + provBadge(s.provenance,s) +
         '<h3>' + esc(s.name) + '</h3>' +
         '<p class="zs-sum">' + esc(s.summary_zh) + '</p>' +
         '<div class="zs-srange"><span>参考价格</span>' + esc(s.price_range_cny || s.price_range) + '</div>' +
-        '<div class="zs-foot"><button type="button" class="zs-btn zs-btn--sm" data-book="' + esc(s.id) + '">官方预订 ↗</button>' +
+        '<div class="zs-foot"><a target="_blank" rel="noopener noreferrer" href="' + esc(s.url) + '" class="zs-btn zs-btn--sm" data-book="' + esc(s.id) + '">官方查询 ↗</a>' +
         '<button type="button" class="zs-btn zs-btn--ghost zs-btn--sm" data-open="' + esc(s.id) + '">详情</button></div>' +
       '</div></article>';
   }
@@ -401,8 +419,25 @@
     Array.prototype.forEach.call(cards, function(c){ io.observe(c); });
   }
 
+  const params = new URLSearchParams(location.search);
+  function restore(){
+    const select=(id,key)=>{
+      const value=params.get(key);
+      if([...$(id).options].some(o=>o.value===value)) $(id).value=state[key]=value;
+    };
+    select('zs-brand','brand');select('zs-sort','sort');
+    state.tab=['products','channels','services'].includes(params.get('tab'))?params.get('tab'):'products';
+    $('zs-search').value=state.q=params.get('q')||'';
+    $('zs-instock').checked=state.inStock=params.get('stock')==='1';
+    const cat=[...$('zs-cats').children].find(b=>b.dataset.cat===params.get('category'));
+    if(cat){ state.category=cat.dataset.cat; for(const b of $('zs-cats').children)b.setAttribute('aria-pressed',String(b===cat)); }
+  }
   function render(){
     if (!CATALOG) return;
+    const filters=new URLSearchParams({tab:state.tab,brand:state.brand,category:state.category,sort:state.sort,q:state.q,stock:state.inStock?'1':'0',service:$('service-q').value,region:$('service-region').value,by:$('service-sort').value});
+    for(const key of ['route','origin','list']) if(params.has(key)) filters.set(key,params.get(key));
+    history.replaceState(null,'','?'+filters);
+    $('service-tools').hidden=state.tab!=='services';
     var all = CATALOG.products || [];
     var official = all.filter(function(p){ return !isChannel(p); });
     var channels = all.filter(isChannel);
@@ -416,8 +451,12 @@
       $('zs-count').textContent = '显示 ' + list.length + ' / ' + official.length + ' 件商品';
       grid.innerHTML = list.length ? list.map(productCard).join('') : '<div class="zs-empty" style="grid-column:1/-1">没有符合条件的商品。请调整类别、品牌或搜索关键词。</div>';
     } else {
-      var svcs = CATALOG.services || [];
-      grid.innerHTML = svcs.length ? svcs.map(serviceCard).join('') : '<div class="zs-empty" style="grid-column:1/-1">暂无已核验的服务条目。</div>';
+      const region=$('service-region').value, term=$('service-q').value.trim().toLowerCase();
+      const svcs=CATALOG.services.filter(v=>(!region||v.region===region)&&
+        [v.name,v.name_zh,v.service_type,v.location,v.merchant,v.summary_zh].join(' ').toLowerCase().includes(term));
+      if($('service-sort').value==='distance')svcs.sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
+      $('service-count').textContent=svcs.length+' 项 · 按区域匹配，直线距离以档案参考点计算，非入口或步行距离。价格为快照，未接入实时库存与评分。';
+      grid.innerHTML = svcs.length ? svcs.map(serviceCard).join('') : '<div class="zs-empty" style="grid-column:1/-1">没有匹配项。可调整区域或关键词，餐饮与交通请从路线页查看地图。</div>';
     }
     $('zs-tab-products').setAttribute('aria-selected', isP ? 'true' : 'false');
     $('zs-tab-channels').setAttribute('aria-selected', isC ? 'true' : 'false');
@@ -483,6 +522,7 @@
         '<div class="zs-dsec"><h3>参考价格</h3><p>' + esc(item.price_range_cny || item.price_range) + '</p></div>' +
         '<div class="zs-dsec"><h3>数据来源</h3><p class="zs-orig">' + esc(item.source) + '</p></div>' + provSection(item);
       actions = '<div class="zs-dactions">' +
+        (item.coords ? '<a target="_blank" rel="noopener noreferrer" class="zs-btn" href="https://www.openstreetmap.org/?mlat='+esc(item.coords.lat)+'&amp;mlon='+esc(item.coords.lng)+'">地图位置 ↗</a>':'') +
         '<a class="zs-btn" data-book="' + esc(item.id) + '" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">前往官方页面预订 / 查询 ↗</a>' +
         '<span class="zs-note">将跳转至官方平台查询实时房态/营位/档期并完成预订；ZENITH 不代理收款，也不保证余位。</span></div>';
     }
@@ -490,7 +530,7 @@
       '<p class="zs-eyebrow" style="color:var(--zs-muted)">' + (isP ? '商品详情 · 外部购买' : '服务详情 · 外部预订') + '</p>' +
       '<h2 id="zs-modal-title">' + esc(item.name) + '</h2>' +
       (item.name_zh ? '<p class="zs-dsub">' + esc(item.name_zh) + '</p>' : '') +
-      '<div class="zs-dprice"><strong>' + (isP ? (isChannel(item) ? '平台实时价' : cny(priceCny(item))) : esc(item.price_range_cny || item.price_range)) + '</strong>' +
+      '<div class="zs-dprice"><strong>' + (isP ? (isChannel(item) ? '到平台查价' : cny(priceCny(item))) : esc(item.price_range_cny || item.price_range)) + '</strong>' +
         (isP ? '<small style="color:var(--zs-faint)">' + (isChannel(item) ? '以淘宝实时结果为准' : '≈ ' + money(item.price) + ' USD · 折算参考价') + '</small>' +
           (item.compare_at_price_cny ? '<span style="text-decoration:line-through">原价 ' + cny(item.compare_at_price_cny) + '</span>' : '') +
           (!isChannel(item) && !item.in_stock ? '<span style="color:var(--zs-danger)">官方页面显示缺货</span>' : '')
@@ -506,13 +546,14 @@
     if (!item) return;
     lastFocus = document.activeElement;
     $('zs-modal-body').innerHTML = detailHtml(item);
-    $('zs-modal').setAttribute('open', '');
+    $('zs-modal').showModal();
+    $('zs-modal').scrollTop=0;
     document.body.style.overflow = 'hidden';
     $('zs-close').focus();
     trackEvent(item, 'detail_view');
   }
   function closeDetail(){
-    $('zs-modal').removeAttribute('open');
+    $('zs-modal').close();
     $('zs-modal-body').innerHTML = '';
     document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -543,23 +584,36 @@
     if (tab){ state.tab = tab.getAttribute('data-tab'); render(); }
   });
 
+  $('zs-modal').addEventListener('cancel',e=>{ e.preventDefault(); closeDetail(); });
   document.addEventListener('keydown', function(e){
+    if(e.target.matches('[data-tab]') && ['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+      e.preventDefault();
+      const tabs=[...document.querySelectorAll('[data-tab]')];
+      const next=tabs[e.key==='Home'?0:e.key==='End'?tabs.length-1:(tabs.indexOf(e.target)+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];
+      next.click();next.focus();return;
+    }
+    if(e.key==='Tab' && $('zs-modal').open){
+      const nodes=[...$('zs-modal').querySelectorAll('button,a[href]')];
+      if(e.shiftKey && e.target===nodes[0]){e.preventDefault();nodes.at(-1).focus()}
+      if(!e.shiftKey && e.target===nodes.at(-1)){e.preventDefault();nodes[0].focus()}
+    }
     if (e.key === 'Escape' && $('zs-modal').hasAttribute('open')) closeDetail();
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-open]')){
       e.preventDefault(); openDetail(e.target.getAttribute('data-open'));
     }
   });
 
+  for(const id of ['service-region','service-q','service-sort']) $(id).addEventListener('input',e=>{if(!e.isComposing)render()});
   $('zs-brand').addEventListener('change', function(e){ state.brand = e.target.value; render(); });
   $('zs-sort').addEventListener('change', function(e){ state.sort = e.target.value; render(); });
   $('zs-instock').addEventListener('change', function(e){ state.inStock = e.target.checked; render(); });
-  $('zs-search').addEventListener('input', function(e){ state.q = e.target.value; render(); });
+  $('zs-search').addEventListener('input', function(e){ if(e.isComposing)return; state.q = e.target.value; render(); });
   $('zs-clear-clicks').addEventListener('click', function(){
     try { localStorage.removeItem(CLICK_KEY); } catch(e){}
-    $('zs-click-count').textContent = '0';
+    $('zs-click-count').textContent = String(loadClicks().length);
   });
 
-  fetch('/commerce/catalog.json', { cache: 'no-store' })
+  fetch('/commerce/catalog.json', { cache: 'no-store',signal:AbortSignal.timeout(15000) })
     .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(data){
       CATALOG = data;
@@ -570,10 +624,36 @@
       if ($('zs-snap-inline')) $('zs-snap-inline').textContent = data.snapshot_at;
       $('zs-click-count').textContent = String(loadClicks().length);
       buildFilters();
+      restore();
+      const regions=[...new Set(data.services.map(v=>v.region))];
+      regions.forEach(v=>$('service-region').add(new Option(v,v)));
+      if(regions.includes(params.get('region'))) $('service-region').value=params.get('region');
+      $('service-q').value=params.get('service')||'';
+      if(params.get('by')==='distance') $('service-sort').value='distance';
+      if(params.has('route')){
+        const id=params.get('route');
+        $('context-back').hidden=false;
+        $('context-back').href=(params.get('origin')==='plan'?'plan':'routes')+'.html?'+new URLSearchParams({route:id,list:params.get('list')||''})+'#weather';
+        fetch('/routes-v3.json').then(r=>r.json()).then(d=>{
+          const route=d.rows.find(r=>r.id===id);
+          if(!route)return;
+          $('context-back').textContent='‹ '+route.title;
+          if(!route.point)return;
+          const [lat,lon]=route.point,rad=Math.PI/180;
+          for(const item of data.services){
+            if(!Number.isFinite(item.coords?.lat)||!Number.isFinite(item.coords?.lng))continue;
+            const {lat:y,lng:x}=item.coords;
+            const h=Math.sin((y-lat)*rad/2)**2+Math.cos(lat*rad)*Math.cos(y*rad)*Math.sin((x-lon)*rad/2)**2;
+            item.distance=12742*Math.asin(Math.min(1,Math.sqrt(h)));
+          }
+          $('service-sort').disabled=!data.services.some(v=>v.distance!=null);
+          if(state.tab==='services')render();
+        }).catch(()=>{$('context-back').textContent='‹ 返回行程 · 距离暂不可用'});
+      }
       render();
     })
     .catch(function(err){
-      $('zs-grid').innerHTML = '<div class="zs-error" style="grid-column:1/-1">商业目录数据加载失败（' + esc(err.message) + '）。请通过站点 HTTP 地址访问本页，并确认 <code>/commerce/catalog.json</code> 可访问。当前页面不会展示任何演示或虚构商品。</div>';
+      $('zs-grid').innerHTML = '<div class="zs-error" style="grid-column:1/-1">商业目录数据加载失败（' + esc(err.message) + '）。<button class="zs-btn" onclick="location.reload()">重新加载</button></div>';
     });
 })();
 </script>
