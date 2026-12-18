@@ -1,0 +1,150 @@
+Chrome 159.0.8154.59
+MODULE nav
+PASS rail
+PASS collapse restored
+PASS ask alias
+PASS plan alias
+PASS one nav
+PASS assistant and escape
+PASS dark
+PASS light
+PASS system
+PASS sync entry
+MODULE routes
+PASS pagination
+PASS favorite
+PASS 9.8 / 9.8 km
+PASS gear and services
+PASS plan to detail to filtered list
+PASS forward
+PASS unfavorite
+PASS invalid route
+PASS missing elevation and progress
+MODULE sync
+PASS invalid blocked
+已同步到账号（v1）。
+PASS account save
+已同步到账号（v1）。
+PASS repeat unchanged
+PASS local restore
+PASS history restore
+网络不可用，尚未确认同步。请联网后重试。
+PASS offline no success
+登录失效或账号不可用，请重新登录。
+PASS expiry login and Escape
+MODULE guide
+迷路后的处置 · 无法定位时的保命动作
+
+把队伍集中在一处、清点装备与食物饮水，比分散寻路更可能撑到救援到达。
+
+团队教学摘录 · kb-nav-02#s3
+PASS knowledge evidence
+PASS answer labels
+PASS follow up history
+PASS failure
+PASS retry
+PASS clear
+MODULE shop
+PASS products
+PASS restore
+PASS Shift+Tab remains in dialog
+PASS Tab remains in dialog
+PASS Tab remains in dialog
+PASS Tab remains in dialog
+PASS return focus
+external www.decathlon.com https://www.decathlon.com/products/quechua-2-second-easy-fresh-black-waterproof-
+PASS external tab and click
+PASS channels
+PASS services
+PASS service search
+PASS empty
+PASS distances
+PASS service map
+PASS service return
+MODULE admin
+PASS offline
+PASS queued
+PASS clear independent of queue
+PASS replayed
+PASS empty conversions
+PASS 403 hides stale counts
+PASS retry
+MODULE journey
+PASS home search
+PASS invalid GPX
+PASS synthetic GPX fixture parsed locally
+PASS weather bounds
+未取得当日有效预报。检查源站数据 ↗
+PASS weather error recovery
+PASS text export
+PASS second tab restore
+PASS reopen plan with budgets
+PASS region matched Hong Kong
+PASS service to saved plan
+PASS restricted plan
+PASS catalog failure and retry
+PASS no results
+PASS backpack category
+PASS persisted theme
+MODULE navigation
+PASS 17 destinations
+PASS /
+PASS /explore
+PASS /atlas
+PASS /routes.html
+PASS /expedition
+PASS /plan.html
+PASS /simulation
+PASS /risk
+PASS /shop.html
+PASS /gear
+PASS /knowledge
+PASS /intelligence
+PASS /ask.html
+PASS /profile
+PASS /report
+PASS /workbench
+PASS /admin/clicks.html
+MODULE tracks
+PASS 济源 viewer
+PASS 五台山 viewer
+PASS map settings
+PASS account alias
+MODULE mobile
+
+PASS fits
+routes.html
+PASS fits
+shop.html
+PASS fits
+plan.html?route=hk617
+PASS fits
+settings.html
+PASS fits
+explore
+PASS fits
+PASS settings
+workbench
+PASS fits
+PASS one dock
+profile
+PASS fits
+admin/clicks.html
+PASS fits
+逃之幺幺
+‹ 个人行程
+本机联调
+同步行程
+
+网页和 App 使用同一同步账号。选择旧计划后，可以核对内容再保存。
+
+邮箱
+密码
+在此私人设备上保持登录，离线也可查看
+登录
+注册同步账号
+逃之
+PASS mobile web
+MODULE profile
+PASS saved JSON export
+PASS clear isolated test profile

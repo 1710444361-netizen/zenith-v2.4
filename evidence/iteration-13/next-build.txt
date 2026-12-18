@@ -1,0 +1,36 @@
+   ▲ Next.js 15.5.29
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 1728ms
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/8) ...
+   Generating static pages (2/8) 
+   Generating static pages (4/8) 
+   Generating static pages (6/8) 
+ ✓ Generating static pages (8/8)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                  Size  First Load JS
+┌ ƒ /api/click                              138 B         101 kB
+├ ƒ /api/click/stats                        138 B         101 kB
+├ ƒ /api/knowledge/ask                      138 B         101 kB
+├ ƒ /api/knowledge/library                  138 B         101 kB
+├ ƒ /api/knowledge/search                   138 B         101 kB
+└ ƒ /api/sync                               138 B         101 kB
++ First Load JS shared by all              101 kB
+  ├ chunks/4bd1b696-c023c6e3521b1417.js   54.2 kB
+  ├ chunks/58-c28ff8f0f0abb352.js         45.5 kB
+  └ other shared chunks (total)           1.59 kB
+
+Route (pages)                                Size  First Load JS
+─ ○ /404                                    180 B        96.6 kB
++ First Load JS shared by all             96.4 kB
+  ├ chunks/framework-11ae16d3e052727c.js  57.7 kB
+  ├ chunks/main-10e6ba5b82331806.js       37.1 kB
+  └ other shared chunks (total)           1.66 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

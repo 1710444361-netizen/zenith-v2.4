@@ -1,0 +1,122 @@
+vite v6.4.3 building for production...
+transforming...
+✓ 202 modules transformed.
+rendering chunks...
+[plugin vite:reporter] 
+(!) ./app/taozhiyaoyao-app/src/components/Onboarding.vue is dynamically imported by ./app/taozhiyaoyao-app/src/router/index.js but also statically imported by ./app/taozhiyaoyao-app/src/App.vue, dynamic import will not move module into another chunk.
+
+computing gzip size...
+dist/manifest.webmanifest                    0.44 kB
+dist/index.html                              4.82 kB │ gzip:   2.34 kB
+dist/assets/Wearable-D5L4m_gx.css            0.22 kB │ gzip:   0.16 kB
+dist/assets/Track3DCanvas-C8W6ZP7f.css       0.36 kB │ gzip:   0.23 kB
+dist/assets/Track-DZn3eVZi.css               0.46 kB │ gzip:   0.24 kB
+dist/assets/Leader-8O9wGVtU.css              0.81 kB │ gzip:   0.33 kB
+dist/assets/Login-fZFyhEvl.css               0.93 kB │ gzip:   0.43 kB
+dist/assets/SOS-fb0KO75e.css                 0.99 kB │ gzip:   0.44 kB
+dist/assets/About-CfQrm05O.css               1.07 kB │ gzip:   0.40 kB
+dist/assets/TravelList-D-md2mw2.css          1.17 kB │ gzip:   0.46 kB
+dist/assets/PrivacyAuth-B_cxleeS.css         1.26 kB │ gzip:   0.46 kB
+dist/assets/Guide-BMkPj0Hg.css               1.38 kB │ gzip:   0.50 kB
+dist/assets/ElevationProfile-CKeUhZsr.css    1.43 kB │ gzip:   0.52 kB
+dist/assets/Track3D-BVzNXy1-.css             1.84 kB │ gzip:   0.63 kB
+dist/assets/Plan-CJP4lSVG.css                1.89 kB │ gzip:   0.60 kB
+dist/assets/SyncPage-B5vd-_Xb.css            1.92 kB │ gzip:   0.71 kB
+dist/assets/ShopItem-qYyxW-0I.css            2.02 kB │ gzip:   0.66 kB
+dist/assets/Certificate-BtTHrBU0.css         2.03 kB │ gzip:   0.68 kB
+dist/assets/Cart-Ce7Rmror.css                2.04 kB │ gzip:   0.64 kB
+dist/assets/PointsMall-BXU7bbce.css          2.63 kB │ gzip:   0.79 kB
+dist/assets/Travel-479QEp-3.css              2.77 kB │ gzip:   0.82 kB
+dist/assets/Shop-BtLvKkYw.css                2.93 kB │ gzip:   0.94 kB
+dist/assets/Carbon-saSD_pXP.css              3.27 kB │ gzip:   0.97 kB
+dist/assets/GearCourse-CAOCbWLb.css          3.28 kB │ gzip:   0.96 kB
+dist/assets/TravelItem-CVmp4ah_.css          3.42 kB │ gzip:   0.89 kB
+dist/assets/RescueLock-DcKOZ0Lm.css          3.47 kB │ gzip:   0.88 kB
+dist/assets/Home-BvMNaZHj.css                3.53 kB │ gzip:   0.83 kB
+dist/assets/CertTraining-Bj0DNhJt.css        4.09 kB │ gzip:   0.94 kB
+dist/assets/Orders-Cv4RFl52.css              4.09 kB │ gzip:   0.99 kB
+dist/assets/GearDetail-C5Z7RIlg.css          4.11 kB │ gzip:   1.09 kB
+dist/assets/Insurance-BqAVX7Yn.css           4.26 kB │ gzip:   1.02 kB
+dist/assets/TrainingSessions-BMm10_Yh.css    4.35 kB │ gzip:   1.12 kB
+dist/assets/Training-D1HIFXH6.css            4.64 kB │ gzip:   1.15 kB
+dist/assets/Handbook-CaUPJ3Rz.css            4.67 kB │ gzip:   1.25 kB
+dist/assets/Gear-Bb-xLNgL.css                4.77 kB │ gzip:   1.33 kB
+dist/assets/Start-D3M9DLfv.css               5.15 kB │ gzip:   1.29 kB
+dist/assets/FirstAid-DRhVlt2I.css            5.59 kB │ gzip:   1.35 kB
+dist/assets/TrailFood-DymK0yvF.css           5.71 kB │ gzip:   1.41 kB
+dist/assets/Toolbox-pKcyEfsY.css             6.13 kB │ gzip:   1.53 kB
+dist/assets/Stay-BRtB2i22.css                6.94 kB │ gzip:   1.51 kB
+dist/assets/PlanEdit-BvW6_ToF.css            9.50 kB │ gzip:   1.97 kB
+dist/assets/Team-D5Xc05sk.css                9.63 kB │ gzip:   1.90 kB
+dist/assets/Packing-D_uve8EU.css            11.17 kB │ gzip:   2.53 kB
+dist/assets/TeamState-B6JUiYQG.css          12.92 kB │ gzip:   2.27 kB
+dist/assets/Me-DkStJFHH.css                 13.38 kB │ gzip:   2.60 kB
+dist/assets/PackDetail-DcnR3QDP.css         13.48 kB │ gzip:   2.81 kB
+dist/assets/index-D_ty6PWU.css              16.91 kB │ gzip:   4.41 kB
+dist/assets/Activity-HZoOYAPu.css           19.01 kB │ gzip:   3.60 kB
+dist/assets/navigation-CA9dKAgP.js           0.13 kB │ gzip:   0.14 kB
+dist/assets/trip-7WGeFq8j.js                 0.22 kB │ gzip:   0.18 kB
+dist/assets/Wearable-CkF2hSdD.js             1.37 kB │ gzip:   0.86 kB
+dist/assets/Track-B2fpCHHs.js                1.48 kB │ gzip:   0.96 kB
+dist/assets/Track3DCanvas-z_113aMJ.js        2.22 kB │ gzip:   1.14 kB
+dist/assets/ticon-Dok1exAv.js                2.34 kB │ gzip:   1.14 kB
+dist/assets/Leader-CkvY4taD.js               2.59 kB │ gzip:   1.65 kB
+dist/assets/PrivacyAuth-CUbDBZCY.js          2.84 kB │ gzip:   1.47 kB
+dist/assets/TravelList-CTIp3iD4.js           3.16 kB │ gzip:   1.56 kB
+dist/assets/Login-vbaVkZI9.js                3.51 kB │ gzip:   1.79 kB
+dist/assets/PointsMall-Bwz6fY6o.js           4.25 kB │ gzip:   2.23 kB
+dist/assets/ElevationProfile-Dksf8oAP.js     4.27 kB │ gzip:   2.11 kB
+dist/assets/sos-BaMttzvh.js                  4.28 kB │ gzip:   2.09 kB
+dist/assets/Travel-CZtIBZAj.js               4.65 kB │ gzip:   2.16 kB
+dist/assets/Plan-BpTEnXwU.js                 4.74 kB │ gzip:   2.27 kB
+dist/assets/Cart-DFwErMcE.js                 5.06 kB │ gzip:   2.35 kB
+dist/assets/RescueLock-C8_Y03TM.js           5.44 kB │ gzip:   2.56 kB
+dist/assets/Home-DMa48Wv4.js                 5.55 kB │ gzip:   2.43 kB
+dist/assets/TravelItem-BobnUbXV.js           5.69 kB │ gzip:   2.58 kB
+dist/assets/Insurance-C65f1sMx.js            5.86 kB │ gzip:   2.57 kB
+dist/assets/SOS-B8xihWGz.js                  6.07 kB │ gzip:   2.84 kB
+dist/assets/Certificate-ITm7KPYu.js          6.11 kB │ gzip:   2.78 kB
+dist/assets/About-910NDhcC.js                6.14 kB │ gzip:   3.45 kB
+dist/assets/Guide-wQ0mBKqn.js                6.39 kB │ gzip:   2.77 kB
+dist/assets/Shop-7edKca_C.js                 7.01 kB │ gzip:   3.05 kB
+dist/assets/geo-yJBVf8mX.js                  7.09 kB │ gzip:   3.04 kB
+dist/assets/Carbon-DOJWbXvm.js               7.16 kB │ gzip:   3.37 kB
+dist/assets/ShopItem-DpsO-zl1.js             7.31 kB │ gzip:   2.88 kB
+dist/assets/Orders-B0NV49wZ.js               8.03 kB │ gzip:   3.30 kB
+dist/assets/Training-DXQTtzk-.js             8.54 kB │ gzip:   3.27 kB
+dist/assets/Handbook-C9Xk_hn3.js             9.18 kB │ gzip:   3.62 kB
+dist/assets/Toolbox-ByBOXwr9.js              9.35 kB │ gzip:   3.62 kB
+dist/assets/Gear-CH5-sG9f.js                 9.68 kB │ gzip:   3.78 kB
+dist/assets/CertTraining-bbA0KNun.js         9.95 kB │ gzip:   4.18 kB
+dist/assets/GearDetail-Beq-LW4Z.js          10.25 kB │ gzip:   3.85 kB
+dist/assets/FirstAid-Bgrey3TB.js            10.28 kB │ gzip:   4.37 kB
+dist/assets/TrainingSessions-DOtJiCfZ.js    10.55 kB │ gzip:   3.62 kB
+dist/assets/TrailFood-ByR1KzOE.js           11.13 kB │ gzip:   4.83 kB
+dist/assets/Start-CP_5PLLH.js               11.30 kB │ gzip:   4.79 kB
+dist/assets/Stay-CndaTKQ2.js                12.54 kB │ gzip:   5.40 kB
+dist/assets/Team-Bxx8HrIu.js                16.40 kB │ gzip:   5.98 kB
+dist/assets/Packing-C6Qe0yXN.js             18.75 kB │ gzip:   7.60 kB
+dist/assets/GearCourse-qjuYLvVl.js          23.88 kB │ gzip:  10.58 kB
+dist/assets/PackDetail-B004rEMH.js          23.92 kB │ gzip:   9.36 kB
+dist/assets/photo-credits-Bdf5TFis.js       34.72 kB │ gzip:   7.54 kB
+dist/assets/tracks-Df0GZPmv.js              34.85 kB │ gzip:   8.30 kB
+dist/assets/Me-oyAbyCZy.js                  35.74 kB │ gzip:  12.66 kB
+dist/assets/TeamState-BhBh7ywP.js           37.08 kB │ gzip:  12.28 kB
+dist/assets/PlanEdit-BEvh29vh.js            40.66 kB │ gzip:  13.79 kB
+dist/assets/Activity-CNlinUEa.js            67.06 kB │ gzip:  23.02 kB
+dist/assets/SyncPage-pHXEV4k-.js            72.08 kB │ gzip:  16.24 kB
+dist/assets/Track3D-BSmhlyMb.js            500.09 kB │ gzip: 130.15 kB
+dist/assets/index-CjiaH2Q4.js              651.68 kB │ gzip: 261.78 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.40s
+
+PWA v0.21.2
+mode      generateSW
+precache  107 entries (2061.36 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-9c191d2f.js
