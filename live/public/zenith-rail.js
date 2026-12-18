@@ -200,66 +200,8 @@
 
   ensureRail();
 
-  /* ---- 隐藏冗长的安全/技术声明小字 ----
-   * 站点为 Next 静态导出产物，页面内嵌 RSC payload；直接重写 HTML 会破坏水合一致性，
-   * 因此用与 topbar-plus.js 相同的「零侵入 + MutationObserver 自愈」方式移除可见声明节点。
-   * 只处理可见的小字段落与 role="note" 提示框，不动任何功能 DOM、脚本或数据。
-   */
-  var DISCLAIMER = /不构成出行许可|不构成放行结论|不是实时救援系统|不是出行许可|商用展示前|非商业用途|演示示意数据|示意图不可用于导航|路线资料仅供参考|档案供行程研究|不代表真实地理实体|免责说明全在|照片识别结果为模型推测|报告汇总自训练与演示用途|本报告汇总自训练|GPX 是用户侧示意轨迹|不产生数值风险分|不构成安全准入判定|不展示任何金额、佣金或用户标识字段/;
-  var TAIL = /\s*(·|／|\/)\s*(不构成出行许可|本平台不构成出行许可[，,].*|报告不构成出行许可|不产生数值风险分 · 不构成出行许可)\s*$/;
-
-  function scrub(root) {
-    if (!root) return;
-    // 1) 整块提示框 / 小字段落
-    var list = [];
-    if (root.nodeType === 1) list.push(root); // 自愈时新增节点可能就是声明节点本身
-    if (root.querySelectorAll) list = list.concat(Array.prototype.slice.call(root.querySelectorAll('[role="note"], p, small, span')));
-    for (var i = 0; i < list.length; i++) {
-      var el = list[i];
-      if (el.nodeType !== 1) continue;
-      if (!el.parentNode || el.closest && el.closest('#zn-rail')) continue;
-      var t = (el.textContent || '').trim();
-      if (!t || t.length > 620 || !DISCLAIMER.test(t)) continue;
-      // 保留含产品标语的文案，仅去掉声明尾巴
-      if (/山外有山|ZENITH|真实检索/.test(t) && TAIL.test(t)) {
-        el.textContent = t.replace(TAIL, '');
-        continue;
-      }
-      if (el.getAttribute('role') === 'note') { el.parentNode.removeChild(el); continue; }
-      // 有子元素（如图标 + 文本）的容器只清空文本，避免破坏布局
-      var hasBlockChild = el.querySelector && el.querySelector('svg, img, button, a, input');
-      if (hasBlockChild) { el.textContent = ''; }
-      else if (el.parentNode) { el.parentNode.removeChild(el); }
-    }
-    // 2) 尾部口号类文本节点（footer 里的「· 不构成出行许可」）
-    if (root.nodeType === 3) return;
-    try {
-      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      var nodes = [], x;
-      while ((x = w.nextNode())) {
-        if (x.nodeValue && DISCLAIMER.test(x.nodeValue) && x.nodeValue.length < 220) nodes.push(x);
-      }
-      nodes.forEach(function (n) {
-        if (n.nodeValue.indexOf('山外有山') > -1) n.nodeValue = '山外有山，探索不止。';
-        else if (TAIL.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(TAIL, '');
-        else n.nodeValue = '';
-      });
-    } catch (e) {}
-  }
-
-  scrub(document.body || document.documentElement);
-  if (typeof MutationObserver === 'function') {
-    var mo = new MutationObserver(function (records) {
-      if (!document.getElementById('zn-rail')) ensureRail();
-      for (var j = 0; j < records.length; j++) {
-        var adds = records[j].addedNodes;
-        for (var k = 0; k < adds.length; k++) {
-          var n = adds[k];
-          if (n.nodeType === 1 && !(n.closest && n.closest('#zn-rail'))) scrub(n);
-          else if (n.nodeType === 3 && DISCLAIMER.test(n.nodeValue || '')) n.nodeValue = '';
-        }
-      }
-    });
-    mo.observe(document.documentElement, { childList: true, subtree: true });
-  }
+  // Only repair our own mount. Source notices and React payloads must stay intact.
+  new MutationObserver(function () {
+    if (document.body && !document.getElementById('zn-rail')) ensureRail();
+  }).observe(document.documentElement, {childList:true, subtree:true});
 })();
