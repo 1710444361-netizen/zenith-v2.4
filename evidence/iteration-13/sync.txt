@@ -1,0 +1,12 @@
+MODULE sync
+PASS invalid blocked
+已同步到账号（v1）。
+PASS account save
+已同步到账号（v1）。
+PASS repeat unchanged
+PASS local restore
+PASS history restore
+网络不可用，尚未确认同步。请联网后重试。
+PASS offline no success
+登录失效或账号不可用，请重新登录。
+PASS expiry login and Escape
