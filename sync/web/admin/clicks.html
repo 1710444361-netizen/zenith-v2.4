@@ -67,6 +67,10 @@
   .field{padding:2px 9px;border:1px dashed var(--line-strong);border-radius:999px;font-size:11px;color:var(--muted)}
   .foot{margin-top:26px;font-size:11px;color:var(--faint);line-height:1.8}
   @media (max-width:860px){ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))} .grid2,.grid2--even{grid-template-columns:1fr} }
+html[data-theme=light]{--bg:#f2f6f4;--panel:#fff;--panel2:#eaf2ef;--line:#d2ddd7;--line-strong:#acc8bb;--ink:#14332c;--muted:#456359;--faint:#516961;--signal:#076456}
+html[data-theme=light] #admin-token{background:white}
+html[data-theme=light] #token-save{color:white}
+@media(max-width:600px){.wrap{padding:24px 14px 95px}#admin-token{min-width:0;width:100%}.card{overflow:auto}.grid2>*{min-width:0}}
 </style>
 </head>
 <body>
@@ -92,6 +96,7 @@
 
   <div id="error" role="alert"></div>
 
+  <div id="stats" hidden>
   <section class="kpis" aria-label="外链点击汇总">
     <div class="kpi"><span>外链点击</span><strong id="kpi-total">—</strong><small>event_type = click · 去重 event_id</small></div>
     <div class="kpi"><span>商品点击</span><strong id="kpi-product">—</strong><small>kind = product</small></div>
@@ -160,7 +165,7 @@
     <div id="affiliate-conversions"></div>
   </section>
 
-  <p class="foot" id="foot">—</p>
+  <p class="foot" id="foot">—</p></div>
 </div>
 
 <script>
@@ -177,7 +182,7 @@
   function setToken(t) { try { sessionStorage.setItem(TOKEN_KEY, t); } catch (e) {} }
 
   function loadJson(url) {
-    return fetch(url, { cache: 'no-store' })
+    return fetch(url, { signal:AbortSignal.timeout(12000),cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .catch(function () { return null; });
   }
@@ -375,21 +380,27 @@
 
   function showError(msg) {
     var e = $('error');
+    $('mode-label').textContent='未加载';
     e.textContent = msg;
     e.style.display = 'block';
   }
 
   function load() {
+    if ($('refresh').disabled) return;
+    $('refresh').disabled=$('token-save').disabled=true;
+    $('stats').hidden=true;
+    $('mode-label').textContent='正在读取…';
     $('error').style.display = 'none';
     var headers = {};
     var t = getToken();
     if (t) headers['X-Admin-Token'] = t;
-    fetch('/api/click/stats', { headers: headers, cache: 'no-store' })
+    fetch('/api/click/stats', { signal:AbortSignal.timeout(12000),headers: headers, cache: 'no-store' })
       .then(function (r) {
         return r.json().then(function (body) { return { ok: r.ok, status: r.status, body: body }; });
       })
       .then(function (res) {
         if (res.status === 403) {
+          setToken('');
           $('token-box').style.display = 'flex';
           showError('未授权：需要管理员令牌，或当前环境未配置 ZENITH_ADMIN_TOKEN（未配置时仅本机 localhost 可访问）。');
           return;
@@ -400,15 +411,17 @@
         }
         $('token-box').style.display = 'none';
         render(res.body || {});
+        $("stats").hidden=false;
       })
       .catch(function (err) {
         showError('请求失败：' + (err && err.message ? err.message : String(err)) + '。请确认站点通过 HTTP 服务访问且 /api/click/stats 可用。');
-      });
+      }).finally(()=>{$('refresh').disabled=$('token-save').disabled=false;});
   }
 
   $('refresh').addEventListener('click', load);
   $('token-save').addEventListener('click', function () {
     setToken($('admin-token').value.trim());
+    $('admin-token').value='';
     load();
   });
 

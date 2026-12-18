@@ -17,7 +17,19 @@
 (function () {
   "use strict";
   var ENDPOINT = "/api/click";
-  var FALLBACK_KEY = "zenith_commerce_clicks_v1";
+  var FALLBACK_KEY = "zenith_event_outbox_v2";
+  const historyKey = "zenith_commerce_clicks_v1";
+  // Preserve genuine events from the old mixed queue. Never replay display rows.
+  try {
+    const list=JSON.parse(localStorage.getItem(historyKey)||"[]");
+    const events=list.filter(v=>v.event_id && v.ref_id);
+    if(events.length){
+      const existing=JSON.parse(localStorage.getItem(FALLBACK_KEY)||"[]");
+      const merged=new Map([...existing,...events].map(v=>[v.event_id,v]));
+      localStorage.setItem(FALLBACK_KEY,JSON.stringify([...merged.values()]));
+      localStorage.setItem(historyKey,JSON.stringify(list.filter(v=>!v.event_id)));
+    }
+  } catch {}
   var SEEN_KEY = "zenith_ev_seen_v1";
 
   function uuid() {
@@ -52,12 +64,12 @@
       var list = JSON.parse(localStorage.getItem(FALLBACK_KEY) || "[]");
       if (!list.length) return;
       // 网络恢复后批量重放离线事件（保持幂等，event_id 已生成）。
-      list.forEach(function (p) { send(p, true); });
+      return Promise.all(list.map(function (p) { return send(p, true); }));
     } catch {}
   }
 
   function send(payload, fromFallback) {
-    var info = loadSession();
+    var info = fromFallback ? null : loadSession(); // Replays stay anonymous after account changes.
     var headers = { "Content-Type": "application/json" };
     if (info && info.token) headers.Authorization = "Bearer " + info.token;
     return fetch(ENDPOINT, {
@@ -66,6 +78,8 @@
       body: JSON.stringify(payload),
       cache: "no-store",
       credentials: "omit",
+      keepalive:true,
+      signal:AbortSignal.timeout(12000),
     }).then(function (res) {
       if (!res.ok) throw Error("HTTP " + res.status);
       if (fromFallback) {
@@ -121,5 +135,6 @@
   window.zenithTrackFlush = flushFallback;
 
   // 网络恢复时重放离线事件
+  if(navigator.onLine) flushFallback();
   window.addEventListener("online", function () { setTimeout(flushFallback, 500); });
 })();
