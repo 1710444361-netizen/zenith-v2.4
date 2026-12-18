@@ -5,9 +5,9 @@
    Linting and checking validity of types ...
    Collecting page data ...
    Generating static pages (0/8) ...
-   Generating static pages (2/8) 
-   Generating static pages (4/8) 
-   Generating static pages (6/8) 
+   Generating static pages (2/8)
+   Generating static pages (4/8)
+   Generating static pages (6/8)
  ✓ Generating static pages (8/8)
    Finalizing page optimization ...
    Collecting build traces ...
@@ -33,4 +33,3 @@ Route (pages)                                Size  First Load JS
 
 ○  (Static)   prerendered as static content
 ƒ  (Dynamic)  server-rendered on demand
-
