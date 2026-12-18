@@ -35,29 +35,29 @@
   var GROUPS = [
     { name: '探索', items: [
       { href: '/', label: '首页', icon: 'home' },
-      { href: '/explore', label: '探索路线', icon: 'explore' },
-      { href: '/atlas', label: '地图图谱', icon: 'atlas' },
-      { href: '/routes', label: '路线库', icon: 'routes' },
+      { href: '/explore', label: '探索演示', icon: 'explore' },
+      { href: '/atlas', label: '开放攻略', icon: 'atlas' },
+      { href: '/routes.html', label: '路线库', icon: 'routes' },
     ]},
     { name: '规划', items: [
       { href: '/expedition', label: 'AI 探险规划', icon: 'expedition' },
-      { href: '/plan', label: '行程规划', icon: 'plan' },
+      { href: '/plan.html', label: '行程规划', icon: 'plan' },
       { href: '/simulation', label: '模拟推演', icon: 'simulation' },
       { href: '/risk', label: '风险评估', icon: 'risk' },
     ]},
     { name: '商业', items: [
-      { href: '/shop', label: '户外商城', icon: 'shop' },
+      { href: '/shop.html', label: '户外商城', icon: 'shop' },
       { href: '/gear', label: '装备识别', icon: 'gear' },
     ]},
     { name: '知识', items: [
       { href: '/knowledge', label: '知识库', icon: 'knowledge' },
       { href: '/intelligence', label: '智能情报', icon: 'intelligence' },
-      { href: '/ask', label: '问答', icon: 'ask' },
+      { href: '/ask.html', label: '问答', icon: 'ask' },
     ]},
     { name: '我的', items: [
       { href: '/profile', label: '个人档案', icon: 'profile' },
       { href: '/report', label: '报告', icon: 'report' },
-      { href: '/workbench', label: '工作台', icon: 'workbench' },
+      { href: '/workbench', label: '地图工作台', icon: 'workbench' },
       { href: '/admin/clicks.html', label: '转化看板', icon: 'admin' },
     ]},
   ];
@@ -125,7 +125,40 @@
 
   var style = document.createElement('style');
   style.id = 'zn-rail-style';
-  style.textContent = CSS;
+  style.textContent = CSS + `
+    :root{--zn-focus:#159a93;--zn-gap:16px;--zn-radius:12px}
+    :focus-visible{outline:3px solid var(--zn-focus)!important;outline-offset:3px}
+    #zn-rail{margin:0;padding:0;border-radius:0;max-width:none;box-shadow:none;backdrop-filter:none}
+    #zn-rail svg,.zn-guide svg{background:transparent;border-radius:0}
+    body:has(#zn-rail) :is(header.zn-legacy-header>.flex,header>.links,header .zs-nav,header.app-shell-topbar nav,header.app-shell-topbar a:is([href="/settings"],[href="/login"],[href="/register"])){display:none!important}
+    header:has(>.brand){left:var(--zn-rail-w);color:white}
+    .zn-tools{display:flex;align-items:center;gap:12px;font-size:14px}
+    .zn-tools select,.zn-tools a{padding:8px 10px;background:var(--zn-rail-bg);color:var(--zn-rail-fg);border:1px solid var(--zn-rail-line);border-radius:10px;min-height:38px;flex:none}
+    .zn-tools a{text-decoration:none}
+    #app{min-width:0}
+    body:has(>main#app){padding-left:calc(var(--zn-rail-w) + 4vw)!important;padding-right:4vw;max-width:calc(1080px + var(--zn-rail-w))}
+    body:has(>main#app) header{margin-bottom:24px}
+    html[data-theme=light] body:has(>main#app){color:#152f29;background:#f3f7f5;--lime:#08685e;color-scheme:light}
+    html[data-theme=light] #app :is(article,section,select,input,textarea,button:not(.main)){background:white;color:#183731!important;border-color:#c8dad4!important}
+    html[data-theme=light] body:has(>main#app) :is(.muted,small,footer,.zs-t3-sub,.zs-t3-empty){color:#49665f!important}
+    html[data-theme=light] #app .warn{color:#943f14}
+    html[data-theme=light] #app :is(.btn,button.main){color:white}
+    html[data-theme=light] #app .card{color:inherit}
+    html[data-theme=light] #app a:not(.btn,.card,[style]){color:#076b5b}
+    #app .flex{row-gap:10px}
+    @media(max-width:820px){
+      #zn-rail{padding-bottom:env(safe-area-inset-bottom);height:calc(58px + env(safe-area-inset-bottom))}
+      #zn-rail .zn-rail-label{font-size:11px;white-space:nowrap}
+      .zn-guide,.app-shell-dock{bottom:calc(72px + env(safe-area-inset-bottom))!important}
+      .zn-guide-panel{max-height:calc(100dvh - 92px - env(safe-area-inset-bottom))}
+      .zn-guide-msgs{min-height:0}
+      .zn-guide-launch>span:nth-child(2),.zn-guide-spark{display:none}
+      .zn-guide-launch{padding:7px!important}
+      .zn-tools{gap:6px;font-size:12px}
+      .zn-tools a,.zn-tools select{padding:6px}
+      .zn-tools select{max-width:90px}
+      body:has(>main#app){padding-bottom:125px!important}
+    }`;
   document.head.appendChild(style);
 
   function norm(p) {
@@ -170,8 +203,12 @@
   var KEY = 'zenith_rail_collapsed_v1';
   try { if (localStorage.getItem(KEY) === '1') document.documentElement.classList.add('zn-rail-collapsed'); } catch (e) {}
   var btn = rail.querySelector('.zn-rail-toggle');
-  btn.addEventListener('click', function () {
+  btn.setAttribute('aria-expanded', String(!document.documentElement.classList.contains('zn-rail-collapsed')));
+  btn.querySelectorAll('span').forEach(el=>el.textContent='收起功能栏');
+  rail.querySelectorAll('a').forEach(a=>a.setAttribute('aria-label', a.querySelector('.zn-rail-label').textContent));
+  btn.addEventListener('click' , function () {
     var on = document.documentElement.classList.toggle('zn-rail-collapsed');
+    btn.setAttribute('aria-expanded', String(!on));
     try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
     btn.querySelector('.zn-rail-label').textContent = on ? '展开功能栏' : '收起功能栏';
     btn.querySelector('.zn-rail-tip').textContent = on ? '展开功能栏' : '收起功能栏';
@@ -198,10 +235,61 @@
     }
   } catch (e) {}
 
+  // Allow the exported shell to hydrate before adding siblings to its toolbar.
+  let ready = !document.querySelector('.app-shell-topbar');
+  if (!ready) {
+    const mounted = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+      ready = true;
+      tools();
+    }));
+    if (document.readyState === 'complete') mounted();
+    else window.addEventListener('load', mounted, {once:true});
+  }
+  function tools() {
+    if (!ready) return;
+    const header = document.querySelector('header');
+    if (!header || header.querySelector('.zn-tools')) return;
+    const shell = header.matches('.app-shell-topbar');
+    const target = header.querySelector('.zs-top-in') || (shell ? header.firstElementChild : header);
+    if (!target || (!shell && !header.querySelector('.flex,.links,.zs-nav'))) return;
+    const bar = document.createElement('div');
+    bar.className='zn-tools';
+    bar.innerHTML='<a href="/sync.html">同步中心</a>';
+    if (!shell) {
+      const mode = document.createElement('select');
+      mode.setAttribute('aria-label','外观主题');
+      mode.add(new Option('跟随系统','system'));
+      mode.add(new Option('浅色','light'));
+      mode.add(new Option('深色','dark'));
+      try { mode.value=localStorage.getItem('zenith-theme') || 'system'; } catch {}
+      mode.onchange=()=>{
+        try { localStorage.setItem('zenith-theme',mode.value); } catch {}
+        document.documentElement.dataset.theme=mode.value==='system'?(mq.matches?'dark':'light'):mode.value;
+      };
+      bar.append(mode);
+    } else {
+      bar.insertAdjacentHTML('afterbegin','<a href="/agent">决策助手</a>');
+    }
+    target.append(bar);
+  }
+  try {
+    const mode = localStorage.getItem('zenith-theme');
+    document.documentElement.dataset.theme=['light','dark'].includes(mode)?mode:(mq.matches?'dark':'light');
+  } catch {}
   ensureRail();
+  tools();
+  // The exported React router has no flight records for static pages.
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');
+    if(!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target || a.origin!==location.origin || !document.querySelector('.app-shell-topbar')) return;
+    if(a.pathname===location.pathname && a.search===location.search && a.hash) return;
+    e.preventDefault();e.stopPropagation();
+    location.assign(a.href);
+  },true);
 
   // Only repair our own mount. Source notices and React payloads must stay intact.
   new MutationObserver(function () {
+    if(document.body) tools();
     if (document.body && !document.getElementById('zn-rail')) ensureRail();
   }).observe(document.documentElement, {childList:true, subtree:true});
 })();

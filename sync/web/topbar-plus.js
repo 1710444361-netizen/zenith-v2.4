@@ -191,6 +191,7 @@
       root.className = 'zn-guide';
       document.body.appendChild(root);
     }
+    root.addEventListener('keydown',e=>{if(e.key==='Escape') root.querySelector('.zn-guide-close')?.click();});
     g.root = root;
     g.msgs = [{ role: 'assistant', content: GUIDE_INTRO }];
     g.built = true;
@@ -204,7 +205,7 @@
     if (!g.root) return;
     if (!g.open) {
       g.root.innerHTML =
-        '<button type="button" class="zn-guide-launch" data-zn-guide-toggle aria-label="展开 ZENITH 探险向导">' +
+        '<button type="button" class="zn-guide-launch" data-zn-ai aria-label="展开 ZENITH 探险向导">' +
         '<span class="zn-guide-avatar">' + COMPASS_ICON + '</span>' +
         '<span>ZENITH 探险向导</span>' +
         '<span class="zn-guide-spark">' + SPARK_ICON + '</span></button>';
@@ -302,14 +303,13 @@
     g.root.querySelector('.zn-guide-close').addEventListener('click', function () {
       g.open = false;
       renderGuide();
+      g.root.querySelector('.zn-guide-launch').focus();
     });
     msgsEl.addEventListener('click', function (ev) {
       var chip = ev.target && ev.target.closest ? ev.target.closest('[data-zn-guide-q]') : null;
       if (chip) askGuide(chip.getAttribute('data-zn-guide-q'));
     });
-    setTimeout(function () {
-      try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
-    }, 30);
+    input.focus({preventScroll:true});
   }
 
   function makeTag(text, cls) {
@@ -441,12 +441,6 @@
     var trigger = e.target && e.target.closest ? e.target.closest('[' + AI_ATTR + ']') : null;
     if (!trigger) return;
     e.preventDefault();
-    try {
-      var ds = document.querySelectorAll('details[open]');
-      for (var i = 0; i < ds.length; i++) {
-        if (!trigger.closest('details') || trigger.closest('details') !== ds[i]) ds[i].open = false;
-      }
-    } catch (err) {}
     openAssistant();
   }, false);
 
@@ -511,6 +505,7 @@
   }
 
   function injectAll() {
+    if (document.getElementById('zn-rail')) return;
     try { injectAppShell(); } catch (e) {}
     try { injectLegacy(); } catch (e) {}
     try { injectShop(); } catch (e) {}

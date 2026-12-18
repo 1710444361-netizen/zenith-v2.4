@@ -211,7 +211,7 @@
   var o = (t) => document.getElementById(t),
     j = o("app"),
     x = new URLSearchParams(location.search),
-    S = location.pathname.endsWith("plan.html"),
+    S = /^\/plan(?:\.html)?$/.test(location.pathname),
     s = (t) =>
       String(t != null ? t : "").replace(
         /[&<>"']/g,
@@ -702,7 +702,7 @@ ${t.gpx ? `<section><h2>\u6D77\u62D4\u5256\u9762</h2>${_([t.profile.map((m, p) =
       }));
   }
   async function K() {
-    if (location.pathname.endsWith("ask.html")) return Z();
+    if (/^\/ask(?:\.html)?$/.test(location.pathname)) return Z();
     if (
       (({ rows: M, stamp: C } = await (await fetch("routes-v3.json")).json()),
       x.has("info"))
