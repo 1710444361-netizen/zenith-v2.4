@@ -73,7 +73,7 @@
       '--zn-rail-line:#2a3032;--zn-rail-hover:#1d2325;--zn-rail-active-bg:#242b2c;--zn-rail-accent:#4fd1c5;' +
       '--zn-rail-logo:#4fd1c5;--zn-rail-tip-bg:#e6e9e8;--zn-rail-tip-fg:#14181a}' +
     'html.zn-rail-collapsed{--zn-rail-w:64px}' +
-    'body{padding-left:var(--zn-rail-w)!important;transition:padding-left .2s ease}' +
+    'body{padding-left:var(--zn-rail-w)!important;}' +
     '.zn-rail{position:fixed;top:0;left:0;bottom:0;width:var(--zn-rail-w);z-index:70;display:flex;flex-direction:column;' +
       'background:var(--zn-rail-bg);border-right:1px solid var(--zn-rail-line);color:var(--zn-rail-fg);' +
       'font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;' +
@@ -217,6 +217,7 @@
   btn.querySelectorAll('span').forEach(el=>el.textContent='收起功能栏');
   rail.querySelectorAll('a').forEach(a=>a.setAttribute('aria-label', a.querySelector('.zn-rail-label').textContent));
   btn.addEventListener('click' , function () {
+    document.body.style.transition='padding-left .2s ease';
     var on = document.documentElement.classList.toggle('zn-rail-collapsed');
     btn.setAttribute('aria-expanded', String(!on));
     try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
@@ -288,7 +289,7 @@
   // The exported React router has no flight records for static pages.
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href]');
-    if(!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target || a.origin!==location.origin || !document.querySelector('.app-shell-topbar')) return;
+    if(!a || e.defaultPrevented || a.hasAttribute("download") || a.protocol!==location.protocol || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target || a.origin!==location.origin || !document.querySelector('.app-shell-topbar')) return;
     if(['/settings','/register','/login'].includes(a.pathname)){
       e.preventDefault();e.stopPropagation();
       location.assign(a.pathname==='/settings'?'/settings.html':'/sync.html');return;

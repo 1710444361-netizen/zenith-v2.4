@@ -1,0 +1,37 @@
+Chrome 159.0.8154.59
+MODULE journey
+PASS home search
+PASS invalid GPX
+PASS synthetic GPX fixture parsed locally
+PASS weather bounds
+未取得当日有效预报。检查源站数据 ↗
+PASS weather error recovery
+PASS text export
+PASS second tab restore
+PASS reopen plan with budgets
+PASS region matched Hong Kong
+PASS service to saved plan
+PASS restricted plan
+PASS catalog failure and retry
+PASS no results
+PASS backpack category
+PASS persisted theme
+MODULE navigation
+PASS 17 destinations
+PASS /
+PASS /explore
+PASS /atlas
+PASS /routes.html
+PASS /expedition
+PASS /plan.html
+PASS /simulation
+PASS /risk
+PASS /shop.html
+PASS /gear
+PASS /knowledge
+PASS /intelligence
+PASS /ask.html
+PASS /profile
+PASS /report
+PASS /workbench
+PASS /admin/clicks.html

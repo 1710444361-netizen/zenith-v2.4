@@ -1,0 +1,24 @@
+Chrome 159.0.8154.59
+MODULE profile
+PASS saved JSON export
+PASS clear isolated test profile
+MODULE tracks
+PASS 济源 viewer
+PASS 五台山 viewer
+PASS map settings
+PASS account alias
+MODULE extended
+explore 登山 CHANGED 共 1 条 · 演示示意，非真实轨迹 技术型雪坡路线，需冰爪与结组。顶峰风雪窗口短，必须在上午前下撤。 17.8km +1480m 5396m 2 天 · 专家
+workbench 哈巴雪山 · 西北脊 CHANGED 2 天 17.8 km 云南 · 香格里拉 技术型雪坡路线，需冰爪与结组。顶峰风雪窗口短，必须在上午前下撤。 17.8km +1480m 5396m 2 天 · 专家 专
+atlas 最新 CHANGED 按版本时间排序
+agent 完整计划（会先追问） CHANGED 导出 Trace JSON RUN STATUS needs_clarification · 需要补充信息 DEMO · 演示数据 意图 完整探险计划 planner_m
+intelligence 仅本地（不取天气） CHANGED 档案 p3-1797561255789-e8sz9jmb real_world_intelligence_v3 安全中止 undetermined · 数据不足·未判定 
+knowledge 山地气象 CHANGED selected category style changed
+profile + 地形图判读 CHANGED 地形图判读
+profile reload 1
+PASS profile saved, reloaded and exported
+report 演示组合 CHANGED 数据来源 报告已生成 · rpt-mxsdk9tf-3h36hb 导出 PDF 会打开系统打印对话框，目标打印机选「存储为 PDF」即可；打印样式已按 A4 排好，并会自
+gear 手工添加一件 CHANGED 在役 1 件 · 已退役 0 件 1 件未填重量，未计入合计 名称 类别 背包 帐篷 睡袋 睡垫 登山鞋 冲锋衣 / 外层 保暖层 排汗内层 登山杖 头灯 头盔 绳索 安
+simulation 进入场景 CHANGED 重新进入场景 STEP 02 · BRIEFING 重置 下午队伍正沿脊线接近垭口，风雪在二十分钟内从零星飘雪变成强降雪，能见度从 400 m 掉到不足 50 m，风把足
+risk 开始七维评估 CHANGED 数据来源 OVERALL VERDICT 总体判定 与 AI 探险规划模块共用同一套放行口径，两个页面对同一条路线不会给出矛盾结论。 NO-GO 暂不放行 最高等级（已判
+expedition 生成完整探险计划 CHANGED 来源 Expedition Agent · 规则引擎（AI 叙述未启用） 读取时间 2026-12-18T02:34:26.313Z 工具调用 5 次 待核实 11 项 
