@@ -67,7 +67,7 @@
 ## 项目目录
 
 ```
-work 2/
+zenith-repo/
 ├── live/public/          # Web 静态站（Next 导出产物 + 增量功能）
 │   ├── atlas-v3.js        # 路线库/详情/行程草稿/预算三档（核心脚本）
 │   ├── routes-v3.json     # 388 条真实路线数据
@@ -117,7 +117,7 @@ work 2/
 
 ```bash
 # 1. 进入同步服务目录，安装依赖并构建
-cd work\ 2/sync
+cd sync
 npm ci
 NEXT_TELEMETRY_DISABLED=1 npx next build
 
@@ -159,12 +159,12 @@ ZENITH_ADMIN_TOKEN=...              # 运营看板令牌（/api/click/stats 的 
 
 ## 团队信息
 
-- 开发者：张耀宇（个人开发者）
+- 开发者：个人开发者（独立开发）
 
 ## 测试
 
 ```bash
-cd work\ 2/sync
+cd sync
 node test.mjs     # 端到端同步测试（需先启动 local.mjs）
 node smoke.mjs    # 冒烟测试
 ```

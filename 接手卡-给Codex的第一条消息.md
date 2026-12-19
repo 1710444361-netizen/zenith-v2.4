@@ -31,7 +31,7 @@ ZENITH（山外山）= 户外路线 + 行程规划 + 装备导购的 Web 站（�
 
 ## 命令（本机实测）
 ```bash
-cd "source/work 2/sync"
+cd sync
 NODE_ENV=production <node24> local.mjs              # 3905 API / 3906 Web / 3907 Mobile
 NODE_OPTIONS= <node24> node_modules/next/dist/bin/next build
 NODE_OPTIONS= <node24> test.mjs && NODE_OPTIONS= <node24> smoke.mjs

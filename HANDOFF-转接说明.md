@@ -1,6 +1,6 @@
 # ZENITH（山外山）项目转接说明 · 给接手的 Codex
 
-> 生成时间：2026-12-17 · 基线 Git HEAD：见下方「当前状态」· 交接人：张耀宇（个人开发者，山西阳泉）
+> 生成时间：2026-12-17 · 基线 Git HEAD：见下方「当前状态」· 交接人：个人开发者（独立开发）
 > **接手第一步：读本文件 → 读 `README.md` → 读 `evidence/final-handoff/UI交互审计与开发欠缺简报.md` → 检查 `git log --oneline -8` 与 `git status`。以实际源码为准，不要只信文档结论。**
 
 ---
@@ -25,7 +25,7 @@ ZENITH 是一个「户外路线 + 行程规划 + 装备推荐 + 商业化导购�
 ## 2. 目录结构与职责
 
 ```
-work 2/
+zenith-repo/
 ├── live/public/          # Web 静态站【源码真相】——所有页面/JS/数据在这里
 │   ├── index.html + 各 *.html   # 页面（部分是 Next 静态导出，body 会被 React 水合重建）
 │   ├── zenith-rail.js           # 左侧统一功能栏（17 入口/白底跟随主题/自愈/声明清理）
@@ -88,7 +88,7 @@ work 2/
 
 ```bash
 # 项目根
-cd "/Users/mac/WorkBuddy/2026-12-16-19-40-27/source/work 2"
+cd .
 
 # 本地启动（后台任务方式，勿用 & —— 命令结束会被回收）
 cd sync && NODE_ENV=production /Users/mac/.workbuddy/binaries/node/versions/24.14.0/bin/node local.mjs
