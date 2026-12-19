@@ -61,7 +61,7 @@
     { name: '我的', items: [
       { href: '/profile', label: '个人档案', icon: 'profile' },
       { href: '/report', label: '报告', icon: 'report' },
-      { href: '/workbench', label: '地图工作台', icon: 'workbench' },
+      { href: '/workbench.html', label: '地图工作台', icon: 'workbench' },
       { href: '/admin/clicks.html', label: '转化看板', icon: 'admin' },
     ]},
   ];
@@ -367,9 +367,9 @@
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href]');
     if(!a || e.defaultPrevented || a.hasAttribute("download") || a.protocol!==location.protocol || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target || a.origin!==location.origin || !document.querySelector('.app-shell-topbar')) return;
-    if(['/settings','/register','/login'].includes(a.pathname)){
+    if(['/settings','/register','/login','/workbench'].includes(a.pathname)){
       e.preventDefault();e.stopPropagation();
-      location.assign(a.pathname==='/settings'?'/settings.html':'/sync.html');return;
+      location.assign(a.pathname==='/settings'?'/settings.html':a.pathname==='/workbench'?'/workbench.html':'/sync.html');return;
     }
     if(a.pathname===location.pathname && a.search===location.search && a.hash) return;
     e.preventDefault();e.stopPropagation();
