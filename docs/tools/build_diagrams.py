@@ -41,7 +41,12 @@ GRAY_BG = "#EFEFEA"
 TOKEN_RE = re.compile(r"[A-Za-z0-9_./:+<>=\-–—%]+|\s+|.", re.S)
 
 
+# 配图在 PDF 中以约 158mm 宽显示；统一放大约 22% 字号以提升打印可读性（布局按换行自动折行）。
+FONT_SCALE = 1.22
+
+
 def font(size, bold=False, song=False):
+    size = int(round(size * FONT_SCALE))
     if song:
         return ImageFont.truetype(SONG, size, index=1)
     return ImageFont.truetype(HEITI_M if bold else HEITI_L, size, index=1)
@@ -191,7 +196,7 @@ def save(img, name):
 # ─────────────────────────────────────────────────────────────
 def fig_architecture():
     img, d = new_canvas(
-        "图 1  ZENITH 系统总体架构（三端一体）",
+        "ZENITH 系统总体架构（三端一体）",
         "静态 Web（Next.js 导出）× Vue3/Capacitor App × Next.js 同步与业务 API；本地 PGlite 开发 / 生产 Supabase 双轨",
     )
     # 客户端
@@ -200,13 +205,13 @@ def fig_architecture():
          "388 条路线 · 160 条轨迹 · 98 项目录条目",
          "原生 WebGL 3D 轨迹 · 双主题 Token · 无障碍"],
         accent=GOLD, title_size=25, body_size=19)
-    box(d, 728, 176, 400, 208, "App 端 · taozhiyaoyao-app",
-        ["Vue 3.5 + Vite 6 + Capacitor 7",
+    box(d, 728, 176, 400, 208, "App 端 · Capacitor 7",
+        ["Vue 3.5 + Vite 6 · taozhiyaoyao-app",
          "43 个页面视图 · 离线优先存储",
          "与 Web 共用同一套同步 wire format"],
         accent=GOLD, title_size=25, body_size=19)
     box(d, 1160, 176, 384, 208, "运营看板 · admin",
-        ["/admin/clicks.html（noindex）",
+        ["/admin/clicks.html（不进导航）",
          "X-Admin-Token 鉴权 · 只读聚合",
          "点击 ≠ 成交（三层口径分列）"],
         accent=DARK, title_size=25, body_size=19)
@@ -257,7 +262,7 @@ def fig_architecture():
 # ─────────────────────────────────────────────────────────────
 def fig_modules():
     img, d = new_canvas(
-        "图 2  核心功能模块与业务闭环",
+        "核心功能模块与业务闭环",
         "先有行程，再有装备，最后才到消费：每一步都有真实来源与可验证产出",
     )
     section_label(d, 56, 136, "主业务链路（真实数据流）")
@@ -312,26 +317,26 @@ def fig_modules():
 # ─────────────────────────────────────────────────────────────
 def fig_ai_workflow():
     img, d = new_canvas(
-        "图 3  AI 工作流程：产品内决策流 + AI 协同开发闭环",
+        "AI 工作流程：产品内决策流 + AI 协同开发闭环",
         "产品内：确定性规则与检索优先，不编造、可降级；开发中：Prompt → 方案 → 约束 → 代码 → 验证 → 修复",
     )
     section_label(d, 56, 130, "A · 产品内 AI 决策流（当前真实实现，llm_configured = false）")
-    box(d, 56, 168, 290, 112, "用户输入 / 操作",
+    box(d, 56, 170, 290, 128, "用户输入 / 操作",
         ["自然语言问题", "路线 / 装备 / 服务页面操作"], title_size=20, body_size=16, accent=DARK, align="center")
-    arrow(d, 346, 224, 392, 224, head=9)
-    box(d, 392, 168, 300, 112, "意图路由（确定性）",
-        ["关键词与页面上下文分类", "规则计算 / 知识检索 / 服务跳转"], title_size=20, body_size=16, align="center")
+    arrow(d, 346, 234, 392, 234, head=9)
+    box(d, 392, 170, 300, 128, "意图路由（确定性）",
+        ["关键词与页面上下文", "规则计算 / 检索 / 服务跳转"], title_size=20, body_size=16, align="center")
 
     # 三个分支
     branches = [
-        (160, 110, "① 装备 / 预算 → 规则引擎（纯函数）",
-         ["按活动类型、天数、人数、已有装备计算需求与金额；输出经济 / 均衡 / 专业三档",
-          "页面明示「内置估算，非商家报价」，可解释、可离线 QA"]),
-        (282, 140, "② 户外知识 → BM25 检索 + 抽取式回答",
+        (152, 122, "① 装备 / 预算 → 规则引擎（纯函数）",
+         ["按活动类型、天数、人数与装备计算；输出三档预算",
+          "明示「内置估算，非商家报价」，可解释、可离线 QA"]),
+        (284, 138, "② 户外知识 → BM25 检索 + 抽取式回答",
          ["BM25（k1=1.2, b=0.6）检索 48 切片 → 最相关片段原文摘录",
           "逐句标注 citations；grounded 标记是否有据；缺依据 → 明确告知",
           "不调用外部大模型（无 Key 也可用，零常驻费用）"]),
-        (434, 124, "③ 风险评估 → 七维规则引擎",
+        (434, 128, "③ 风险评估 → 七维规则引擎",
          ["risk-intel-engine-v1 / risk-intel-rules-v1，输出规则命中与解释",
           "不产生数值风险分；缺数据 = 「无法判定」，不编造安全结论"]),
     ]
@@ -340,23 +345,23 @@ def fig_ai_workflow():
     # 路由 → 分支（折线）
     for by, bh, _, _ in branches:
         my = by + bh / 2
-        poly_arrow(d, [(692, 224), (738, 224), (738, my), (778, my)], head=9)
+        poly_arrow(d, [(692, 234), (738, 234), (738, my), (778, my)], head=9)
     # 分支 → 输出（右侧汇流）
     for by, bh, _, _ in branches:
         my = by + bh / 2
         d.line([1480, my, 1516, my], fill=GOLD, width=3)
-    d.line([1516, 215, 1516, 631], fill=GOLD, width=3)
-    arrow(d, 1516, 631, 1490, 631, head=9)
+    d.line([1516, 213, 1516, 652], fill=GOLD, width=3)
+    arrow(d, 1516, 652, 1490, 652, head=9)
 
-    box(d, 56, 590, 1432, 82, "统一输出与人工确认",
+    box(d, 56, 596, 1432, 112, "统一输出与人工确认",
         ["回答 / 清单 / 建议均带来源与边界标注 → 用户可在页面修改、确认后保存；不自动下单、不替用户承诺安全 → 依赖不可用时降级（静态数据仍可查、本地草稿不丢）"],
         accent=GOLD, title_size=20, body_size=16)
 
-    section_label(d, 56, 694, "B · AI 协同开发闭环（Vibe Coding，证据链见 evidence/ 与 git log）")
+    section_label(d, 56, 716, "B · AI 协同开发闭环（Vibe Coding，证据链见 evidence/ 与 git log）")
     steps = ["原始 Prompt", "AI 读懂架构", "方案 + 约束", "AI 修改代码", "验证发现 Bug", "定位并修复", "回归归档"]
     bw = 200
     gapx = (1488 - 7 * bw) / 6
-    yy = 730
+    yy = 748
     for i, s in enumerate(steps):
         x = 56 + i * (bw + gapx)
         accent = GOLD if i not in (4, 5) else AMBER
@@ -371,7 +376,7 @@ def fig_ai_workflow():
 # ─────────────────────────────────────────────────────────────
 def fig_dataflow():
     img, d = new_canvas(
-        "图 4  数据流转：行程同步 / 商业事件归因 / 数据源快照",
+        "数据流转：行程同步 / 商业事件归因 / 数据源快照",
         "账号数据与商业事件分库分口径；曝光、点击、成交三层永不混算",
     )
     # ① 行程同步
@@ -381,11 +386,11 @@ def fig_dataflow():
     arrow(d, 256, y + 64, 314, y + 64, head=9)
     box(d, 316, y, 220, bh, "本地草稿 localStorage", ["trip:<routeId>", "断网也不丢"], title_size=19, body_size=16)
     arrow(d, 536, y + 64, 604, y + 64, head=9)
-    box(d, 606, y, 240, bh, "sync/client.js outbox", ["IndexedDB 持久化队列", "op_id · base rev"], title_size=19, body_size=16)
+    box(d, 606, y, 240, bh, "sync 客户端队列", ["IndexedDB 持久化", "op_id · base rev"], title_size=19, body_size=16)
     arrow(d, 846, y + 64, 944, y + 64, head=9, label="/api/sync", label_size=14)
-    box(d, 946, y, 250, bh, "同步服务鉴权", ["令牌解析 owner_id", "operation 回执幂等"], title_size=19, body_size=16)
+    box(d, 946, y, 250, bh, "同步服务鉴权", ["令牌解析 owner_id", "幂等回执 · 版本校验"], title_size=19, body_size=16)
     arrow(d, 1196, y + 64, 1284, y + 64, head=9)
-    box(d, 1286, y, 240, bh, "数据库", ["PGlite（开发）", "Supabase（生产 · RLS）"], title_size=19, body_size=16)
+    box(d, 1286, y, 240, bh, "数据库", ["PGlite（开发）", "Supabase + RLS"], title_size=19, body_size=16)
     # 返回路径
     d.line([1406, y + bh, 1406, 330], fill=MUTED, width=2)
     d.line([1406, 330, 156, 330], fill=MUTED, width=2)
@@ -441,7 +446,7 @@ def fig_dataflow():
 # ─────────────────────────────────────────────────────────────
 def fig_business():
     img, d = new_canvas(
-        "图 5  商业转化漏斗与三阶段落地路线",
+        "商业转化漏斗与分阶段落地路线（阶段 0–3）",
         "先做真数据与真闭环，再谈变现：当前能证明的是站内行为，成交与佣金必须等联盟真实接入",
     )
     section_label(d, 56, 134, "A · 转化漏斗：已埋点事实 vs 未接入环节")
@@ -470,10 +475,10 @@ def fig_business():
 
     rx, rw = 1160, 384
     box(d, rx, 170, rw, 172, "当前可以对外说的数字",
-        ["· 388 条路线 / 160 条轨迹（来源可查）",
-         "· 98 项目录条目 provenance=REAL",
-         "· 56 官方商品 + 16 淘宝入口 + 26 服务",
-         "· 事件埋点 3 类，看板可看点击排行"],
+        ["· 388 路线 / 160 轨迹",
+         "· 98 项目录条目（REAL）",
+         "· 56 商品 · 16 渠道 · 26 服务",
+         "· 事件埋点 3 类 · 看板可查"],
         accent=GOLD, title_size=20, body_size=16)
     box(d, rx, 358, rw, 172, "当前不能对外说的（0 数据）",
         ["· 成交订单 / GMV / 收入 / 佣金",

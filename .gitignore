@@ -32,3 +32,6 @@ ios/App/Pods/
 
 # Evidence temp screenshots (commit curated ones only)
 evidence/**/screenshots/*.tmp.png
+
+# 本地工具配置（不随仓库分发）
+opencode.json

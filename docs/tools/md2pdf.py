@@ -104,9 +104,11 @@ S = {
                     alignment=TA_CENTER, textColor=INK, firstLineIndent=0),
     'cover_meta': st('cover_meta', fontName='CN', fontSize=12, leading=22,
                      alignment=TA_CENTER, textColor=MUTED, firstLineIndent=0),
-    'cell': st('cell', fontSize=10, leading=14.5, alignment=TA_LEFT, firstLineIndent=0, wordWrap=None),
+    # 表格单元格使用 CJK 折行：允许在长代码串（如 /api/click/stats）任意字符处断行，
+    # 避免长 token 撑破列宽或与相邻单元格重叠。
+    'cell': st('cell', fontSize=10, leading=14.5, alignment=TA_LEFT, firstLineIndent=0, wordWrap='CJK'),
     'cell_h': st('cell_h', fontName='CN-B', fontSize=10, leading=14.5,
-                 alignment=TA_LEFT, firstLineIndent=0, wordWrap=None, textColor=INK),
+                 alignment=TA_LEFT, firstLineIndent=0, wordWrap='CJK', textColor=INK),
     'caption': st('caption', fontSize=10, leading=15, alignment=TA_CENTER,
                   textColor=MUTED, firstLineIndent=0, spaceBefore=4, spaceAfter=10),
     'code': st('code', fontName='CN', fontSize=9.5, leading=14.5, alignment=TA_LEFT,
