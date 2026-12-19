@@ -141,6 +141,9 @@
       --zn-fg:#F5F5F5;--zn-muted:#8A8A8A;--zn-brand:#F0FF24;
       --zn-on-brand:#0A0A0A;--zn-accent-soft:#252A08}
     :focus-visible{outline:3px solid var(--zn-focus)!important;outline-offset:3px}
+    /* 无障碍：跳到主内容链接，平时隐藏，键盘 Tab 到时显示（WCAG 2.4.1） */
+    .zn-skip{position:fixed;top:-100px;left:12px;z-index:200;padding:10px 16px;border-radius:10px;background:var(--zn-brand,#A98242);color:var(--zn-on-brand,#fff);font:600 14px/1.4 system-ui,sans-serif;text-decoration:none;transition:top .15s}
+    .zn-skip:focus{top:12px}
     #zn-rail{margin:0;padding:0;border-radius:0;max-width:none;box-shadow:none;backdrop-filter:none}
     #zn-rail svg,.zn-guide svg{background:transparent;border-radius:0}
     body:has(#zn-rail) :is(header.zn-legacy-header>.flex,header>.links,header .zs-nav,header.app-shell-topbar nav,header.app-shell-topbar a:is([href="/settings"],[href="/login"],[href="/register"])){display:none!important}
@@ -331,9 +334,23 @@
     const nav=document.getElementById("zn-rail");
     nav.scrollLeft=Math.max(0,current.getBoundingClientRect().left-nav.clientWidth/2+current.clientWidth/2);
   }
+  // 无障碍：全站注入「跳到主内容」链接（WCAG 2.4.1），仅当页面已有主内容地标时。
+  // 两个新页自带 .zn-skip，其余页面在此补；不影响 React 内容，只加一个链接。
+  function ensureSkip() {
+    if (!document.body || document.querySelector('.zn-skip')) return;
+    var target = document.getElementById('app') || document.querySelector('main');
+    if (!target) return;
+    if (!target.id) target.id = 'zn-main';
+    var a = document.createElement('a');
+    a.className = 'zn-skip';
+    a.href = '#' + target.id;
+    a.textContent = '跳转到主要内容';
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+  ensureSkip();
   // Only repair our own mount. Source notices and React payloads must stay intact.
   new MutationObserver(function () {
-    if(document.body) tools();
+    if(document.body) { tools(); ensureSkip(); }
     if (document.body && !document.getElementById('zn-rail')) ensureRail();
   }).observe(document.documentElement, {childList:true, subtree:true});
 })();

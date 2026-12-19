@@ -568,6 +568,9 @@
     document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
+  // 无障碍：用户按 Escape 时原生 <dialog> 触发 cancel，必须走同一套清理逻辑
+  // （恢复背景滚动与焦点），否则弹窗关了但页面仍被锁、焦点丢失。
+  $('zs-modal').addEventListener('cancel', function(e){ e.preventDefault(); closeDetail(); });
 
   document.addEventListener('click', function(e){
     var buy = e.target.closest('[data-buy], [data-book]');
