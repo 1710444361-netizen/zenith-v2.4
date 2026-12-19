@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F3F4EF"><title>交通出行 · ZENITH 山外山</title>
+<style>
+  :root{--tr-bg:var(--zn-bg,#F3F4EF);--tr-card:var(--zn-card,#FFFFFF);--tr-soft:var(--zn-soft,#F9FAF5);--tr-line:var(--zn-line,#D6D7D2);
+    --tr-fg:var(--zn-fg,#111111);--tr-muted:var(--zn-muted,#777777);--tr-brand:var(--zn-brand,#A98242);--tr-on:var(--zn-on-brand,#FFFFFF)}
+  html[data-theme=dark]{--tr-bg:#0A0A0A;--tr-card:#151515;--tr-soft:#1D1D1D;--tr-line:#303030;--tr-fg:#F5F5F5;--tr-muted:#8A8A8A;--tr-brand:#F0FF24;--tr-on:#0A0A0A}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--tr-bg);color:var(--tr-fg);font:16px/1.65 system-ui,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:36px 5% 120px}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--tr-brand);font-weight:700;margin:0 0 10px}
+  h1{font-size:34px;line-height:1.25;margin:0 0 12px}
+  .lead{color:var(--tr-muted);font-size:16px;max-width:720px;margin:0 0 22px}
+  .status{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid var(--tr-line);border-radius:12px;background:var(--tr-soft);margin:0 0 28px}
+  .status .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--tr-brand);margin-top:7px}
+  .status b{color:var(--tr-brand)}
+  .status p{margin:0;font-size:14px;line-height:1.65;color:var(--tr-muted)}
+  .status p strong{color:var(--tr-fg)}
+  h2{font-size:22px;margin:0 0 14px}
+  .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .group{background:var(--tr-card);border:1px solid var(--tr-line);border-radius:14px;padding:18px}
+  .group h3{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .group .hint{font-size:13px;color:var(--tr-muted);margin:0 0 14px;line-height:1.6}
+  .links{display:flex;flex-direction:column;gap:8px}
+  .links a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--tr-line);border-radius:10px;text-decoration:none;color:var(--tr-fg);font-size:14px;background:var(--tr-soft)}
+  .links a:hover{border-color:var(--tr-brand)}
+  .links a .go{color:var(--tr-brand);font-weight:700;flex:none}
+  .plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:8px 0 30px}
+  .step{background:var(--tr-card);border:1px solid var(--tr-line);border-radius:12px;padding:16px}
+  .step .n{font-size:12px;color:var(--tr-brand);font-weight:700;letter-spacing:.1em}
+  .step h4{font-size:16px;margin:6px 0 6px}
+  .step p{font-size:13px;color:var(--tr-muted);margin:0;line-height:1.6}
+  .foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--tr-line);font-size:13px;color:var(--tr-muted);line-height:1.7}
+  @media(max-width:820px){h1{font-size:28px}.wrap{padding-top:24px;padding-bottom:130px}}
+</style>
+<script src="/zenith-rail.js" defer></script></head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Transport · 交通出行</p>
+  <h1>交通出行</h1>
+  <p class="lead">围绕目的地组织火车、飞机、汽车、租车与徒步起终点衔接信息。这里提供官方查询入口与规划思路，帮助你把「怎么去」和「怎么回」接进行程。</p>
+
+  <div class="status">
+    <span class="dot" aria-hidden="true"></span>
+    <p><b>数据状态：未提供实时票价与班次</b><br><strong>本模块未接入任何商业 API 或平台授权</strong>，因此不显示车次、航班、实时价格与可订状态——这些字段拿不到就不会编造。下方入口均为官方平台的普通查询链接，点击后在你自己的浏览器里查询，结果以平台为准。</p>
+  </div>
+
+  <h2>按目的地的交通规划</h2>
+  <div class="plan">
+    <div class="step"><div class="n">STEP 1</div><h4>确定徒步起终点</h4><p>在路线详情里查看起终点坐标与所在区域，先锁定「到哪下车、从哪返回」。</p></div>
+    <div class="step"><div class="n">STEP 2</div><h4>查大交通</h4><p>用官方渠道查到达目的地城市的火车/航班，比较时间与价格。</p></div>
+    <div class="step"><div class="n">STEP 3</div><h4>接驳与租车</h4><p>市区到徒步口常需客运、包车或租车；确认末班车与返程时间，避免滞留。</p></div>
+    <div class="step"><div class="n">STEP 4</div><h4>留足缓冲</h4><p>山区天气与路况多变，返程衔接建议预留半天以上机动时间。</p></div>
+  </div>
+
+  <h2>官方查询入口</h2>
+  <div class="groups">
+    <div class="group">
+      <h3>🚄 火车 / 铁路</h3>
+      <p class="hint">中国铁路官方渠道，车次、余票与票价以官方为准。</p>
+      <div class="links">
+        <a href="https://www.12306.cn" target="_blank" rel="noopener noreferrer">中国铁路 12306 <span class="go">↗</span></a>
+      </div>
+    </div>
+    <div class="group">
+      <h3>✈️ 飞机 / 航空</h3>
+      <p class="hint">航空公司与机场官方渠道，航班动态以官方为准。</p>
+      <div class="links">
+        <a href="https://www.caac.gov.cn" target="_blank" rel="noopener noreferrer">中国民航局 · 行业信息 <span class="go">↗</span></a>
+      </div>
+    </div>
+    <div class="group">
+      <h3>🚗 租车 / 自驾</h3>
+      <p class="hint">正规租车平台官网，车型、保险与价格以平台为准。</p>
+      <div class="links">
+        <a href="https://www.recreation.gov" target="_blank" rel="noopener noreferrer">美国联邦游憩预订（含园区接驳信息） <span class="go">↗</span></a>
+      </div>
+    </div>
+    <div class="group">
+      <h3>🚌 目的地接驳</h3>
+      <p class="hint">景区/国家公园官方交通页面，班次与申请规则以官方为准。</p>
+      <div class="links">
+        <a href="https://www.nps.gov" target="_blank" rel="noopener noreferrer">美国国家公园管理局 · 交通指南 <span class="go">↗</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">数据边界：本页不含任何实时班次、价格、库存或可订状态，也未使用联盟参数。所有链接为官方普通查询入口，点击即离开本站。若后续获得平台授权，将在此处补充可核验的实时比较能力。</div>
+</div>
+</body></html>

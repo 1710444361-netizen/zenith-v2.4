@@ -18,6 +18,8 @@
     risk: '<path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/>',
     gear: '<path d="M4 7h16l-1.2 13H5.2z"/><path d="M9 7V4h6v3M4 12h16"/>',
     shop: '<path d="M3 9h18l-1 12H4z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/>',
+    lodging: '<path d="M3 18v-7h18v7M3 14h18M5 11V7h5v4M14 11V7h5v4"/><path d="M3 18v2M21 18v2"/>',
+    transport: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4M8.5 14.5h.01M15.5 14.5h.01"/>',
     knowledge: '<path d="M4 4h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4z"/><path d="M20 4h-3a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h3z"/>',
     intelligence: '<path d="M12 3a6 6 0 0 0-6 6c0 3 2 4 2 7h8c0-3 2-4 2-7a6 6 0 0 0-6-6z"/><path d="M9 20h6M10 23h4"/>',
     ask: '<path d="M21 12a8 8 0 0 1-8 8H7l-4 2 1.5-4A8 8 0 1 1 21 12z"/><path d="M9.5 11.5h.01M14.5 11.5h.01"/>',
@@ -47,6 +49,8 @@
     ]},
     { name: '商业', items: [
       { href: '/shop.html', label: '户外商城', icon: 'shop' },
+      { href: '/lodging.html', label: '住宿餐饮', icon: 'lodging' },
+      { href: '/transport.html', label: '交通出行', icon: 'transport' },
       { href: '/gear', label: '装备识别', icon: 'gear' },
     ]},
     { name: '知识', items: [

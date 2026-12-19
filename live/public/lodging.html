@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F3F4EF"><title>住宿餐饮与营地 · ZENITH 山外山</title>
+<style>
+  :root{--ld-bg:var(--zn-bg,#F3F4EF);--ld-card:var(--zn-card,#FFFFFF);--ld-soft:var(--zn-soft,#F9FAF5);--ld-line:var(--zn-line,#D6D7D2);
+    --ld-fg:var(--zn-fg,#111111);--ld-muted:var(--zn-muted,#777777);--ld-brand:var(--zn-brand,#A98242);--ld-on:var(--zn-on-brand,#FFFFFF)}
+  html[data-theme=dark]{--ld-bg:#0A0A0A;--ld-card:#151515;--ld-soft:#1D1D1D;--ld-line:#303030;--ld-fg:#F5F5F5;--ld-muted:#8A8A8A;--ld-brand:#F0FF24;--ld-on:#0A0A0A}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ld-bg);color:var(--ld-fg);font:16px/1.65 system-ui,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:36px 5% 120px}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ld-brand);font-weight:700;margin:0 0 10px}
+  h1{font-size:34px;line-height:1.25;margin:0 0 12px;letter-spacing:.01em}
+  .lead{color:var(--ld-muted);font-size:16px;max-width:720px;margin:0 0 24px}
+  .notice{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--ld-line);border-radius:12px;background:var(--ld-soft);font-size:14px;margin:0 0 26px;line-height:1.6}
+  .notice b{color:var(--ld-brand)}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+  .controls input,.controls select{font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--ld-line);border-radius:10px;background:var(--ld-card);color:var(--ld-fg);min-height:42px}
+  .controls input{flex:1;min-width:200px}
+  .count{font-size:13px;color:var(--ld-muted);margin:0 0 16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .card{background:var(--ld-card);border:1px solid var(--ld-line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .media{height:132px;background:var(--ld-soft);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .media img{width:100%;height:100%;object-fit:cover}
+  .ph{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ld-muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .ph svg{width:40px;height:40px;opacity:.6}
+  .badge{position:absolute;top:10px;left:10px;font-size:12px;padding:4px 9px;border-radius:999px;background:var(--ld-on);color:var(--ld-brand);font-weight:700}
+  .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .type{font-size:12px;letter-spacing:.1em;color:var(--ld-brand);font-weight:700;text-transform:uppercase}
+  .name{font-size:19px;font-weight:700;line-height:1.35;margin:0}
+  .summary{font-size:14px;color:var(--ld-muted);margin:0;line-height:1.6;flex:1}
+  .meta{font-size:13px;color:var(--ld-muted);display:flex;gap:8px;flex-wrap:wrap}
+  .meta b{color:var(--ld-fg);font-weight:600}
+  .prov{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 8px;border:1px solid var(--ld-line);border-radius:999px;color:var(--ld-muted)}
+  .cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:6px;padding:10px 14px;border-radius:10px;background:var(--ld-brand);color:var(--ld-on);text-decoration:none;font-size:14px;font-weight:700}
+  .cta:hover{opacity:.9}
+  .empty{padding:40px;text-align:center;color:var(--ld-muted);border:1px dashed var(--ld-line);border-radius:14px}
+  .foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--ld-line);font-size:13px;color:var(--ld-muted);line-height:1.7}
+  @media(max-width:820px){h1{font-size:28px}.wrap{padding-top:24px;padding-bottom:130px}}
+</style>
+<script src="/zenith-rail.js" defer></script></head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Services · 旅行服务</p>
+  <h1>住宿餐饮与营地</h1>
+  <p class="lead">按目的地、住宿类型与区域查找营地、山屋、旅馆与向导服务。这里只收录来源可核验的官方服务入口，帮助你比较与跳转，不在此站内交易。</p>
+  <div class="notice">
+    <span aria-hidden="true">ⓘ</span>
+    <div><b>关于价格与可订状态</b>：本站不抓取实时房态与报价，价格区间来自来源页面快照，可能过期。预订前请以<span class="prov">官方服务入口</span>跳转后的平台页面为准。标注「官方服务入口」的条目仅提供外部查询。</div>
+  </div>
+  <div class="controls">
+    <input type="search" id="q" aria-label="搜索住宿或营地" placeholder="搜索名称、地点或类型，如 营地 / 山屋 / 优胜美地">
+    <select id="region" aria-label="按区域筛选"><option value="">全部区域</option></select>
+    <select id="type" aria-label="按类型筛选"><option value="">全部类型</option></select>
+  </div>
+  <p class="count" id="count" role="status">加载中…</p>
+  <div class="grid" id="grid"></div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var catalog=null,items=[];
+  function provLabel(s){
+    if(!s) return '来源未核实';
+    if(/官方|government|gov|recreation|國家公園|国家公园|渔护|漁護/i.test(s+' '+(s.source_type||''))) return '官方服务入口';
+    return '来源：'+s;
+  }
+  function card(s){
+    var img=s.image?'<img src="'+esc(s.image)+'" alt="'+esc(s.name_zh||s.name)+'" loading="lazy" referrerpolicy="no-referrer">'
+      :'<div class="ph"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 26 12 11l5 8 4-6 10 13"/><path d="M6 29c5-2 9 2 14 0s7 1 8 0"/></svg><span>'+esc(s.service_type||'服务')+'</span></div>';
+    var price=s.price_range_cny||s.price_range||'价格以官方页面为准';
+    var region=s.region||s.location||'';
+    var url=s.url||'#';
+    return '<article class="card"><div class="media">'+img+'<span class="badge">'+esc(s.service_type||'服务')+'</span></div>'+
+      '<div class="body"><span class="type">'+esc(region||'户外服务')+'</span>'+
+      '<h3 class="name">'+esc(s.name_zh||s.name)+'</h3>'+
+      '<p class="summary">'+esc(s.summary_zh||' official service entry')+'</p>'+
+      '<div class="meta"><span>💰 <b>'+esc(price)+'</b></span>'+(s.merchant?'<span>🏢 '+esc(s.merchant)+'</span>':'')+'</div>'+
+      '<span class="prov" title="字段来自来源页面快照；非站内实时价格与可订状态">ⓘ '+esc(provLabel(s.source_label||s.source))+'</span>'+
+      (url!=='#'?'<a class="cta" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">前往官方页面 ↗</a>':'')+
+      '</div></article>';
+  }
+  function render(){
+    var q=($('q').value||'').trim().toLowerCase();
+    var r=$('region').value,t=$('type').value;
+    var list=items.filter(function(s){
+      var hay=((s.name_zh||'')+' '+(s.name||'')+' '+(s.service_type||'')+' '+(s.region||'')+' '+(s.location||'')).toLowerCase();
+      return (!q||hay.indexOf(q)>=0)&&(!r||(s.region||'')===r)&&(!t||(s.service_type||'')===t);
+    });
+    $('count').textContent='共 '+list.length+' 项可核验服务入口'+(list.length!==items.length?'（已从 '+items.length+' 项筛选）':'');
+    $('grid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">没有符合条件的服务。试试更换关键词或筛选条件。</div>';
+  }
+  function fillSelects(){
+    var regions={},types={};
+    items.forEach(function(s){ if(s.region) regions[s.region]=1; if(s.service_type) types[s.service_type]=1; });
+    Object.keys(regions).sort().forEach(function(x){$('region').add(new Option(x,x));});
+    Object.keys(types).sort().forEach(function(x){$('type').add(new Option(x,x));});
+  }
+  fetch('commerce/catalog.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(!d){$('count').textContent='服务目录加载失败，请稍后重试。';return;}
+    catalog=d;items=(d.services||[]).filter(function(s){return s.kind==='service';});
+    $('foot').innerHTML='数据快照：'+esc(d.snapshot_at||'未标注')+' · 共 '+items.length+' 项官方服务入口 · 联盟状态：'+
+      esc((d.affiliate_status&&d.affiliate_status.connected)?'已接入':'未接入（普通外链，无佣金）')+
+      '。所有链接指向来源平台，点击即离开本站。';
+    fillSelects();render();
+  }).catch(function(){$('count').textContent='服务目录加载失败，请稍后重试。';});
+  $('q').addEventListener('input',render);
+  $('region').addEventListener('change',render);
+  $('type').addEventListener('change',render);
+})();
+</script>
+</body></html>
