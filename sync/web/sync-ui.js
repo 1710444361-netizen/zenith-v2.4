@@ -199,7 +199,7 @@
         var label = (b.date || "未定日期") + " · " + (b.days || 1) + " 天 · " + (b.people || 1) + " 人" +
           (b.memo ? " · " + b.memo.slice(0, 12) : "");
         return '<button type="button" data-hi="' + i + '" style="display:block;width:100%;text-align:left;padding:10px 12px;margin-top:8px;background:#0d0d0d;border:1px solid #2a2a2a;border-radius:10px;color:#f5f5f0;font-size:13px;cursor:pointer">' +
-          esc(label) + '<div style="font-size:11px;color:#a0a0a0;margin-top:2px">云端 v' + t.rev + '</div></button>';
+          esc(label) + '<div style="font-size:12px;color:#a0a0a0;margin-top:2px">云端 v' + t.rev + '</div></button>';
       }).join("");
       box.innerHTML =
         '<div style="position:fixed;inset:0;z-index:99;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px">' +
@@ -248,7 +248,7 @@
     btn.id = "zs-sync-btn";
     btn.type = "button";
     btn.textContent = loadSession() ? "同步到账号 ✓" : "同步到账号";
-    btn.style.cssText = "padding:9px 14px;background:transparent;color:#defb81;border:1px solid #3a3f2a;border-radius:999px;cursor:pointer;font-size:13px";
+    btn.style.cssText = "padding:9px 14px;background:transparent;color:#f0ff24;border:1px solid #3a3f2a;border-radius:999px;cursor:pointer;font-size:13px";
     btn.onclick = function () { pushDraft(route); };
     bar.insertBefore(btn, bar.querySelector("#download"));
     // 云端历史恢复入口

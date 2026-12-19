@@ -360,7 +360,7 @@
       t
         .map(
           (c) =>
-            '<polyline fill="none" stroke="#defb81" stroke-width="2.5" points="' +
+            '<polyline fill="none" stroke="#f0ff24" stroke-width="2.5" points="' +
             c
               .map(([h, $]) => [
                 15 + (510 * (h - m)) / (d || 1),

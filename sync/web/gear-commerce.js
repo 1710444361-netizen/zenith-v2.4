@@ -64,17 +64,17 @@
 
   function renderProductCard(p, gearName, tierLabel, affiliate) {
     var stock = p.in_stock
-      ? '<span style="color:#defb81;font-size:11px">官方有货</span>'
-      : '<span style="color:#d45b5b;font-size:11px">官方缺货</span>';
+      ? '<span style="color:#f0ff24;font-size:12px">官方有货</span>'
+      : '<span style="color:#d45b5b;font-size:12px">官方缺货</span>';
     return '<div style="border:1px solid #2a2a2a;border-radius:12px;padding:12px;background:#141517">' +
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">' +
       '<span style="font-size:12px;color:#a0a0a0">装备需求：' + esc(gearName) + ' · ' + esc(tierLabel) + '</span>' + stock + '</div>' +
       '<div style="font-size:14px;margin-top:6px;font-weight:600">' + esc(p.name) + '</div>' +
       '<div style="font-size:12px;color:#a0a0a0;margin-top:2px">' + esc(p.brand) + ' · ' + esc(p.category_label) + '</div>' +
-      '<div style="font-size:11.5px;color:#a0a0a0;margin-top:6px;line-height:1.6">推荐说明：' + esc(p.summary_zh || '官方页面摘要缺失') + '</div>' +
+      '<div style="font-size:12px;color:#a0a0a0;margin-top:6px;line-height:1.6">推荐说明：' + esc(p.summary_zh || '官方页面摘要缺失') + '</div>' +
       '<div style="font-size:16px;font-weight:700;margin-top:8px">' + cny(priceCny(p)) +
-        '<span style="font-size:11px;color:#a0a0a0;margin-left:4px">≈ ' + money(p.price) + ' USD · 折算参考价</span></div>' +
-      '<div style="font-size:11px;color:#6f7070;margin-top:6px;line-height:1.7">' +
+        '<span style="font-size:12px;color:#a0a0a0;margin-left:4px">≈ ' + money(p.price) + ' USD · 折算参考价</span></div>' +
+      '<div style="font-size:12px;color:#6f7070;margin-top:6px;line-height:1.7">' +
         '价格来源：' + esc(p.source_label || '品牌官方商城快照') + ' · 核实于 ' + esc(p.updated_at || '—') + '<br>' +
         '联盟关系：' + esc(affiliate) + ' · 跳转 ' + esc(hostOf(p.url)) +
       '</div>' +

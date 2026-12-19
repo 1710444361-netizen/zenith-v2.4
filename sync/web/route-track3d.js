@@ -15,12 +15,12 @@
   var CSS =
     '#zs-track3d{margin:16px 0;padding:14px;border:1px solid var(--zen-line,#2a2a2a);border-radius:14px;background:var(--zen-ink-raised,#1d1d1d)}' +
     '#zs-track3d h2{margin:0 0 4px;font-size:16px}' +
-    '#zs-track3d .zs-t3-sub{font-size:11.5px;color:var(--zen-stone,#a0a0a0);margin:0 0 10px;line-height:1.6}' +
+    '#zs-track3d .zs-t3-sub{font-size:12px;color:var(--zen-stone,#a0a0a0);margin:0 0 10px;line-height:1.6}' +
     '#zs-track3d canvas{display:block;width:100%;height:210px;border-radius:8px;background:transparent}' +
     '#zs-track3d .zs-t3-row{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}' +
     '#zs-track3d .zs-t3-row input[type=range]{flex:1;min-width:140px;accent-color:var(--zen-signal,#f0ff24)}' +
     '#zs-track3d .zs-t3-num{font-size:12px;min-width:116px;text-align:right;font-variant-numeric:tabular-nums}' +
-    '#zs-track3d .zs-t3-badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:6px;background:var(--zen-signal,#f0ff24);color:#08090a;font-weight:700;margin-left:6px}' +
+    '#zs-track3d .zs-t3-badge{display:inline-block;font-size:12px;padding:2px 7px;border-radius:6px;background:var(--zen-signal,#f0ff24);color:#08090a;font-weight:700;margin-left:6px}' +
     '#zs-track3d .zs-t3-empty{font-size:12.5px;color:var(--zen-stone,#a0a0a0);padding:14px 0}';
   var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
 

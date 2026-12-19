@@ -49,13 +49,13 @@
       : '';
     return '<div style="border:1px solid #2a2a2a;border-radius:12px;padding:12px;background:#141517">' + photo +
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">' +
-      '<span style="font-size:11px;letter-spacing:.08em;color:#a0a0a0;text-transform:uppercase">' + esc(s.service_type) + '</span>' +
-      '<span style="font-size:11px;color:#defb81">' + esc((s.provenance || 'UNKNOWN') + ' · 官方外链') + '</span></div>' +
+      '<span style="font-size:12px;letter-spacing:.08em;color:#a0a0a0;text-transform:uppercase">' + esc(s.service_type) + '</span>' +
+      '<span style="font-size:12px;color:#f0ff24">' + esc((s.provenance || 'UNKNOWN') + ' · 官方外链') + '</span></div>' +
       '<div style="font-size:14px;margin-top:6px;font-weight:600">' + esc(s.name) + '</div>' +
       (s.name_zh ? '<div style="font-size:12px;color:#a0a0a0;margin-top:2px">' + esc(s.name_zh) + '</div>' : '') +
       '<div style="font-size:12px;color:#a0a0a0;margin-top:4px;line-height:1.6">' + esc(s.summary_zh) + '</div>' +
       '<div style="font-size:12px;color:#d8d8d0;margin-top:8px">' + esc(s.price_range_cny || s.price_range) + '</div>' +
-      '<div style="font-size:11px;color:#6f7070;margin-top:6px;line-height:1.6">跳转 ' + esc(hostOf(s.url)) + ' · ' + esc(affiliate) + '</div>' +
+      '<div style="font-size:12px;color:#6f7070;margin-top:6px;line-height:1.6">跳转 ' + esc(hostOf(s.url)) + ' · ' + esc(affiliate) + '</div>' +
       '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" data-strack="' + esc(s.id) +
         '" style="display:inline-block;margin-top:10px;padding:8px 14px;background:#f0ff24;color:#08090a;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none">官方预订 / 查询 ↗</a>' +
       '</div>';
@@ -90,7 +90,7 @@
     box.innerHTML =
       '<h2>目的地服务</h2>' +
       '<p style="color:#a0a0a0;font-size:12.5px;line-height:1.8">以下为「' + esc(region) + '」区域官方平台服务（' +
-      esc(catalog.snapshot_at) + ' 快照），预订与实时状态以官方页面为准；卡片标注 <strong style="color:#defb81">REAL · 官方外链</strong> 表示来源为官方页面。</p>' +
+      esc(catalog.snapshot_at) + ' 快照），预订与实时状态以官方页面为准；卡片标注 <strong style="color:#f0ff24">REAL · 官方外链</strong> 表示来源为官方页面。</p>' +
       '<div id="zs-dest-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px">' +
       matched.map(function (s) { return serviceCard(s, affiliateNote(catalog)); }).join('') + '</div>';
 
