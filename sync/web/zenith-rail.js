@@ -149,8 +149,20 @@
     body:has(#zn-rail) :is(header.zn-legacy-header>.flex,header>.links,header .zs-nav,header.app-shell-topbar nav,header.app-shell-topbar a:is([href="/settings"],[href="/login"],[href="/register"])){display:none!important}
     header:has(>.brand){left:var(--zn-rail-w);color:white}
     .zn-tools{display:flex;align-items:center;gap:12px;font-size:14px}
-    .zn-tools select,.zn-tools a{padding:8px 10px;background:var(--zn-rail-bg);color:var(--zn-rail-fg);border:1px solid var(--zn-rail-line);border-radius:10px;min-height:38px;flex:none}
-    .zn-tools a{text-decoration:none}
+    .zn-tools-row{justify-content:flex-end;margin:0 0 14px}
+    header.app-shell-topbar>div:first-child>div.flex.shrink-0.items-center.gap-2{margin-left:auto}
+    .zn-tools a{padding:8px 10px;background:var(--zn-rail-bg);color:var(--zn-rail-fg);border:1px solid var(--zn-rail-line);border-radius:10px;min-height:38px;flex:none;text-decoration:none}
+    .zn-theme-group{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:12px;border:1px solid #D8D8D0;background:#FFFFFF;flex:none}
+    .zn-theme-btn{width:24px;height:24px;padding:0;border:0;border-radius:4px;display:flex;align-items:center;justify-content:center;background:transparent;color:#555555;cursor:pointer;transition:background .15s,color .15s}
+    .zn-theme-btn svg{width:14px;height:14px;display:block}
+    .zn-theme-btn:hover{background:#F0F0EB;color:#111111}
+    .zn-theme-btn[aria-pressed=true]{background:#1A1A1A;color:#F5F5F0}
+    html[data-theme=dark] .zn-theme-group{border-color:#2A2A2A;background:#1D1D1D}
+    html[data-theme=dark] .zn-theme-btn{color:#A0A0A0}
+    html[data-theme=dark] .zn-theme-btn:hover{background:#262626;color:#F5F5F5}
+    html[data-theme=dark] .zn-theme-btn[aria-pressed=true]{background:#F0FF24;color:#08090A}
+    .zn-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:639px){header.app-shell-topbar span.hidden.sm\\:inline-flex{display:inline-flex!important}}
     #app{min-width:0}
     .zn-guide:has(.zn-guide-launch){width:auto}
     #zs-gear-grid>div,#zs-dest-grid>div{color:var(--zn-fg)}
@@ -181,8 +193,8 @@
       .zn-guide-launch>span:nth-child(2),.zn-guide-spark{display:none}
       .zn-guide-launch{padding:7px!important}
       .zn-tools{gap:6px;font-size:12px}
-      .zn-tools a,.zn-tools select{padding:6px}
-      .zn-tools select{max-width:90px}
+      .zn-tools a{padding:6px}
+      .zn-theme-btn{width:22px;height:22px}
       body:has(>main#app){padding-bottom:125px!important}
     }
     /* V2.4 全站主题基底：静态页与 React 页统一走双主题 Token。
@@ -283,31 +295,66 @@
     if(window.zenithShellMounted) mounted();
     else window.addEventListener("zenith-shell-mounted",mounted,{once:true});
   }
+  /* 右上角主题切换统一：此前非 shell 静态页是 <select> 下拉，shell（React 导出）页是三态图标按钮组。
+   * 现统一为与 shell 页一致的三态图标按钮组（暗色/跟随系统/浅色），结构、图标、Token 对齐。 */
+  var THEME_MODES = [
+    ['dark','暗色','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>'],
+    ['system','跟随系统','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>'],
+    ['light','浅色','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>']
+  ];
+  function themeGroup() {
+    var g = document.createElement('div');
+    g.className = 'zn-theme-group';
+    g.setAttribute('role','group');
+    g.setAttribute('aria-label','外观主题');
+    var cur = 'system';
+    try { cur = localStorage.getItem('zenith-theme') || 'system'; } catch (e) {}
+    if (cur !== 'light' && cur !== 'dark' && cur !== 'system') cur = 'system';
+    function paint(mode) {
+      Array.prototype.forEach.call(g.querySelectorAll('.zn-theme-btn'), function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode));
+      });
+    }
+    THEME_MODES.forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'zn-theme-btn';
+      b.title = o[1];
+      b.setAttribute('data-mode', o[0]);
+      b.setAttribute('aria-pressed', String(o[0] === cur));
+      b.innerHTML = o[2] + '<span class="zn-sr">' + o[1] + '</span>';
+      b.addEventListener('click', function () {
+        try { localStorage.setItem('zenith-theme', o[0]); } catch (e) {}
+        document.documentElement.dataset.theme = o[0] === 'system' ? (typeof mq !== 'undefined' && mq.matches ? 'dark' : 'light') : o[0];
+        paint(o[0]);
+      });
+      g.appendChild(b);
+    });
+    return g;
+  }
   function tools() {
     if (!ready) return;
     const header = document.querySelector('header');
-    if (!header || header.querySelector('.zn-tools')) return;
+    if (!header) {
+      // 无 header 的页面（住宿餐饮 / 交通出行）：main 顶部插入右对齐工具条，主题切换与全站统一
+      const main = document.querySelector('main') || document.body;
+      if (!main || main.querySelector('.zn-tools')) return;
+      const bar = document.createElement('div');
+      bar.className = 'zn-tools zn-tools-row';
+      bar.append(themeGroup());
+      bar.insertAdjacentHTML('beforeend','<a href="/sync.html">同步中心</a>');
+      main.insertBefore(bar, main.firstChild);
+      return;
+    }
+    if (header.querySelector('.zn-tools')) return;
     const shell = header.matches('.app-shell-topbar');
     const target = header.querySelector('.zs-top-in') || (shell ? header.firstElementChild : header);
     if (!target || (!shell && !header.querySelector('.flex,.links,.zs-nav'))) return;
     const bar = document.createElement('div');
     bar.className='zn-tools';
-    bar.innerHTML='<a href="/sync.html">同步中心</a>';
-    if (!shell) {
-      const mode = document.createElement('select');
-      mode.setAttribute('aria-label','外观主题');
-      mode.add(new Option('跟随系统','system'));
-      mode.add(new Option('浅色','light'));
-      mode.add(new Option('深色','dark'));
-      try { mode.value=localStorage.getItem('zenith-theme') || 'system'; } catch {}
-      mode.onchange=()=>{
-        try { localStorage.setItem('zenith-theme',mode.value); } catch {}
-        document.documentElement.dataset.theme=mode.value==='system'?(mq.matches?'dark':'light'):mode.value;
-      };
-      bar.append(mode);
-    } else {
-      bar.insertAdjacentHTML('afterbegin','<a href="/agent">决策助手</a>');
-    }
+    if (!shell) bar.append(themeGroup());
+    bar.insertAdjacentHTML('beforeend','<a href="/sync.html">同步中心</a>');
+    if (shell) bar.insertAdjacentHTML('afterbegin','<a href="/agent">决策助手</a>');
     target.append(bar);
   }
   try {
