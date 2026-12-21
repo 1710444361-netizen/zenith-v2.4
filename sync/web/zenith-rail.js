@@ -72,7 +72,7 @@
   /* ZENITH V2.4 双主题 Token：LIGHT 暖白+金 / DARK 近黑+荧光柠檬黄。
    * 品牌强调色集中在此，禁止各页面自行定义青绿/荧光绿。 */
   var CSS =
-    ':root{--zn-rail-w:214px;--zn-rail-bg:#FFFFFF;--zn-rail-fg:#111111;--zn-rail-muted:#777777;' +
+    ':root{--zn-rail-w:214px;--zn-rail-bg:#FFFFFF;--zn-rail-fg:#111111;--zn-rail-muted:#6B6B6B;' +
       '--zn-rail-line:#D6D7D2;--zn-rail-hover:#F9FAF5;--zn-rail-active-bg:#F3F4EF;--zn-rail-accent:#A98242;' +
       '--zn-rail-logo:#A98242;--zn-rail-tip-bg:#111111;--zn-rail-tip-fg:#fff}' +
     'html[data-theme="dark"]{--zn-rail-bg:#0A0A0A;--zn-rail-fg:#F5F5F5;--zn-rail-muted:#8A8A8A;' +
@@ -134,8 +134,8 @@
   style.textContent = CSS + `
     :root{--zn-focus:#A98242;--zn-gap:16px;--zn-radius:12px;
       --zn-bg:#F3F4EF;--zn-card:#FFFFFF;--zn-soft:#F9FAF5;--zn-line:#D6D7D2;
-      --zn-fg:#111111;--zn-muted:#777777;--zn-brand:#A98242;
-      --zn-on-brand:#FFFFFF;--zn-accent-soft:#F5EFE2}
+      --zn-fg:#111111;--zn-muted:#6B6B6B;--zn-brand:#A98242;
+      --zn-on-brand:#0A0A0A;--zn-accent-soft:#F5EFE2}
     html[data-theme="dark"]{--zn-focus:#F0FF24;
       --zn-bg:#0A0A0A;--zn-card:#151515;--zn-soft:#1D1D1D;--zn-line:#303030;
       --zn-fg:#F5F5F5;--zn-muted:#8A8A8A;--zn-brand:#F0FF24;
@@ -167,7 +167,7 @@
     .zn-guide:has(.zn-guide-launch){width:auto}
     #zs-gear-grid>div,#zs-dest-grid>div{color:var(--zn-fg)}
     html[data-theme=light] #app #zs-gear-grid>div[style*="transparent"]{color:#111111}
-    html[data-theme=light] #app :is(#zs-dest-services,#zs-gear-commerce)>:is(p,small) :is(b,strong){color:#A98242!important}
+    html[data-theme=light] #app :is(#zs-dest-services,#zs-gear-commerce)>:is(p,small) :is(b,strong){color:#87642A!important}
     html[data-theme=light] #app #zs-dest-services>p{color:#555555!important}
     .zn-guide-panel form,.zn-guide-head{flex:none}
     .zn-guide-panel button:not([class]){padding:4px 8px;color:var(--zn-fg);background:var(--zn-soft);border:1px solid var(--zn-line);border-radius:8px;cursor:pointer}
@@ -178,11 +178,11 @@
     body:has(>main#app) header{margin-bottom:24px}
     html[data-theme=light] body:has(>main#app){color:#111111;background:#F3F4EF;--lime:#A98242;color-scheme:light}
     html[data-theme=light] #app :is(article,section,select,input,textarea,button:not(.main)){background:#FFFFFF;color:#111111!important;border-color:#D6D7D2!important}
-    html[data-theme=light] body:has(>main#app) :is(.muted,small,footer,.zs-t3-sub,.zs-t3-empty){color:#777777!important}
+    html[data-theme=light] body:has(>main#app) :is(.muted,small,footer,.zs-t3-sub,.zs-t3-empty){color:#6B6B6B!important}
     html[data-theme=light] #app .warn{color:#943f14}
     html[data-theme=light] #app :is(.btn,button.main){color:#FFFFFF}
     html[data-theme=light] #app .card{color:inherit}
-    html[data-theme=light] #app a:not(.btn,.card,[style]){color:#A98242}
+    html[data-theme=light] #app a:not(.btn,.card,[style]){color:#87642A}
     #app .flex{row-gap:10px}
     @media(max-width:820px){
       #zn-rail{padding-bottom:env(safe-area-inset-bottom);height:calc(58px + env(safe-area-inset-bottom))}
