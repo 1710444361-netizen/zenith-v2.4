@@ -115,7 +115,8 @@ zenith-repo/
     ├── iteration-10-production-hardening/
     ├── iteration-11-commerce-conversion/
     ├── iteration-12-commerce-expansion/
-    └── iteration-13/              # V2.4 上线前审计与回归结果
+    ├── iteration-13/              # V2.4 上线前审计与回归结果
+    └── raw-conversation/          # 原始开发会话脱敏逐轮记录（2 个会话 / 5 个 md）
 ```
 
 ## 本地运行（10 分钟极速复现）
@@ -211,7 +212,7 @@ node smoke.mjs        # 冒烟测试
 - 商业落地说明：`docs/商业落地说明.md` / `docs/商业落地说明.pdf`
 - 技术文档：`docs/技术文档.md` / `docs/技术文档.pdf`
 - 作品介绍：`docs/作品介绍.md` / `docs/作品介绍.pdf`
-- AI 协同开发证据链：`docs/AI协同开发证据链.md`、`evidence/`（13 组迭代：prompt / 方案 / bug 修复 / 测试 / 截图）
+- AI 协同开发证据链：`docs/AI协同开发证据链.md`、`evidence/`（13 组迭代：prompt / 方案 / bug 修复 / 测试 / 截图；`evidence/raw-conversation/` 为原始会话脱敏逐轮记录）
 - 参赛提交核对清单：`docs/参赛提交核对清单.md`
 - 演示视频脚本：`docs/演示视频脚本.md`
 - 部署与验收清单：`docs/部署与验收清单.md`
